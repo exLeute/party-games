@@ -143,15 +143,6 @@
   })
 </script>
 
-{#if fire && phase === 'play'}
-  <div class="flames" style="height: calc(36% + {heat} * 4%)" in:rise out:sink aria-hidden="true">
-    {#each FLAMES as f, i}
-      <svg class="layer l{i}" viewBox="0 0 400 200" preserveAspectRatio="none"><path d={f.d} fill={f.fill} /></svg>
-    {/each}
-    {#each [12, 34, 58, 77, 90] as x, i}<span class="ember" style="left: {x}%; --i: {i}"></span>{/each}
-  </div>
-{/if}
-
 <main class="screen fixed" class:shake onanimationend={(e) => { if (e.target === e.currentTarget) shake = false }}>
   <header class="row between">
     <button type="button" class="btn icon" aria-label={t('pause')} disabled={phase !== 'play'} onclick={() => (paused = true)}><Icon name="pause" stroke={3} /></button>
@@ -169,6 +160,15 @@
   <div class="bar"><div class="fill" style="width: {(remaining / total) * 100}%"></div></div>
 
   <div class="stage">
+    {#if fire && phase === 'play'}
+      <!-- Tips peek out from behind the card's top edge; the card paints over the rest. -->
+      <div class="flames" style="--heat: {heat}" in:rise out:sink aria-hidden="true">
+        {#each FLAMES as f, i}
+          <svg class="layer l{i}" viewBox="0 0 400 200" preserveAspectRatio="none"><path d={f.d} fill={f.fill} /></svg>
+        {/each}
+        {#each [20, 55, 82] as x, i}<span class="ember" style="left: {x}%; --i: {i}"></span>{/each}
+      </div>
+    {/if}
     {#if phase === 'count'}
       {#key count}<div class="count display" in:popIn>{count}</div>{/key}
     {:else if word}
@@ -202,7 +202,7 @@
       <button type="button" class="btn big go wide2" data-quiet disabled={phase !== 'play'} onclick={() => answer(true)}>{t('got')}</button>
     </div>
   {/if}
-  <p class="stats muted" class:hot={fire && phase === 'play'}>{t('stats', { g: guessed, s: played.length - guessed })}</p>
+  <p class="stats muted">{t('stats', { g: guessed, s: played.length - guessed })}</p>
 </main>
 
 {#if paused}
@@ -232,11 +232,11 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
     padding: 20px; text-align: center; box-shadow: 6px 6px 0 var(--line); min-width: 0;
   }
+  .card { position: relative; z-index: 1; }
   .card.last { background: var(--pink); color: var(--ink); }
-  main { position: relative; z-index: 1; }
   .flames {
-    position: fixed; inset: auto 0 0 0; z-index: 0; pointer-events: none;
-    transition: height .35s var(--bounce);
+    position: relative; z-index: 0; align-self: start; height: 64px; margin: calc(-18px - var(--heat) * 1px) 22px 0 16px;
+    pointer-events: none; transition: margin .35s var(--bounce);
   }
   .layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
   .layer path { stroke: var(--line); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -248,19 +248,18 @@
     to { transform: scaleY(1.07) skewX(3deg); }
   }
   .ember {
-    position: absolute; bottom: 30%; width: 10px; height: 10px; background: var(--yellow);
-    border: 2.5px solid var(--line); border-radius: 2px;
-    animation: ember 1.1s ease-out infinite both; animation-delay: calc(var(--i) * -0.23s);
+    position: absolute; top: 14px; width: 6px; height: 6px; background: var(--yellow);
+    border: 2px solid var(--line); border-radius: 2px;
+    animation: ember 1.3s ease-out infinite both; animation-delay: calc(var(--i) * -0.45s);
   }
-  .ember:nth-child(even) { background: var(--orange); width: 8px; height: 8px; }
   @keyframes ember {
     from { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
-    to { transform: translateY(-140px) rotate(200deg) scale(.4); opacity: 0; }
+    to { transform: translateY(-34px) rotate(200deg) scale(.4); opacity: 0; }
   }
   .streak { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; background: var(--red); color: var(--ink); animation: wiggle .5s ease-in-out infinite; }
   .streak :global(svg) { width: 18px; height: 18px; }
   .delta {
-    place-self: start end; z-index: 1; margin: -10px -4px 0 0; padding: 2px 10px; font-size: 22px;
+    place-self: start end; z-index: 2; margin: -10px -4px 0 0; padding: 2px 10px; font-size: 22px;
     background: var(--green); color: var(--ink); border: var(--bw) solid var(--line); border-radius: 12px;
     pointer-events: none; animation: delta .7s ease-out both;
   }
@@ -287,6 +286,5 @@
   /* Content-sized so long labels (ПРОПУСТИТИ) keep their padding on narrow phones. */
   .actions .btn { flex: 1 1 auto; min-width: 0; padding: 0 12px; font-size: clamp(14px, 4.4vw, 17px); letter-spacing: 0; }
   .actions .wide2 { flex-grow: 1.4; }
-  .stats { align-self: center; text-align: center; font-size: 13px; font-weight: 800; padding: 2px 10px; border: var(--bw) solid transparent; border-radius: 10px; }
-  .stats.hot { background: var(--surface); color: var(--text); border-color: var(--line); }
+  .stats { text-align: center; font-size: 13px; font-weight: 800; }
 </style>
