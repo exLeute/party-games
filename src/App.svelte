@@ -78,7 +78,9 @@
     else root.dataset.theme = settings.theme
     root.lang = settings.lang
     const dark = settings.theme === 'dark' || (settings.theme === 'auto' && sysDark)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161616' : '#FFF1C9')
+    // While a popup is open the status bar takes the backdrop's dimmed colour (bg under 55% black).
+    const color = paused || askQuit ? (dark ? '#0A0A0A' : '#736C5A') : dark ? '#161616' : '#FFF1C9'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
   })
 
   // Keep the screen on during a game.

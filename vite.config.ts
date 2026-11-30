@@ -14,11 +14,11 @@ export default defineConfig({
         name: 'Party Games',
         short_name: 'Party Games',
         description: 'Alias, Charades and more: pass-the-phone party games.',
-        // Android paints its system bars from these install-time colours, not from the page,
-        // so they match the dark theme (a dark bar also sits fine under the light theme).
         theme_color: '#161616',
-        background_color: '#161616',
-        display: 'standalone',
+        background_color: '#161616', // splash screen
+        // Android can't recolour its system bars per theme for installed web apps, so hide them like a game.
+        // iOS doesn't support fullscreen and falls back to standalone.
+        display: 'fullscreen',
         orientation: 'portrait',
         start_url: '.',
         icons: [
