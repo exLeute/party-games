@@ -47,15 +47,16 @@
 <style>
   /* Runs nearly edge to edge and drops the hard shadows so every key gets as much width as possible. */
   .kb { display: flex; flex-direction: column; gap: 7px; margin: 0 calc(6px - var(--pad)); }
-  .kr { display: flex; justify-content: center; gap: 4px; }
+  .kr { display: flex; justify-content: center; gap: 3px; }
   .key {
     /* Same width for every letter key across rows, so rows line up like a real keyboard. */
-    flex: 0 1 calc((100% - (var(--n) - 1) * 4px) / var(--n)); min-width: 0; max-width: 48px;
+    flex: 0 1 calc((100% - (var(--n) - 1) * 3px) / var(--n)); min-width: 0; max-width: 48px;
     height: clamp(42px, 6.6dvh, 54px); padding: 0;
     display: grid; place-items: center;
     background: var(--surface); color: var(--text);
-    border: 2px solid var(--line); border-radius: 8px;
-    font-family: var(--display); font-size: clamp(14px, 4.6vw, 19px); font-weight: 800; text-transform: uppercase;
+    border: 2px solid var(--line); border-radius: 7px; overflow: hidden;
+    /* Scales with the key width, so wide letters like Щ and Ж fit the 12-key Ukrainian rows. */
+    font-family: var(--display); font-size: min(19px, calc((100vw - 12px) / var(--n) * .5)); font-weight: 800; text-transform: uppercase;
     transition: transform .06s, background-color .25s;
   }
   .key:active { transform: scale(.9); filter: brightness(.9); }

@@ -51,6 +51,9 @@
     else sfx.correct(solvedN)
   }
 
+  // Resume on the first word still to solve.
+  if (resume) queueMicrotask(() => (right(cur) ? step(1) : go(cur)))
+
   function toast(s: string) {
     msg = s
     clearTimeout(timer)
@@ -64,13 +67,24 @@
       if (!wordAt(r, c, down)) down = !down
     }
   }
+  // A solved word is known to be right, so its cells are locked: typing and deleting skip over them.
+  const locked = (r: number, c: number) => solvedCells.has(`${r},${c}`)
+  const here = (cells: (readonly [number, number])[]) => cells.findIndex(([r, c]) => r === sel.r && c === sel.c)
   function go(w: Placed) {
-    const cells = cellsOf(w)
-    const [r, c] = cells.find(([r, c]) => !fill[r][c]) ?? cells[0]
+    const cells = cellsOf(w).filter(([r, c]) => !locked(r, c))
+    const [r, c] = cells.find(([r, c]) => !fill[r][c]) ?? cells[0] ?? cellsOf(w)[0]
     sel = { r, c }
     down = w.down
   }
-  const step = (d: number) => go(p.words[(p.words.indexOf(cur) + d + p.words.length) % p.words.length])
+  /** Next (or previous) word that is not solved yet. */
+  function step(d: number) {
+    const n = p.words.length
+    const i = p.words.indexOf(cur)
+    for (let k = 1; k <= n; k++) {
+      const w = p.words[(((i + d * k) % n) + n) % n]
+      if (!right(w)) return go(w)
+    }
+  }
   function set(r: number, c: number, ch: string) {
     const through = [wordAt(r, c, false), wordAt(r, c, true)].filter((w) => !!w)
     const was = through.map(right)
@@ -80,21 +94,33 @@
     const done = through.filter((w, i) => !was[i] && right(w))
     if (done.length) celebrate(done)
   }
-  function key(k: string) {
+  /** Types a letter (or, for a hint, the right one) into the first open cell from the cursor. */
+  function type(k: string | null) {
     if (solved) return
-    set(sel.r, sel.c, k)
     const cells = cellsOf(cur)
-    const i = cells.findIndex(([r, c]) => r === sel.r && c === sel.c)
-    if (i < cells.length - 1) sel = { r: cells[i + 1][0], c: cells[i + 1][1] }
+    let i = Math.max(here(cells), 0)
+    while (i < cells.length && locked(...cells[i])) i++
+    if (i >= cells.length) {
+      step(1)
+      if (!right(cur)) type(k)
+      return
+    }
+    const w = cur
+    const [r, c] = cells[i]
+    set(r, c, k ?? p.grid[r][c]!)
+    if (right(w)) return step(1) // finished: on to the next unsolved word
+    const nx = cells.slice(i + 1).find(([r, c]) => !locked(r, c))
+    sel = nx ? { r: nx[0], c: nx[1] } : { r, c }
   }
   function del() {
     if (solved) return
-    if (!fill[sel.r][sel.c]) {
-      const cells = cellsOf(cur)
-      const i = cells.findIndex(([r, c]) => r === sel.r && c === sel.c)
-      if (i > 0) sel = { r: cells[i - 1][0], c: cells[i - 1][1] }
-    }
-    set(sel.r, sel.c, '')
+    if (!locked(sel.r, sel.c) && fill[sel.r][sel.c]) return set(sel.r, sel.c, '')
+    const cells = cellsOf(cur)
+    for (let j = here(cells) - 1; j >= 0; j--)
+      if (!locked(...cells[j])) {
+        sel = { r: cells[j][0], c: cells[j][1] }
+        return set(sel.r, sel.c, '')
+      }
   }
   function check() {
     wrong = new Set(p.grid.flatMap((row, r) => row.flatMap((ch, c) => (fill[r][c] && fill[r][c] !== ch ? [`${r},${c}`] : []))))
@@ -107,7 +133,7 @@
     }
   }
   function hint() {
-    set(sel.r, sel.c, p.grid[sel.r][sel.c]!)
+    type(null)
     if (!pop.size) sfx.tap()
   }
   function fresh() {
@@ -178,7 +204,7 @@
       {/key}
       <button type="button" class="btn icon small" aria-label={t('next')} onclick={() => step(1)}><Icon name="next" size={20} stroke={2.8} /></button>
     </div>
-    <Keyboard {lang} onKey={key} onDelete={del} />
+    <Keyboard {lang} onKey={type} onDelete={del} />
   {/if}
 </main>
 

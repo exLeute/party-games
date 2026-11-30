@@ -4,6 +4,7 @@
   import Toggle from '../components/Toggle.svelte'
   import { defaultOptions, pool, themesFor, type DifficultyMode, type GameId, type Options } from '../lib/game'
   import { t, teamNames, type Key } from '../lib/i18n'
+  import { sillyName } from '../lib/names'
   import { load, save, settings } from '../lib/store.svelte'
   import { TEAM_COLORS } from '../lib/ui'
   import { WORDS } from '../words'
@@ -65,6 +66,7 @@
           <div class="row team">
             <span class="dot" style="background: {TEAM_COLORS[i]}"></span>
             <input class="grow" bind:value={o.teams[i]} maxlength="20" aria-label="{t('teamName')} {i + 1}" />
+            <button type="button" class="btn icon dice" aria-label={t('randomName')} onclick={() => (o.teams[i] = sillyName(settings.lang, o.teams))}><Icon name="dice" size={20} /></button>
             {#if o.teams.length > 2}
               <button type="button" class="btn icon" aria-label="{t('removeTeam')} {o.teams[i]}" onclick={() => removeTeam(i)}><Icon name="close" size={18} stroke={3} /></button>
             {/if}
@@ -130,6 +132,8 @@
 
 <style>
   .sec { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .dice:active :global(svg) { animation: roll .35s var(--bounce); }
+  @keyframes roll { from { transform: rotate(-180deg) scale(.6); } }
   .teambox { display: flex; flex-direction: column; gap: 8px; }
   .teambox + .teambox { padding-top: 10px; border-top: 2px dashed var(--line); }
   .team { gap: 10px; }
