@@ -31,17 +31,63 @@ function play(notes: Note[]) {
   }
 }
 
+/** Band-passed white noise sweeping from → to Hz: whooshes, swishes and crashes. */
+function noise(at: number, dur: number, from: number, to: number, vol = 0.08) {
+  if (!settings.sound || !ctx) return
+  const now = ctx.currentTime
+  const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate)
+  const d = buf.getChannelData(0)
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+  const src = ctx.createBufferSource()
+  const filter = ctx.createBiquadFilter()
+  const gain = ctx.createGain()
+  src.buffer = buf
+  filter.type = 'bandpass'
+  filter.Q.value = 1.2
+  filter.frequency.setValueAtTime(from, now + at)
+  filter.frequency.exponentialRampToValueAtTime(to, now + at + dur)
+  gain.gain.setValueAtTime(vol, now + at)
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + at + dur)
+  src.connect(filter).connect(gain).connect(ctx.destination)
+  src.start(now + at)
+}
+
 export function buzz(pattern: number | number[]) {
   if (settings.vibration && 'vibrate' in navigator) navigator.vibrate(pattern)
 }
 
+const semi = (f: number, n: number) => f * 2 ** (n / 12)
+
 export const sfx = {
   tap: () => play([[520, 0, 0.035, 'triangle', 0.08]]),
-  correct: () => { play([[660, 0, 0.08], [990, 0.07, 0.12]]); buzz(20) },
-  skip: () => { play([[300, 0, 0.09, 'sawtooth', 0.04], [200, 0.07, 0.12, 'sawtooth', 0.04]]); buzz(10) },
-  tick: () => play([[1200, 0, 0.03, 'square', 0.04]]),
-  count: () => play([[440, 0, 0.09, 'square', 0.05]]),
-  go: () => play([[880, 0, 0.18, 'square', 0.06]]),
-  timeUp: () => { play([[220, 0, 0.18, 'sawtooth', 0.07], [165, 0.16, 0.3, 'sawtooth', 0.07]]); buzz([120, 60, 120]) },
-  win: () => { play([[523, 0, 0.12], [659, 0.1, 0.12], [784, 0.2, 0.12], [1047, 0.3, 0.3]]); buzz([40, 40, 40, 40, 80]) },
+  /** Climbs a semitone per word in a streak, so a hot run audibly builds. */
+  correct: (streak = 1) => {
+    const up = Math.min(streak - 1, 12)
+    play([[semi(660, up), 0, 0.08], [semi(990, up), 0.07, 0.12], [semi(1320, up), 0.07, 0.1, 'triangle', 0.03]])
+    buzz(streak >= 3 ? [15, 30, 25] : 18)
+  },
+  fire: () => {
+    noise(0, 0.35, 400, 4000, 0.07)
+    play([[784, 0.05, 0.08], [988, 0.12, 0.08], [1319, 0.19, 0.18, 'square', 0.05], [1568, 0.19, 0.18, 'triangle', 0.04]])
+    buzz([20, 40, 20, 40, 60])
+  },
+  skip: () => {
+    noise(0, 0.16, 2500, 500, 0.05)
+    play([[300, 0, 0.09, 'sawtooth', 0.035], [200, 0.07, 0.12, 'sawtooth', 0.035]])
+    buzz([10, 50, 10])
+  },
+  /** Last seconds: higher ticks plus a light tap so the holder feels the pressure. */
+  tick: (s: number) => { play([[s <= 3 ? 1500 : 1200, 0, 0.03, 'square', 0.04]]); if (s <= 3) buzz(12) },
+  count: () => { play([[440, 0, 0.09, 'square', 0.05]]); buzz(15) },
+  go: () => { play([[880, 0, 0.18, 'square', 0.06], [1320, 0, 0.18, 'triangle', 0.03]]); noise(0, 0.25, 600, 3000, 0.05); buzz(40) },
+  timeUp: () => {
+    noise(0, 0.5, 1500, 120, 0.12)
+    play([[220, 0, 0.18, 'sawtooth', 0.07], [165, 0.16, 0.3, 'sawtooth', 0.07], [82, 0, 0.45, 'sine', 0.12]])
+    buzz([200, 80, 120, 80, 300])
+  },
+  win: () => {
+    noise(0, 0.4, 500, 5000, 0.05)
+    play([[523, 0, 0.12], [659, 0.1, 0.12], [784, 0.2, 0.12], [1047, 0.3, 0.3], [1319, 0.3, 0.3, 'triangle', 0.04]])
+    buzz([40, 40, 40, 40, 80, 60, 160])
+  },
 }

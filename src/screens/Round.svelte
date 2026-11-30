@@ -2,7 +2,7 @@
   import { onMount, untrack } from 'svelte'
   import Icon from '../components/Icon.svelte'
   import Modal from '../components/Modal.svelte'
-  import { roundPoints, type GameState, type Played, type Word } from '../lib/game'
+  import { roundPoints, wordPoints, type GameState, type Played, type Word } from '../lib/game'
   import { t, type Key } from '../lib/i18n'
   import { sfx } from '../lib/sound'
   import { popIn, toss } from '../lib/ui'
@@ -25,6 +25,10 @@
   let n = $state(0) // bumps on every new word, keys the card animation
   let dir = $state(1)
   let played = $state<Played[]>([])
+  let streak = $state(0)
+  let delta = $state<number | null>(null) // floating +N / −1 after each answer
+  let shake = $state(false)
+  const fire = $derived(streak >= 3)
 
   const sec = $derived(Math.ceil(remaining / 1000))
   const clock = $derived(`${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`)
@@ -35,13 +39,14 @@
   let deadline = 0
   let timer: ReturnType<typeof setInterval> | undefined
   let lastSec = Math.ceil(total / 1000)
+  let endTimer: ReturnType<typeof setTimeout> | undefined
 
   function tick() {
     remaining = Math.max(0, deadline - performance.now())
     const s = Math.ceil(remaining / 1000)
     if (s !== lastSec) {
       lastSec = s
-      if (s > 0 && s <= 5) sfx.tick()
+      if (s > 0 && s <= 5) sfx.tick(s)
     }
     if (remaining <= 0) timeUp()
   }
@@ -70,14 +75,23 @@
     if (phase !== 'play' || paused || !word) return
     dir = got ? 1 : -1
     played.push({ word, got })
-    got ? sfx.correct() : sfx.skip()
+    delta = got ? wordPoints(word, game.o) : game.o.skipPenalty ? -1 : 0
+    if (got) {
+      streak++
+      streak === 3 ? sfx.fire() : sfx.correct(streak)
+    } else {
+      streak = 0
+      sfx.skip()
+    }
     next()
   }
   function timeUp() {
     clearInterval(timer)
     phase = game.o.lastWord ? 'last' : 'done'
+    shake = true
     sfx.timeUp()
-    if (phase === 'done') onEnd($state.snapshot(played), null)
+    // Let the shake and buzzer land before leaving the screen.
+    if (phase === 'done') endTimer = setTimeout(() => onEnd($state.snapshot(played), null), 600)
   }
   function finishLast(guessedIt: boolean) {
     onEnd($state.snapshot(played), word ? { word: $state.snapshot(word), guessed: guessedIt } : null)
@@ -101,12 +115,13 @@
     return () => {
       clearInterval(iv)
       clearInterval(timer)
+      clearTimeout(endTimer)
       document.removeEventListener('visibilitychange', onHide)
     }
   })
 </script>
 
-<main class="screen fixed">
+<main class="screen fixed" class:shake onanimationend={(e) => { if (e.target === e.currentTarget) shake = false }}>
   <header class="row between">
     <button type="button" class="btn icon" aria-label={t('pause')} disabled={phase !== 'play'} onclick={() => (paused = true)}><Icon name="pause" stroke={3} /></button>
     <div class="who">
@@ -127,9 +142,11 @@
       {#key count}<div class="count display" in:popIn>{count}</div>{/key}
     {:else if word}
       {#key n}
-        <div class="box card" class:last={phase === 'last'} in:popIn out:toss={{ dir }}>
+        <div class="box card" class:last={phase === 'last'} class:fire={fire && phase === 'play'} in:popIn out:toss={{ dir }}>
           {#if phase === 'last'}
             <span class="tag pop">{t('lastWordTitle')}</span>
+          {:else if fire}
+            <span class="tag streak"><Icon name="flame" stroke={2.5} />×{streak}</span>
           {:else}
             <span class="tag" style="background: var(--yellow)">{t(word.d as Key)} · {t(`t_${word.theme}` as Key)}</span>
           {/if}
@@ -137,6 +154,9 @@
           <span class="muted hint">{phase === 'last' ? t('lastWordSub') : t(game.id === 'alias' ? 'aliasDesc' : 'charadesDesc')}</span>
         </div>
       {/key}
+      {#if delta}
+        {#key n}<span class="delta display" class:minus={delta < 0}>{delta > 0 ? `+${delta}` : '−1'}</span>{/key}
+      {/if}
     {/if}
   </div>
 
@@ -182,6 +202,29 @@
     padding: 20px; text-align: center; box-shadow: 6px 6px 0 var(--line); min-width: 0;
   }
   .card.last { background: var(--pink); color: var(--ink); }
+  .card.fire { background: var(--orange); color: var(--ink); box-shadow: 6px 6px 0 var(--red); }
+  .card.fire .hint { color: var(--ink); }
+  .streak { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; background: var(--red); color: var(--ink); animation: wiggle .5s ease-in-out infinite; }
+  .streak :global(svg) { width: 18px; height: 18px; }
+  .delta {
+    place-self: start end; z-index: 1; margin: -10px -4px 0 0; padding: 2px 10px; font-size: 22px;
+    background: var(--green); color: var(--ink); border: var(--bw) solid var(--line); border-radius: 12px;
+    pointer-events: none; animation: delta .7s ease-out both;
+  }
+  .delta.minus { background: var(--red); }
+  @keyframes delta {
+    0% { transform: translateY(10px) scale(.5) rotate(-8deg); opacity: 0; }
+    20% { transform: translateY(0) scale(1.15) rotate(4deg); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translateY(-34px) scale(.9) rotate(0); opacity: 0; }
+  }
+  .shake { animation: shake .45s cubic-bezier(.36, .07, .19, .97); }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(5px) rotate(.4deg); }
+    30%, 50%, 70% { transform: translateX(-9px) rotate(-.6deg); }
+    40%, 60% { transform: translateX(9px) rotate(.6deg); }
+  }
   .card.last .hint { color: var(--ink); }
   .word { font-size: clamp(26px, 9vw, 34px); line-height: 1.1; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
   .word.long { font-size: clamp(20px, 7vw, 28px); }

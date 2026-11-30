@@ -11,7 +11,7 @@
   let { id, onBack, onStart }: { id: GameId; onBack: () => void; onStart: (o: Options) => void } = $props()
 
   const allThemes = themesFor(id)
-  const saved = load<Options>(`opts-${id}`, defaultOptions(id, teamNames()))
+  const saved = load<Options>(`opts2-${id}`, defaultOptions(id, teamNames()))
   let o = $state<Options>({ ...saved, themes: saved.themes.filter((x) => allThemes.includes(x)) })
 
   const count = $derived(pool(WORDS[settings.lang], o).length)
@@ -27,7 +27,7 @@
   }
   function start() {
     o.teams = o.teams.map((n, i) => n.trim() || teamNames()[i] || `#${i + 1}`)
-    save(`opts-${id}`, o)
+    save(`opts2-${id}`, o)
     onStart($state.snapshot(o))
   }
 </script>

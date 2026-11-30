@@ -41,8 +41,39 @@ export const THEMES = [
   { id: 'nature', charades: true },
   { id: 'sport', charades: true },
   { id: 'actions', charades: true },
+  { id: 'body', charades: true },
+  { id: 'clothes', charades: true },
+  { id: 'transport', charades: true },
+  { id: 'tools', charades: true },
+  { id: 'tech', charades: true },
+  { id: 'arts', charades: true },
+  { id: 'school', charades: true },
+  { id: 'fantasy', charades: true },
+  { id: 'holidays', charades: true },
+  { id: 'emotions', charades: true },
+  { id: 'hobbies', charades: true },
   { id: 'ideas', charades: false },
 ] as const
+
+/** Parses word files: lines `easy: a, b, c` (also medium/hard); lines without a label continue the last one. */
+export function parseWords(files: Record<string, string>): WordData {
+  const data: WordData = {}
+  for (const [path, text] of Object.entries(files)) {
+    const theme = path.split('/').pop()!.replace(/\.txt$/, '')
+    const t: Partial<Record<Difficulty, string[]>> = (data[theme] = {})
+    let d: Difficulty | null = null
+    for (const line of text.split('\n')) {
+      const m = line.match(/^\s*(easy|medium|hard)\s*:(.*)$/)
+      if (m) d = m[1] as Difficulty
+      if (!d) continue
+      for (const w of (m ? m[2] : line).split(',')) {
+        const s = w.trim()
+        if (s) (t[d] ??= []).push(s)
+      }
+    }
+  }
+  return data
+}
 export const ADULT_THEME = 'adult'
 
 export const POINTS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 }

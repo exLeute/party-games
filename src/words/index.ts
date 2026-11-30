@@ -1,6 +1,10 @@
-import type { WordData } from '../lib/game'
+import { parseWords, type WordData } from '../lib/game'
 import type { Lang } from '../lib/store.svelte'
-import en from './en.json'
-import uk from './uk.json'
 
-export const WORDS: Record<Lang, WordData> = { en, uk }
+// One file per theme: src/words/<lang>/<theme>.txt
+const files = (glob: Record<string, unknown>) => parseWords(glob as Record<string, string>)
+
+export const WORDS: Record<Lang, WordData> = {
+  en: files(import.meta.glob('./en/*.txt', { query: '?raw', import: 'default', eager: true })),
+  uk: files(import.meta.glob('./uk/*.txt', { query: '?raw', import: 'default', eager: true })),
+}
