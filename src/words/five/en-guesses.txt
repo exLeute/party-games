@@ -1,0 +1,34 @@
+# Extra words accepted as guesses (never picked as the answer). Answers and five-letter Alias words count too.
+about, above, actor, adult, after, again, agree, ahead, alarm, album, alert, alike, alive, allow, alone, along
+alter, among, angel, anger, angle, angry, ankle, apart, arena, argue, arise, armor, arrow, aside, asset, audio
+avoid, awake, award, aware, awful, bacon, badge, baker, basic, basin, basis, batch, beast, began, begin, being
+below, birth, blade, blame, blank, blast, blend, bless, blind, block, blood, bloom, blown, blues, blunt, boast
+bonus, boost, booth, bored, bound, boxer, brand, brass, brave, break, breed, brief, bring, broad, broke, brown
+build, built, bunch, burst, buyer, cable, carry, catch, cause, chain, charm, chart, chase, cheap, check, cheek
+cheer, chest, chief, child, chill, choir, chose, civil, claim, class, clean, clear, clerk, click, cliff, climb
+close, cloth, coach, coast, color, count, court, cover, crack, craft, crash, crazy, creek, crime, crisp, cross
+crowd, cruel, crush, curve, cycle, daily, dairy, death, debut, delay, depth, dirty, ditch, doubt, dough, draft
+drain, drama, drawn, drive, drove, dying, early, eaten, elbow, elder, elect, empty, enemy, enjoy, enter, entry
+equal, error, event, every, exact, exist, extra, faith, false, fancy, fault, feast, fewer, fiber, fifth, fifty
+final, first, flash, fleet, flesh, floor, fluid, focus, force, forth, forty, forum, found, frame, frank, fresh
+front, frost, fully, funny, ghost, given, glare, going, goose, grace, grade, grain, grand, grant, great, green
+greet, grill, gross, group, grown, guard, guess, guest, guide, habit, harsh, haunt, heavy, hello, hobby, hotel
+human, humor, hurry, ideal, image, inner, input, issue, jelly, jewel, joint, judge, juicy, kneel, label, large
+laser, later, layer, learn, least, leave, legal, level, lever, limit, liver, local, logic, loose, lover, lower
+loyal, major, maker, march, match, maybe, mayor, meant, medal, media, mercy, merry, minor, minus, mixed, model
+month, moral, motor, mount, mouth, movie, muddy, naked, nerve, never, newly, niece, noble, north, novel, nurse
+occur, offer, often, order, other, outer, owner, panel, panic, patch, pause, peace, penny, phase, piece, pitch
+place, plain, point, polar, porch, pound, power, press, price, pride, prime, print, prior, proof, proud, prove
+pupil, puppy, purse, quick, quite, quote, raise, range, rapid, ratio, reach, react, ready, realm, refer, relax
+reply, rider, ridge, rifle, right, rigid, rival, roast, rough, round, route, royal, rural, sadly, saint, scale
+scare, scene, scent, scope, score, scout, screw, seize, sense, serve, seven, shade, shake, shall, shame, shape
+share, sharp, sheet, shelf, shift, shine, shock, shoot, short, shout, sight, silly, since, sixth, sixty, skill
+slave, slice, slope, small, smart, smell, smoke, solid, solve, sorry, south, spare, speak, speed, spend, spent
+spill, spine, spite, split, spoke, spray, staff, stage, stair, stake, stamp, stand, stare, start, state, steam
+steel, steep, stick, still, stock, stood, store, story, stove, strip, stuck, study, stuff, style, sugar, suite
+super, swear, sweat, sweep, swift, sword, taste, teach, thank, theft, their, theme, there, these, thick, thief
+thing, think, third, those, three, threw, throw, tight, timer, tired, title, today, topic, total, touch, tough
+towel, toxic, trace, track, trade, trail, treat, trend, trial, tribe, trick, tried, troop, trust, truth, twice
+twist, under, union, unity, until, upper, upset, urban, usage, usual, valid, value, vapor, visit, vital, vivid
+vocal, waste, weird, which, while, white, whole, whose, woman, women, worry, worse, worst, worth, would, wound
+write, wrong, wrote, yield, young, youth

@@ -45,21 +45,22 @@
 </div>
 
 <style>
-  .kb { display: flex; flex-direction: column; gap: 8px; }
-  .kr { display: flex; justify-content: center; gap: clamp(3px, 1.2vw, 5px); }
+  /* Runs nearly edge to edge and drops the hard shadows so every key gets as much width as possible. */
+  .kb { display: flex; flex-direction: column; gap: 7px; margin: 0 calc(6px - var(--pad)); }
+  .kr { display: flex; justify-content: center; gap: 4px; }
   .key {
     /* Same width for every letter key across rows, so rows line up like a real keyboard. */
-    flex: 0 1 calc((100% - (var(--n) - 1) * 5px) / var(--n)); min-width: 0; max-width: 42px;
-    height: clamp(40px, 6.4dvh, 52px); padding: 0;
+    flex: 0 1 calc((100% - (var(--n) - 1) * 4px) / var(--n)); min-width: 0; max-width: 48px;
+    height: clamp(42px, 6.6dvh, 54px); padding: 0;
     display: grid; place-items: center;
     background: var(--surface); color: var(--text);
-    border: var(--bw) solid var(--line); border-radius: 9px; box-shadow: 2px 2px 0 var(--line);
-    font-size: clamp(14px, 4.2vw, 17px); font-weight: 800; text-transform: uppercase;
-    transition: transform .06s, box-shadow .06s, background-color .25s;
+    border: 2px solid var(--line); border-radius: 8px;
+    font-family: var(--display); font-size: clamp(14px, 4.6vw, 19px); font-weight: 800; text-transform: uppercase;
+    transition: transform .06s, background-color .25s;
   }
-  .key:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--line); }
-  .key.wide { flex: 1.5 1 0; max-width: 64px; }
-  .enter { background: var(--green); color: var(--ink); font-size: 11px; }
+  .key:active { transform: scale(.9); filter: brightness(.9); }
+  .key.wide { flex: 1.5 1 0; max-width: 72px; }
+  .enter { background: var(--green); color: var(--ink); font-family: var(--body); font-size: 12px; }
   .g { background: var(--green); color: var(--ink); }
   .y { background: var(--yellow); color: var(--ink); }
   .x { background: var(--absent); }

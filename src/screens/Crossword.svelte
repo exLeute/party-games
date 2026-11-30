@@ -38,9 +38,18 @@
   const solvedN = $derived(p.words.filter(right).length)
   const solved = $derived(solvedN === p.words.length)
 
-  $effect(() => {
+  const solvedCells = $derived(new Set(p.words.filter(right).flatMap((w) => cellsOf(w).map(([r, c]) => `${r},${c}`))))
+  // Cells of the word just completed, with each one's delay, so the word jumps as a wave.
+  let pop = $state(new Map<string, number>())
+  let popTimer: ReturnType<typeof setTimeout> | undefined
+  onDestroy(() => clearTimeout(popTimer))
+  function celebrate(ws: Placed[]) {
+    pop = new Map(ws.flatMap((w) => cellsOf(w).map(([r, c], k) => [`${r},${c}`, k * 55] as const)))
+    clearTimeout(popTimer)
+    popTimer = setTimeout(() => (pop = new Map()), 1200)
     if (solved) sfx.win()
-  })
+    else sfx.correct(solvedN)
+  }
 
   function toast(s: string) {
     msg = s
@@ -63,9 +72,13 @@
   }
   const step = (d: number) => go(p.words[(p.words.indexOf(cur) + d + p.words.length) % p.words.length])
   function set(r: number, c: number, ch: string) {
+    const through = [wordAt(r, c, false), wordAt(r, c, true)].filter((w) => !!w)
+    const was = through.map(right)
     fill[r][c] = ch
     wrong.delete(`${r},${c}`)
     wrong = new Set(wrong)
+    const done = through.filter((w, i) => !was[i] && right(w))
+    if (done.length) celebrate(done)
   }
   function key(k: string) {
     if (solved) return
@@ -95,7 +108,7 @@
   }
   function hint() {
     set(sel.r, sel.c, p.grid[sel.r][sel.c]!)
-    sfx.tap()
+    if (!pop.size) sfx.tap()
   }
   function fresh() {
     p = buildCrossword(CLUES[lang])
@@ -132,8 +145,10 @@
               class:word={!solved && inCur.has(k)}
               class:cursor={!solved && sel.r === r && sel.c === c}
               class:wrong={wrong.has(k)}
+              class:ok={solvedCells.has(k)}
+              class:hop={pop.has(k)}
               class:done={solved}
-              style="--d: {(r + c) * 40}ms"
+              style="--d: {solved ? (r + c) * 40 : (pop.get(k) ?? 0)}ms"
               aria-label={nums.has(k) ? String(nums.get(k)) : undefined}
               onclick={() => tap(r, c)}
             >
@@ -186,24 +201,34 @@
   .sq { width: 34px; padding: 0; justify-content: center; }
   .wrap { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
   /* Square cells, as large as the space allows. */
+  /* Letter tiles floating on the page, like Five Letters: no board behind them. */
   .grid {
-    --cell: min(calc((100cqw - 10px) / var(--cols)), calc((100cqh - 10px) / var(--rows)), 52px);
-    display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell);
-    gap: 2px; padding: 0; background: var(--block);
-    border: var(--bw) solid var(--line); border-radius: 12px; box-shadow: 5px 5px 0 var(--line); overflow: hidden;
+    --g: clamp(2px, 1cqw, 4px);
+    --cell: min(calc((100cqw - 8px - (var(--cols) - 1) * var(--g)) / var(--cols)), calc((100cqh - 8px - (var(--rows) - 1) * var(--g)) / var(--rows)), 50px);
+    display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell); gap: var(--g);
   }
   .cell {
-    position: relative; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0;
-    background: var(--cell-bg); color: var(--text);
+    position: relative; display: grid; place-items: center; padding: 0;
+    background: var(--surface); color: var(--text);
+    border: 2px solid var(--line); border-radius: calc(var(--cell) * .2);
     font-family: var(--display); font-weight: 800; font-size: calc(var(--cell) * .5); text-transform: uppercase;
-    transition: background-color .12s;
+    transition: background-color .15s, transform .15s var(--bounce);
   }
-  .block { background: var(--block); }
+  .block { visibility: hidden; }
+  .ok { background: var(--green); color: var(--ink); }
   .word { background: #FFE08A; color: var(--ink); }
-  .cursor { background: var(--orange); color: var(--ink); }
+  .cursor { background: var(--orange); color: var(--ink); transform: scale(1.06); z-index: 1; }
   .wrong { background: var(--red); color: var(--ink); }
+  /* A finished word jumps as a wave and each tile sends out a ring. */
+  .hop { z-index: 2; animation: hop .45s var(--bounce) var(--d) both; }
+  .hop::after {
+    content: ''; position: absolute; inset: -2px; border: 3px solid var(--green); border-radius: inherit;
+    animation: ring .6s ease-out var(--d) both; pointer-events: none;
+  }
+  @keyframes hop { 0% { transform: none; } 40% { transform: translateY(-35%) scale(1.15) rotate(-6deg); background: var(--yellow); } 100% { transform: none; } }
+  @keyframes ring { from { transform: scale(1); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
   .done { animation: glow .5s var(--d) both; }
-  @keyframes glow { 0% { background: var(--cell-bg); } 40% { background: var(--yellow); transform: scale(1.12); } 100% { background: var(--green); color: var(--ink); } }
+  @keyframes glow { 0% { background: var(--surface); } 40% { background: var(--yellow); transform: scale(1.12); } 100% { background: var(--green); color: var(--ink); } }
   .num { position: absolute; top: 1px; left: 3px; font-family: var(--body); font-size: clamp(8px, calc(var(--cell) * .26), 11px); font-weight: 800; line-height: 1; }
   .clue {
     display: flex; align-items: center; gap: 10px; min-height: 66px; padding: 8px 10px;

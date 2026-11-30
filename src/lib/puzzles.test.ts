@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CLUES, FIVE } from '../words'
+import { CLUES, FIVE, GUESSES } from '../words'
 import { buildCrossword, cellsOf, KEYS, keyMarks, score } from './puzzles'
 
 describe('five letters', () => {
@@ -53,6 +53,11 @@ describe('puzzle words', () => {
       expect(FIVE[lang].length).toBeGreaterThan(100)
       expect(FIVE[lang].filter((w) => [...w].length !== 5 || !typeable(w))).toEqual([])
       expect(FIVE[lang].filter((w, i, a) => a.indexOf(w) !== i)).toEqual([])
+    })
+    it(`${lang}: accepts real guesses only`, () => {
+      expect(GUESSES[lang].size).toBeGreaterThan(800)
+      expect(FIVE[lang].every((w) => GUESSES[lang].has(w))).toBe(true)
+      expect(GUESSES[lang].has(lang === 'en' ? 'qzxwv' : 'йцукж')).toBe(false)
     })
     it(`${lang}: clue words are typeable, 3-9 letters and unique`, () => {
       const ws = CLUES[lang].map((c) => c.w)

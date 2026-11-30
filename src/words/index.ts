@@ -1,5 +1,5 @@
 import { parseWords, type WordData } from '../lib/game'
-import { parseClues, parseList, type Clue } from '../lib/puzzles'
+import { KEYS, parseClues, parseList, type Clue } from '../lib/puzzles'
 import type { Lang } from '../lib/store.svelte'
 
 // One file per theme: src/words/<lang>/<theme>.txt
@@ -14,4 +14,11 @@ export const WORDS: Record<Lang, WordData> = {
 const five = import.meta.glob<string>('./five/*.txt', { query: '?raw', import: 'default', eager: true })
 const cross = import.meta.glob<string>('./cross/*.txt', { query: '?raw', import: 'default', eager: true })
 export const FIVE: Record<Lang, string[]> = { en: parseList(five['./five/en.txt']), uk: parseList(five['./five/uk.txt']) }
+/** Real words a guess may be: the answers, src/words/five/<lang>-guesses.txt, and every five-letter Alias word. */
+const guesses = (lang: Lang) => {
+  const keys = new Set(KEYS[lang].join(''))
+  const alias = Object.values(WORDS[lang]).flatMap((levels) => Object.values(levels).flat())
+  return new Set([...FIVE[lang], ...parseList(five[`./five/${lang}-guesses.txt`]), ...alias].filter((w) => [...w].length === 5 && [...w].every((ch) => keys.has(ch))))
+}
+export const GUESSES: Record<Lang, Set<string>> = { en: guesses('en'), uk: guesses('uk') }
 export const CLUES: Record<Lang, Clue[]> = { en: parseClues(cross['./cross/en.txt']), uk: parseClues(cross['./cross/uk.txt']) }

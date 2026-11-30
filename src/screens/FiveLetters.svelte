@@ -7,7 +7,7 @@
   import { keyMarks, score, type Mark } from '../lib/puzzles'
   import { buzz, sfx } from '../lib/sound'
   import { load, save, settings } from '../lib/store.svelte'
-  import { FIVE } from '../words'
+  import { FIVE, GUESSES } from '../words'
 
   let { onBack }: { onBack: () => void } = $props()
 
@@ -71,6 +71,12 @@
     if ([...typed].length < 5) {
       bad = true
       toast(t('tooShort'))
+      buzz([10, 40, 10])
+      return
+    }
+    if (!GUESSES[lang].has(typed)) {
+      bad = true
+      toast(t('notWord'))
       buzz([10, 40, 10])
       return
     }
