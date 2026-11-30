@@ -5,7 +5,7 @@
   import { applyTurn, buildDeck, draw, newGame, pool, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
   import { t } from './lib/i18n'
   import { load, markSeen, save, seenWords, settings } from './lib/store.svelte'
-  import { screenIn } from './lib/ui'
+  import { screenIn, scrollbars } from './lib/ui'
   import Home from './screens/Home.svelte'
   import Review from './screens/Review.svelte'
   import Round from './screens/Round.svelte'
@@ -126,7 +126,7 @@
 </script>
 
 {#key screen}
-  <div class="page" in:screenIn>
+  <div class="page" in:screenIn use:scrollbars>
     {#if screen === 'home'}
       <Home
         onPlay={(id) => { setupId = id; screen = 'setup' }}

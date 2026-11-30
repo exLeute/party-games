@@ -46,36 +46,55 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+/* App shell: the document itself never scrolls (no pull-to-refresh, no rubber band);
+   only a screen that really overflows scrolls inside itself. */
+html, body, #app, .page { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--body);
   font-weight: 700;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  overscroll-behavior: none;
   transition: background-color .2s;
+  /* Feels like an app, not a page: no text selection, no long-press menus, no image dragging. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
-/* clip, not hidden: slide-in animations must never widen the page (phones would zoom out). */
-html, body, #app { overflow-x: clip; }
-#app { height: 100%; }
+input { -webkit-user-select: text; user-select: text; }
+img, svg { -webkit-user-drag: none; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
+/* Native scrollbars differ per device, so they are hidden and ui.ts draws one in the app's style. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+.thumb {
+  position: fixed; z-index: 40; width: 5px; border-radius: 3px;
+  background: var(--line); opacity: 0; pointer-events: none;
+  transition: opacity .25s;
+}
+
 /* Screen shell: phone-width column, safe areas, never wider than a phone layout. */
 .screen {
-  min-height: 100dvh;
+  height: 100%;
   max-width: 520px;
   margin: 0 auto;
   padding: calc(env(safe-area-inset-top) + 20px) var(--pad) calc(env(safe-area-inset-bottom) + 20px);
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.screen.fixed { height: 100dvh; min-height: 0; overflow: hidden; }
+.screen > * { flex-shrink: 0; }
+.screen.fixed { overflow: hidden; }
+.screen.fixed > .scroll { flex-shrink: 1; }
 
 .display { font-family: var(--display); font-weight: 800; }
 .upper { text-transform: uppercase; }
@@ -136,7 +155,7 @@ h1, h2, h3, p { margin: 0; }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Scrolling middle of a .fixed screen; padding keeps hard shadows from being clipped. */
 .scroll {
-  flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 12px;
   display: flex; flex-direction: column; gap: 16px;
 }

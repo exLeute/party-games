@@ -14,8 +14,10 @@ export default defineConfig({
         name: 'Party Games',
         short_name: 'Party Games',
         description: 'Alias, Charades and more: pass-the-phone party games.',
-        theme_color: '#FFF1C9',
-        background_color: '#FFF1C9',
+        // Android paints its system bars from these install-time colours, not from the page,
+        // so they match the dark theme (a dark bar also sits fine under the light theme).
+        theme_color: '#161616',
+        background_color: '#161616',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '.',

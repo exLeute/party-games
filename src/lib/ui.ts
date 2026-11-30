@@ -2,6 +2,34 @@ import { backOut, cubicIn } from 'svelte/easing'
 
 export const TEAM_COLORS = ['var(--yellow)', 'var(--blue)', 'var(--green)', 'var(--pink)', 'var(--orange)', 'var(--purple)']
 
+/** Svelte action for a screen: gives every scrolling area in it the app's own scrollbar,
+ *  shown while scrolling, so it looks the same on every phone. */
+export function scrollbars(page: HTMLElement) {
+  const cleanups = [...page.querySelectorAll<HTMLElement>('.screen, .scroll')].map((node) => {
+    const thumb = document.createElement('div')
+    thumb.className = 'thumb'
+    document.body.appendChild(thumb)
+    let hide: ReturnType<typeof setTimeout> | undefined
+    const update = () => {
+      const { scrollTop, scrollHeight, clientHeight } = node
+      if (scrollHeight <= clientHeight + 1) return
+      const r = node.getBoundingClientRect()
+      const h = Math.max(36, (clientHeight * clientHeight) / scrollHeight)
+      const top = r.top + 6 + ((clientHeight - h - 12) * scrollTop) / (scrollHeight - clientHeight)
+      Object.assign(thumb.style, { top: `${top}px`, left: `${r.right - 9}px`, height: `${h}px`, opacity: '1' })
+      clearTimeout(hide)
+      hide = setTimeout(() => (thumb.style.opacity = '0'), 800)
+    }
+    node.addEventListener('scroll', update, { passive: true })
+    return () => {
+      node.removeEventListener('scroll', update)
+      clearTimeout(hide)
+      thumb.remove()
+    }
+  })
+  return { destroy: () => cleanups.forEach((c) => c()) }
+}
+
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function screenIn(_: Element) {
