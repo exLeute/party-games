@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte'
+  import { backOut } from 'svelte/easing'
   import Icon from '../components/Icon.svelte'
   import Modal from '../components/Modal.svelte'
   import { roundPoints, wordPoints, type GameState, type Played, type Word } from '../lib/game'
@@ -29,6 +30,27 @@
   let delta = $state<number | null>(null) // floating +N / −1 after each answer
   let shake = $state(false)
   const fire = $derived(streak >= 3)
+  const heat = $derived(Math.min(streak - 3, 6)) // flames grow with every extra word
+
+  /** A row of outlined flame tongues in a 400×200 box; overshoots the sides so no edge stroke shows. */
+  function tongues(peaks: number[], base: number) {
+    const w = 420 / peaks.length
+    const v = 200 - base
+    let d = `M-10 210L-10 ${v}`
+    peaks.forEach((h, i) => {
+      const x = -10 + i * w, p = 200 - h
+      d += `C${x + w * 0.35} ${v - 10} ${x + w * 0.3} ${p + 30} ${x + w * 0.55} ${p}`
+      d += `C${x + w * 0.6} ${p + 35} ${x + w * 0.8} ${v - 15} ${x + w} ${v}`
+    })
+    return d + 'L410 210Z'
+  }
+  const FLAMES = [
+    { d: tongues([170, 140, 190, 150, 175], 95), fill: 'var(--red)' },
+    { d: tongues([120, 145, 105, 150, 115, 135], 60), fill: 'var(--orange)' },
+    { d: tongues([75, 95, 65, 90, 70, 100, 80], 32), fill: 'var(--yellow)' },
+  ]
+  const rise = (_: Element) => ({ duration: 320, easing: backOut, css: (t: number) => `transform: translateY(${(1 - t) * 100}%)` })
+  const sink = (_: Element) => ({ duration: 220, css: (t: number) => `transform: translateY(${(1 - t) * 100}%)` })
 
   const sec = $derived(Math.ceil(remaining / 1000))
   const clock = $derived(`${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`)
@@ -121,6 +143,15 @@
   })
 </script>
 
+{#if fire && phase === 'play'}
+  <div class="flames" style="height: calc(36% + {heat} * 4%)" in:rise out:sink aria-hidden="true">
+    {#each FLAMES as f, i}
+      <svg class="layer l{i}" viewBox="0 0 400 200" preserveAspectRatio="none"><path d={f.d} fill={f.fill} /></svg>
+    {/each}
+    {#each [12, 34, 58, 77, 90] as x, i}<span class="ember" style="left: {x}%; --i: {i}"></span>{/each}
+  </div>
+{/if}
+
 <main class="screen fixed" class:shake onanimationend={(e) => { if (e.target === e.currentTarget) shake = false }}>
   <header class="row between">
     <button type="button" class="btn icon" aria-label={t('pause')} disabled={phase !== 'play'} onclick={() => (paused = true)}><Icon name="pause" stroke={3} /></button>
@@ -142,7 +173,7 @@
       {#key count}<div class="count display" in:popIn>{count}</div>{/key}
     {:else if word}
       {#key n}
-        <div class="box card" class:last={phase === 'last'} class:fire={fire && phase === 'play'} in:popIn out:toss={{ dir }}>
+        <div class="box card" class:last={phase === 'last'} in:popIn out:toss={{ dir }}>
           {#if phase === 'last'}
             <span class="tag pop">{t('lastWordTitle')}</span>
           {:else if fire}
@@ -171,7 +202,7 @@
       <button type="button" class="btn big go wide2" data-quiet disabled={phase !== 'play'} onclick={() => answer(true)}>{t('got')}</button>
     </div>
   {/if}
-  <p class="stats muted">{t('stats', { g: guessed, s: played.length - guessed })}</p>
+  <p class="stats muted" class:hot={fire && phase === 'play'}>{t('stats', { g: guessed, s: played.length - guessed })}</p>
 </main>
 
 {#if paused}
@@ -202,8 +233,30 @@
     padding: 20px; text-align: center; box-shadow: 6px 6px 0 var(--line); min-width: 0;
   }
   .card.last { background: var(--pink); color: var(--ink); }
-  .card.fire { background: var(--orange); color: var(--ink); box-shadow: 6px 6px 0 var(--red); }
-  .card.fire .hint { color: var(--ink); }
+  main { position: relative; z-index: 1; }
+  .flames {
+    position: fixed; inset: auto 0 0 0; z-index: 0; pointer-events: none;
+    transition: height .35s var(--bounce);
+  }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
+  .layer path { stroke: var(--line); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .l0 { animation: flick .55s ease-in-out infinite alternate; }
+  .l1 { animation: flick .42s ease-in-out -.2s infinite alternate-reverse; }
+  .l2 { animation: flick .36s ease-in-out -.1s infinite alternate; }
+  @keyframes flick {
+    from { transform: scaleY(.9) skewX(-3deg); }
+    to { transform: scaleY(1.07) skewX(3deg); }
+  }
+  .ember {
+    position: absolute; bottom: 30%; width: 10px; height: 10px; background: var(--yellow);
+    border: 2.5px solid var(--line); border-radius: 2px;
+    animation: ember 1.1s ease-out infinite both; animation-delay: calc(var(--i) * -0.23s);
+  }
+  .ember:nth-child(even) { background: var(--orange); width: 8px; height: 8px; }
+  @keyframes ember {
+    from { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+    to { transform: translateY(-140px) rotate(200deg) scale(.4); opacity: 0; }
+  }
   .streak { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; background: var(--red); color: var(--ink); animation: wiggle .5s ease-in-out infinite; }
   .streak :global(svg) { width: 18px; height: 18px; }
   .delta {
@@ -234,5 +287,6 @@
   /* Content-sized so long labels (ПРОПУСТИТИ) keep their padding on narrow phones. */
   .actions .btn { flex: 1 1 auto; min-width: 0; padding: 0 12px; font-size: clamp(14px, 4.4vw, 17px); letter-spacing: 0; }
   .actions .wide2 { flex-grow: 1.4; }
-  .stats { text-align: center; font-size: 13px; font-weight: 800; }
+  .stats { align-self: center; text-align: center; font-size: 13px; font-weight: 800; padding: 2px 10px; border: var(--bw) solid transparent; border-radius: 10px; }
+  .stats.hot { background: var(--surface); color: var(--text); border-color: var(--line); }
 </style>
