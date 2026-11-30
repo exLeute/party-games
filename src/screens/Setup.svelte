@@ -12,7 +12,13 @@
 
   const allThemes = themesFor(id)
   const saved = load<Options>(`opts2-${id}`, defaultOptions(id, teamNames()))
-  let o = $state<Options>({ ...saved, themes: saved.themes.filter((x) => allThemes.includes(x)) })
+  let o = $state<Options>({
+    ...saved,
+    themes: saved.themes.filter((x) => allThemes.includes(x)),
+    players: saved.teams.map((_, i) => saved.players?.[i] ?? []), // older saves have no players
+  })
+  let drafts = $state<string[]>([])
+  const team = (i: number) => o.players![i] // always padded to one list per team
 
   const count = $derived(pool(WORDS[settings.lang], o).length)
   const levels: DifficultyMode[] = ['easy', 'medium', 'hard', 'roulette']
@@ -24,9 +30,22 @@
   function addTeam() {
     const name = teamNames().find((n) => !o.teams.includes(n)) ?? `${t('teams')} ${o.teams.length + 1}`
     o.teams.push(name)
+    o.players!.push([])
+  }
+  function removeTeam(i: number) {
+    o.teams.splice(i, 1)
+    o.players!.splice(i, 1)
+    drafts.splice(i, 1)
+  }
+  function addPlayer(i: number) {
+    const name = (drafts[i] ?? '').trim()
+    if (name && !team(i).includes(name)) team(i).push(name)
+    drafts[i] = ''
   }
   function start() {
     o.teams = o.teams.map((n, i) => n.trim() || teamNames()[i] || `#${i + 1}`)
+    o.players = o.teams.map((_, i) => [...team(i), ...((drafts[i] ?? '').trim() ? [drafts[i].trim()] : [])])
+    drafts = []
     save(`opts2-${id}`, o)
     onStart($state.snapshot(o))
   }
@@ -42,14 +61,28 @@
     <section class="box sec rise" style="--i: 0">
       <h2 class="label">{t('teams')}</h2>
       {#each o.teams as _, i (i)}
-        <div class="row team pop">
-          <span class="dot" style="background: {TEAM_COLORS[i]}"></span>
-          <input class="grow" bind:value={o.teams[i]} maxlength="20" aria-label="{t('teamName')} {i + 1}" />
-          {#if o.teams.length > 2}
-            <button type="button" class="btn icon" aria-label="{t('removeTeam')} {o.teams[i]}" onclick={() => o.teams.splice(i, 1)}><Icon name="close" size={18} stroke={3} /></button>
-          {/if}
+        <div class="teambox pop">
+          <div class="row team">
+            <span class="dot" style="background: {TEAM_COLORS[i]}"></span>
+            <input class="grow" bind:value={o.teams[i]} maxlength="20" aria-label="{t('teamName')} {i + 1}" />
+            {#if o.teams.length > 2}
+              <button type="button" class="btn icon" aria-label="{t('removeTeam')} {o.teams[i]}" onclick={() => removeTeam(i)}><Icon name="close" size={18} stroke={3} /></button>
+            {/if}
+          </div>
+          <div class="players">
+            {#each team(i) as p, j (p)}
+              <button type="button" class="chip player pop" data-quiet aria-label="{t('removePlayer')} {p}" onclick={() => team(i).splice(j, 1)}>
+                <span class="ellipsis">{p}</span><Icon name="close" size={14} stroke={3} />
+              </button>
+            {/each}
+            <form class="add" onsubmit={(e) => { e.preventDefault(); addPlayer(i) }}>
+              <input class="grow" bind:value={drafts[i]} placeholder={t('addPlayer')} maxlength="16" enterkeyhint="done" aria-label="{t('addPlayer')} · {o.teams[i]}" />
+              <button type="submit" class="btn icon small" aria-label={t('addPlayer')} disabled={!drafts[i]?.trim()}><Icon name="plus" size={18} stroke={3} /></button>
+            </form>
+          </div>
         </div>
       {/each}
+      <p class="hint">{t('playersHint')}</p>
       {#if o.teams.length < TEAM_COLORS.length}
         <button type="button" class="btn wide" onclick={addTeam}><Icon name="plus" size={18} stroke={3} />{t('addTeam')}</button>
       {/if}
@@ -97,7 +130,14 @@
 
 <style>
   .sec { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .teambox { display: flex; flex-direction: column; gap: 8px; }
+  .teambox + .teambox { padding-top: 10px; border-top: 2px dashed var(--line); }
   .team { gap: 10px; }
+  .players { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 30px; }
+  .player { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 36px; padding: 0 8px 0 12px; text-transform: none; font-size: 15px; letter-spacing: 0; }
+  .add { display: flex; gap: 6px; flex: 1 1 140px; min-width: 0; }
+  .add input { height: 36px; font-size: 16px; font-weight: 700; border-radius: 9px; }
+  .small { width: 36px; height: 36px; flex: none; border-radius: 9px; }
   .dot { flex: none; width: 20px; height: 20px; border: var(--bw) solid var(--line); border-radius: 6px; }
   input {
     min-width: 0; height: 44px; padding: 0 12px;

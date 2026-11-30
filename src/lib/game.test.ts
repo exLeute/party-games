@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyTurn, buildDeck, defaultOptions, draw, newGame, pool, roundPoints, winner, type WordData } from './game'
+import { applyTurn, buildDeck, defaultOptions, draw, explainer, guessers, longestStreak, newGame, pool, roundPoints, winner, type Played, type WordData } from './game'
 
 const data: WordData = {
   animals: { easy: ['cat', 'dog'], medium: ['otter'], hard: ['axolotl'] },
@@ -52,5 +52,26 @@ describe('winner', () => {
     expect(winner(g([10, 3], [1, 0], { equalTurns: false }))).toBe(0)
     expect(winner(g([12, 12], [2, 2]))).toBeNull()
     expect(winner(g([9, 3], [2, 2]))).toBeNull()
+  })
+})
+
+describe('players and records', () => {
+  const w = (got: boolean): Played => ({ word: { w: got ? 'yes' : 'no', d: 'easy', theme: 'animals' }, got })
+
+  it('rotates the explainer each turn of that team', () => {
+    let g = newGame('alias', opts({ players: [['Ann', 'Bob', 'Cat'], []] }), [])
+    expect([explainer(g), guessers(g)]).toEqual(['Ann', ['Bob', 'Cat']])
+    g = applyTurn(g, [], null, null) // team A done
+    expect(explainer(g)).toBeNull() // team B has no names
+    g = applyTurn(g, [], null, null)
+    expect(explainer(g)).toBe('Bob')
+  })
+
+  it('tracks best round, longest streak and missed words', () => {
+    expect(longestStreak([w(true), w(true), w(false), w(true), w(true), w(true)])).toBe(3)
+    let g = newGame('alias', opts({ players: [['Ann'], []] }), [])
+    g = applyTurn(g, [w(true), w(true), w(false)], null, null)
+    g = applyTurn(g, [w(true)], null, null)
+    expect(g.stats).toEqual({ bestRound: { who: 'Ann', team: 0, n: 2 }, bestStreak: { who: 'Ann', team: 0, n: 2 }, missed: ['no'] })
   })
 })

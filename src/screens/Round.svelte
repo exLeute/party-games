@@ -3,7 +3,7 @@
   import { backOut } from 'svelte/easing'
   import Icon from '../components/Icon.svelte'
   import Modal from '../components/Modal.svelte'
-  import { roundPoints, wordPoints, type GameState, type Played, type Word } from '../lib/game'
+  import { explainer, roundPoints, wordPoints, type GameState, type Played, type Word } from '../lib/game'
   import { t, type Key } from '../lib/i18n'
   import { sfx } from '../lib/sound'
   import { popIn, toss } from '../lib/ui'
@@ -30,6 +30,7 @@
   let delta = $state<number | null>(null) // floating +N / −1 after each answer
   let shake = $state(false)
   const fire = $derived(streak >= 3)
+  const who = explainer(game) // fixed for the whole round
   const heat = $derived(Math.min(streak - 3, 6)) // flames grow with every extra word
 
   /** A row of outlined flame tongues in a 400×200 box; overshoots the sides so no edge stroke shows. */
@@ -148,7 +149,7 @@
     <button type="button" class="btn icon" aria-label={t('pause')} disabled={phase !== 'play'} onclick={() => (paused = true)}><Icon name="pause" stroke={3} /></button>
     <div class="who">
       <span class="label">{t('round', { n: Math.min(...game.turns) + 1 })}</span>
-      <span class="ellipsis team">{game.o.teams[game.team]}</span>
+      <span class="ellipsis team">{who ? `${who} · ${game.o.teams[game.team]}` : game.o.teams[game.team]}</span>
     </div>
     {#key score}<span class="score display bump">{score}</span>{/key}
   </header>
@@ -159,7 +160,7 @@
   </div>
   <div class="bar"><div class="fill" style="width: {(remaining / total) * 100}%"></div></div>
 
-  <div class="stage">
+  <div class="stage" class:hidden={paused}>
     {#if fire && phase === 'play'}
       <!-- Tips peek out from behind the card's top edge; the card paints over the rest. -->
       <div class="flames" style="--heat: {heat}" in:rise out:sink aria-hidden="true">
@@ -207,6 +208,7 @@
 
 {#if paused}
   <Modal title={t('paused')}>
+    <p class="hidden-note">{t('hideWord')}</p>
     <button type="button" class="btn huge wide go" onclick={() => (paused = false)}><Icon name="play" />{t('resume')}</button>
     <button type="button" class="btn big wide danger" onclick={onQuit}>{t('quit')}</button>
   </Modal>
@@ -228,6 +230,10 @@
   .fill { height: 100%; background: var(--red); border-right: var(--bw) solid var(--line); }
   .stage { flex: 1; min-height: 180px; display: grid; margin: 8px 6px 10px 0; }
   .stage > :global(*) { grid-area: 1 / 1; }
+  /* Blur, not just dim, so nobody can peek at the word behind the pause dialog. */
+  .stage { transition: filter .15s; }
+  .stage.hidden { filter: blur(22px); }
+  .hidden-note { margin-top: -6px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); }
   .card {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
     padding: 20px; text-align: center; box-shadow: 6px 6px 0 var(--line); min-width: 0;

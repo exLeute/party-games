@@ -9,6 +9,7 @@ export interface Word { w: string; d: Difficulty; theme: string }
 
 export interface Options {
   teams: string[]
+  players?: string[][] // optional names per team; the explainer rotates through them
   roundSeconds: number
   targetScore: number
   difficulty: DifficultyMode
@@ -21,6 +22,10 @@ export interface Options {
 
 export interface Played { word: Word; got: boolean }
 
+/** Best result so far: `who` is the explainer's name, or the team name when no players are set. */
+export interface Best { who: string; team: number; n: number }
+export interface Stats { bestRound: Best | null; bestStreak: Best | null; missed: string[] }
+
 export interface GameState {
   id: GameId
   o: Options
@@ -29,6 +34,7 @@ export interface GameState {
   team: number // whose turn is next
   deck: Word[]
   lang?: string // language the deck was built in
+  stats?: Stats // missing in games saved before records existed
 }
 
 // `charades: false` themes are too abstract to act out.
@@ -85,6 +91,7 @@ export function themesFor(id: GameId): string[] {
 export function defaultOptions(id: GameId, teamNames: string[]): Options {
   return {
     teams: teamNames.slice(0, 2),
+    players: [[], []],
     roundSeconds: id === 'alias' ? 60 : 90,
     targetScore: id === 'alias' ? 30 : 20,
     difficulty: 'medium',
@@ -138,14 +145,44 @@ export function roundPoints(played: Played[], o: Options): number {
   return p
 }
 
+/** Who explains/acts for `team` this turn, or null when the team has no player names. */
+export function explainer(g: GameState, team = g.team): string | null {
+  const ps = g.o.players?.[team] ?? []
+  return ps.length ? ps[g.turns[team] % ps.length] : null
+}
+
+/** The rest of the team, who guess while `explainer` explains. */
+export function guessers(g: GameState, team = g.team): string[] {
+  const ps = g.o.players?.[team] ?? []
+  const who = explainer(g, team)
+  return ps.filter((p, i) => p !== who || i !== g.turns[team] % ps.length)
+}
+
+export function longestStreak(played: Played[]): number {
+  let best = 0, run = 0
+  for (const p of played) best = Math.max(best, (run = p.got ? run + 1 : 0))
+  return best
+}
+
+function record(prev: Best | null, who: string, team: number, n: number): Best | null {
+  return n > 0 && n > (prev?.n ?? 0) ? { who, team, n } : prev
+}
+
 /** Applies a finished turn. `lastWordTeam` is who guessed the shared last word (null = nobody). */
 export function applyTurn(g: GameState, played: Played[], last: Word | null, lastWordTeam: number | null): GameState {
   const scores = g.scores.slice()
   scores[g.team] += roundPoints(played, g.o)
   if (last && lastWordTeam !== null) scores[lastWordTeam] += wordPoints(last, g.o)
+  const who = explainer(g) ?? g.o.teams[g.team]
+  const st = g.stats ?? { bestRound: null, bestStreak: null, missed: [] }
+  const stats: Stats = {
+    bestRound: record(st.bestRound, who, g.team, played.filter((p) => p.got).length),
+    bestStreak: record(st.bestStreak, who, g.team, longestStreak(played)),
+    missed: [...st.missed, ...played.filter((p) => !p.got).map((p) => p.word.w)],
+  }
   const turns = g.turns.slice()
   turns[g.team]++
-  return { ...g, scores, turns, team: (g.team + 1) % g.o.teams.length }
+  return { ...g, scores, turns, stats, team: (g.team + 1) % g.o.teams.length }
 }
 
 /** Winner index, or null to keep playing (nobody at target, unequal turns, or a tie at the top). */
