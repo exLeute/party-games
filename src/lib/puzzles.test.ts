@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CLUES, FIVE, GUESSES } from '../words'
-import { buildCrossword, cellsOf, KEYS, keyMarks, score } from './puzzles'
+import { buildCrossword, byLevel, cellsOf, KEYS, keyMarks, score } from './puzzles'
 
 describe('five letters', () => {
   it('scores greens, yellows and greys', () => {
@@ -20,9 +20,9 @@ describe('five letters', () => {
 describe('crossword', () => {
   const rand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647 })()
   for (const lang of ['en', 'uk'] as const)
-    it(`builds valid ${lang} grids`, () => {
-      for (let i = 0; i < 30; i++) {
-        const p = buildCrossword(CLUES[lang], { rand })
+    it(`builds valid ${lang} grids at every level`, () => {
+      for (let i = 0; i < 45; i++) {
+        const p = buildCrossword(byLevel(CLUES[lang], (['easy', 'medium', 'hard', 'roulette'] as const)[i % 4]), { rand })
         expect(p.words.length).toBeGreaterThanOrEqual(6)
         expect(Math.max(p.rows, p.cols)).toBeLessThanOrEqual(9)
         for (const w of p.words) expect(cellsOf(w).map(([r, c]) => p.grid[r][c]).join('')).toBe(w.w)
@@ -61,7 +61,7 @@ describe('puzzle words', () => {
     })
     it(`${lang}: clue words are typeable, 3-9 letters and unique`, () => {
       const ws = CLUES[lang].map((c) => c.w)
-      expect(ws.length).toBeGreaterThan(60)
+      for (const d of ['easy', 'medium', 'hard'] as const) expect(byLevel(CLUES[lang], d).length, d).toBeGreaterThan(100)
       expect(CLUES[lang].filter((c) => !c.clue || c.w.length < 3 || c.w.length > 9 || !typeable(c.w))).toEqual([])
       expect(ws.filter((w, i) => ws.indexOf(w) !== i)).toEqual([])
     })
@@ -76,5 +76,25 @@ describe('silly team names', async () => {
       expect(Math.max(...adj.map((a) => a.length)) + 1 + Math.max(...noun.map((n) => n.length))).toBeLessThanOrEqual(20)
       const taken = [sillyName(lang, [])]
       expect(sillyName(lang, taken)).not.toBe(taken[0])
+    })
+})
+
+describe('word snake', async () => {
+  const { buildSnake } = await import('./puzzles')
+  for (const lang of ['en', 'uk'] as const)
+    it(`${lang}: fills every cell with traceable words`, () => {
+      for (let i = 0; i < 30; i++) {
+        const s = buildSnake(byLevel(CLUES[lang], (['easy', 'medium', 'hard', 'roulette'] as const)[i % 4]))
+        const used = new Set<string>()
+        for (const w of s.words) {
+          expect(w.path.map(([r, c]) => s.grid[r][c]).join('')).toBe(w.w)
+          w.path.forEach(([r, c], k) => {
+            used.add(`${r},${c}`)
+            if (k) expect(Math.abs(r - w.path[k - 1][0]) + Math.abs(c - w.path[k - 1][1])).toBe(1)
+          })
+        }
+        expect(used.size).toBe(s.rows * s.cols)
+        expect(new Set(s.words.map((w) => w.w)).size).toBe(s.words.length)
+      }
     })
 })

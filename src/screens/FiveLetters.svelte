@@ -30,7 +30,10 @@
   const resume = saved?.lang === lang && saved.answer.length === 5
   let answer = $state(resume ? saved!.answer : pick())
   let guesses = $state<string[]>(resume ? saved!.guesses : [])
-  let typed = $state('')
+  // The row being typed: five slots and a cursor, so known letters can go straight into their spot.
+  let slots = $state(['', '', '', '', ''])
+  let at = $state(0)
+  const typed = $derived(slots.join(''))
   let flipping = $state(-1) // row turning over right now
   let shown = $state(guesses.length) // rows already reflected on the keyboard and result
   let bad = $state(false)
@@ -50,9 +53,9 @@
   const marks = $derived(keyMarks(guesses.slice(0, shown), answer))
   const rows = $derived(
     Array.from({ length: TRIES }, (_, r) => {
-      const g = r < guesses.length ? guesses[r] : r === guesses.length ? typed : ''
-      const m: (Mark | '')[] = r < guesses.length ? score(g, answer) : []
-      return [...Array(5)].map((_, i) => ({ ch: [...g][i] ?? '', m: m[i] ?? '' }))
+      const g = r < guesses.length ? [...guesses[r]] : r === guesses.length ? slots : []
+      const m: (Mark | '')[] = r < guesses.length ? score(guesses[r], answer) : []
+      return [...Array(5)].map((_, i) => ({ ch: g[i] ?? '', m: m[i] ?? '' }))
     }),
   )
 
@@ -61,14 +64,20 @@
     later(1400, () => msg === s && (msg = ''))
   }
   function key(k: string) {
-    if (!over && flipping < 0 && [...typed].length < 5) typed += k
+    if (over || flipping >= 0) return
+    slots[at] = k
+    // Jump to the next empty slot to the right, or just one step right.
+    const next = slots.findIndex((ch, i) => i > at && !ch)
+    at = next >= 0 ? next : Math.min(at + 1, 4)
   }
   function del() {
-    if (flipping < 0) typed = [...typed].slice(0, -1).join('')
+    if (over || flipping >= 0) return
+    if (!slots[at] && at > 0) at--
+    slots[at] = ''
   }
   function enter() {
     if (over || flipping >= 0) return
-    if ([...typed].length < 5) {
+    if (slots.some((ch) => !ch)) {
       bad = true
       toast(t('tooShort'))
       buzz([10, 40, 10])
@@ -82,7 +91,8 @@
     }
     const row = guesses.length
     guesses.push(typed)
-    typed = ''
+    slots = ['', '', '', '', '']
+    at = 0
     flipping = row
     later(FLIP * 4 + 420, () => {
       flipping = -1
@@ -102,7 +112,8 @@
     answer = pick()
     guesses = []
     shown = 0
-    typed = ''
+    slots = ['', '', '', '', '']
+    at = 0
   }
 </script>
 
@@ -125,8 +136,11 @@
       {#each rows as row, r (r)}
         <div class="line" class:shake={bad && r === guesses.length} onanimationend={(e) => e.target === e.currentTarget && (bad = false)}>
           {#each row as tile, i (i)}
+            <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
             <span
               class="tile {r < shown || r === flipping ? tile.m : ''}"
+              class:cursor={!over && flipping < 0 && r === guesses.length && i === at}
+              onclick={() => r === guesses.length && !over && (at = i)}
               class:filled={tile.ch && !tile.m}
               class:flip={r === flipping}
               class:jump={done && won && r === guesses.length - 1}
@@ -181,6 +195,7 @@
     transition: transform .12s var(--bounce), box-shadow .12s;
   }
   .tile.filled { box-shadow: 4px 4px 0 var(--line); transform: translate(-2px, -2px); animation: bump .18s var(--bounce); }
+  .cursor { border-color: var(--blue); border-width: 4px; box-shadow: 0 0 0 3px var(--line); }
   .tile.g { background: var(--green); color: var(--ink); }
   .tile.y { background: var(--yellow); color: var(--ink); }
   .tile.x { background: var(--absent); }

@@ -2,10 +2,11 @@
   import { onDestroy } from 'svelte'
   import Icon from '../components/Icon.svelte'
   import Keyboard from '../components/Keyboard.svelte'
+  import LevelPicker from '../components/LevelPicker.svelte'
   import Modal from '../components/Modal.svelte'
   import { t } from '../lib/i18n'
-  import { buildCrossword, cellsOf, type Placed, type Puzzle } from '../lib/puzzles'
-  import { buzz, sfx } from '../lib/sound'
+  import { buildCrossword, byLevel, cellsOf, type Level, type Placed, type Puzzle } from '../lib/puzzles'
+  import { sfx } from '../lib/sound'
   import { load, save, settings } from '../lib/store.svelte'
   import { CLUES } from '../words'
 
@@ -17,15 +18,13 @@
   // The puzzle and what is typed survive the phone killing the app.
   const saved = load<{ lang: string; p: Puzzle; fill: string[][] } | null>('cross', null)
   const resume = saved?.lang === lang && saved.p?.words?.length > 0
-  let p = $state<Puzzle>(resume ? saved!.p : buildCrossword(CLUES[lang]))
+  let level = $state(load<Level | 'roulette'>('cross-level', 'easy'))
+  const build = () => buildCrossword(byLevel(CLUES[lang], level))
+  let p = $state<Puzzle>(resume ? saved!.p : build())
   let fill = $state<string[][]>(resume ? saved!.fill : blank(p))
   let sel = $state({ r: p.words[0].r, c: p.words[0].c })
   let down = $state(p.words[0].down)
-  let wrong = $state(new Set<string>())
-  let msg = $state('')
   let help = $state(false)
-  let timer: ReturnType<typeof setTimeout> | undefined
-  onDestroy(() => clearTimeout(timer))
 
   $effect(() => save('cross', { lang, p, fill }))
 
@@ -54,11 +53,6 @@
   // Resume on the first word still to solve.
   if (resume) queueMicrotask(() => (right(cur) ? step(1) : go(cur)))
 
-  function toast(s: string) {
-    msg = s
-    clearTimeout(timer)
-    timer = setTimeout(() => (msg = ''), 1400)
-  }
   function tap(r: number, c: number) {
     if (sel.r === r && sel.c === c) {
       if (wordAt(r, c, !down)) down = !down
@@ -89,8 +83,6 @@
     const through = [wordAt(r, c, false), wordAt(r, c, true)].filter((w) => !!w)
     const was = through.map(right)
     fill[r][c] = ch
-    wrong.delete(`${r},${c}`)
-    wrong = new Set(wrong)
     const done = through.filter((w, i) => !was[i] && right(w))
     if (done.length) celebrate(done)
   }
@@ -122,24 +114,13 @@
         return set(sel.r, sel.c, '')
       }
   }
-  function check() {
-    wrong = new Set(p.grid.flatMap((row, r) => row.flatMap((ch, c) => (fill[r][c] && fill[r][c] !== ch ? [`${r},${c}`] : []))))
-    if (wrong.size) {
-      sfx.skip()
-      buzz([30, 50, 30])
-    } else {
-      sfx.correct(solvedN || 1)
-      toast(t('allGood'))
-    }
-  }
   function hint() {
     type(null)
     if (!pop.size) sfx.tap()
   }
   function fresh() {
-    p = buildCrossword(CLUES[lang])
+    p = build()
     fill = blank(p)
-    wrong = new Set()
     go(p.words[0])
   }
 </script>
@@ -148,12 +129,12 @@
   <header class="row">
     <button type="button" class="btn icon" aria-label={t('back')} onclick={onBack}><Icon name="back" /></button>
     <h1 class="h1 title grow ellipsis">{t('cross')}</h1>
-    <button type="button" class="btn go check" disabled={solved} onclick={check}>{t('check')}</button>
+    <button type="button" class="btn yellow hint" aria-label={t('hint')} disabled={solved} onclick={hint}><Icon name="bulb" size={18} /><span class="hint-text">{t('hint')}</span></button>
   </header>
 
   <div class="row chips">
     {#key solvedN}<span class="tag chipish grow" class:bump={solvedN > 0}>{t('wordsOf', { n: solvedN, total: p.words.length })}</span>{/key}
-    <button type="button" class="tag chipish hint" disabled={solved} onclick={hint}><Icon name="bulb" size={16} />{t('hint')}</button>
+    <LevelPicker {level} onPick={(l) => { level = l; save('cross-level', l); fresh() }} />
     <button type="button" class="tag chipish sq" aria-label={t('howTo')} onclick={() => (help = true)}><Icon name="help" size={18} /></button>
   </div>
 
@@ -170,7 +151,6 @@
               class="cell"
               class:word={!solved && inCur.has(k)}
               class:cursor={!solved && sel.r === r && sel.c === c}
-              class:wrong={wrong.has(k)}
               class:ok={solvedCells.has(k)}
               class:hop={pop.has(k)}
               class:done={solved}
@@ -185,7 +165,6 @@
         {/each}
       {/each}
     </div>
-    {#if msg}<div class="toast pop" role="status">{msg}</div>{/if}
   </div>
 
   {#if solved}
@@ -215,15 +194,16 @@
 {/if}
 
 <style>
+  /* Narrow phones: the bulb alone, so the title is not cut off. */
+  @media (max-width: 359px) { .hint-text { display: none; } }
   .title { font-size: clamp(17px, 5.4vw, 24px); }
-  .check { padding: 0 12px; font-size: 13px; box-shadow: 3px 3px 0 var(--line); }
+  .hint { padding: 0 12px; gap: 6px; font-size: 13px; box-shadow: 3px 3px 0 var(--line); }
   .chipish { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; font-size: 13px; }
   .chips { gap: 8px; }
   .chips .grow { flex: 0 1 auto; margin-right: auto; }
   button.chipish { font-family: inherit; cursor: pointer; transition: transform .1s; }
   button.chipish:active { transform: scale(.94); }
   button.chipish:disabled { opacity: .45; }
-  .hint { background: var(--purple); }
   .sq { width: 34px; padding: 0; justify-content: center; }
   .wrap { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
   /* Square cells, as large as the space allows. */
@@ -244,7 +224,6 @@
   .ok { background: var(--green); color: var(--ink); }
   .word { background: #FFE08A; color: var(--ink); }
   .cursor { background: var(--orange); color: var(--ink); transform: scale(1.06); z-index: 1; }
-  .wrong { background: var(--red); color: var(--ink); }
   /* A finished word jumps as a wave and each tile sends out a ring. */
   .hop { z-index: 2; animation: hop .45s var(--bounce) var(--d) both; }
   .hop::after {
@@ -265,11 +244,6 @@
   .text { display: flex; flex-direction: column; gap: 2px; }
   .text .label { color: var(--ink); }
   .q { font-size: 16px; font-weight: 800; line-height: 1.25; }
-  .toast {
-    position: absolute; top: 4px; left: 50%; translate: -50% 0; z-index: 5;
-    padding: 10px 16px; background: var(--ink); color: #fff;
-    border-radius: var(--r-sm); font-size: 15px; font-weight: 800; white-space: nowrap;
-  }
   .result { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px; background: var(--green); color: var(--ink); }
   .big { font-size: clamp(24px, 8vw, 32px); text-transform: uppercase; }
 </style>

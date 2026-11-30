@@ -1,5 +1,8 @@
 # Crossword clues: one "word: clue" per line; lines starting with # are ignored.
 # Words are 3 to 9 letters a-z, one word each. Add more lines anywhere.
+# Sections [easy], [medium] and [hard] set the difficulty; roulette mixes all three.
+
+[easy]
 planet: We live on a blue one
 lion: King of the jungle
 eagle: Big bird on many flags
@@ -89,3 +92,343 @@ friend: Someone you like to spend time with
 heart: Pumps blood and means love
 hand: Has five fingers
 nose: You smell with it
+banana: Yellow fruit monkeys love
+orange: Fruit and colour with the same name
+grape: Small fruit that grows in bunches
+potato: Turned into fries and chips
+tomato: Red base of ketchup
+butter: Spread it on toast
+sugar: Sweet white crystals
+salt: Sprinkled on chips
+ice: Frozen water
+fire: Hot, bright and burning
+wind: Moving air
+sky: Blue above us
+sea: Salty water by the shore
+lake: Water with land all around
+hill: Small mountain
+sand: Beaches are covered in it
+stone: Small piece of rock
+cat: Pet that purrs
+dog: Pet that barks
+cow: Says moo
+pig: Pink farm animal that oinks
+duck: Quacks on a pond
+frog: Green jumper that croaks
+bee: Buzzes and makes honey
+fish: Swims with fins
+bear: Big furry animal that loves honey
+monkey: Swings from tree to tree
+mouse: Small rodent, or a computer gadget
+shoe: You wear it on your foot
+hat: Worn on your head
+sock: Goes on before a shoe
+coat: Warm layer for winter
+bed: You sleep in it
+table: You eat at it
+cup: Drink from it
+spoon: Eat soup with it
+fork: Has prongs, sits next to the knife
+knife: Cuts bread
+lamp: Light on your desk
+phone: Rings and buzzes in your pocket
+ball: Kick it or throw it
+kite: Flies on a string in the wind
+doll: Toy that looks like a person
+car: Four wheels and a driver
+bus: Big vehicle with many passengers
+plane: Flies people to faraway places
+ship: Big boat on the sea
+road: Cars drive on it
+house: Building where a family lives
+city: Big town
+king: Wears a crown
+queen: Rules next to the king
+baby: Very young child
+eye: You see with it
+ear: You hear with it
+mouth: You eat and talk with it
+tooth: Brush it twice a day
+hair: Grows on your head
+foot: Has five toes
+bird: Has feathers and wings
+
+[medium]
+anchor: Keeps a ship in place
+glacier: Slow river of ice
+canyon: Deep valley carved by a river
+compass: Always points north
+lantern: Portable light with a handle
+blanket: Keeps you warm in bed
+kitchen: Room where you cook
+library: Place full of books to borrow
+museum: Place with old treasures on show
+hospital: Where doctors and nurses work
+airport: Planes take off from here
+harbor: Safe place for boats
+village: Tiny town in the countryside
+jungle: Thick tropical forest
+cactus: Prickly desert plant
+mushroom: Pops up in the forest after rain
+pumpkin: Orange vegetable carved at Halloween
+cherry: Small red fruit with a stone
+peach: Fuzzy fruit
+walnut: Nut that looks like a brain
+pepper: Spicy powder next to the salt
+onion: Makes you cry when you cut it
+garlic: Vampires hate it
+pancake: Flat breakfast flipped in a pan
+noodle: Long and slurped from a bowl
+sandwich: Filling between two slices of bread
+octopus: Has eight arms
+dolphin: Clever sea mammal that clicks
+squirrel: Hides nuts for winter
+hedgehog: Small animal covered in spikes
+kangaroo: Jumps and carries a baby in a pouch
+parrot: Bird that can repeat words
+camel: Desert animal with humps
+wolf: Howls at the moon
+fox: Clever orange forest animal
+deer: Forest animal with antlers
+turtle: Carries a shell and lives long
+shark: Fish with many sharp teeth
+crab: Walks sideways on the beach
+butterfly: Was a caterpillar once
+ladder: Climb it to reach high places
+hammer: Hits nails
+scissors: Cut paper with them
+umbrella: Opens up when it rains
+wallet: Holds your money and cards
+battery: Gives power to a remote
+magnet: Pulls iron towards it
+helmet: Protects your head on a bike
+jacket: Short coat
+glove: Keeps your hand warm
+scarf: Wrapped around the neck in winter
+necklace: Jewellery worn around the neck
+crown: A queen wears it
+mask: Covers your face at a carnival
+puzzle: Pieces that fit together
+chess: Game with kings and pawns
+dice: Roll them in a board game
+trumpet: Brass instrument you blow
+flute: Thin instrument you blow across
+painter: Works with brushes and colours
+dentist: Looks after your teeth
+baker: Makes bread before sunrise
+police: They catch thieves
+soldier: Serves in the army
+sailor: Works on a ship
+nurse: Helps in a hospital
+writer: Creates books
+singer: Performs songs
+athlete: Runs, jumps and trains
+football: Most popular sport on Earth
+tennis: Racket sport with a net
+skating: Gliding on ice
+swimming: Moving through water in a pool
+marathon: Race of forty-two kilometres
+goal: Score one in football
+medal: Prize for first, second or third
+winner: First across the line
+thunder: Loud boom in a storm
+lightning: Bright flash in a storm
+storm: Wild weather with wind and rain
+autumn: Season when leaves fall
+spring: Season when flowers bloom
+sunrise: Start of the day in the sky
+shadow: Follows you on a sunny day
+comet: Space rock with a glowing tail
+galaxy: Billions of stars together
+astronaut: Space traveller
+alien: Visitor from another planet
+pirate: Sails for treasure
+treasure: Chest of gold and jewels
+knight: Warrior in armour
+princess: Daughter of a king
+giant: Huge person from fairy tales
+witch: Rides a broom
+fairy: Tiny magical being with wings
+mermaid: Half woman, half fish
+unicorn: Horse with one horn
+holiday: Days off to relax
+birthday: Your special day each year
+picnic: Meal outdoors on a blanket
+concert: Live music show
+cinema: Where you watch films
+ticket: Lets you in to a show
+passport: Needed to travel abroad
+suitcase: Packed for a trip
+map: Shows the way
+tent: Sleep in it while camping
+email: Electronic letter
+password: Secret word to log in
+keyboard: You type on it
+laptop: Portable computer
+internet: Network connecting the world
+selfie: Photo of yourself
+video: Moving pictures
+letter: A, B or C
+number: One, two or three
+circle: Round shape
+square: Shape with four equal sides
+triangle: Shape with three sides
+purple: Mix of red and blue
+silver: Second place colour
+golden: Colour of the winner's medal
+quiet: Not loud
+happy: Full of joy
+angry: Full of rage
+brave: Not afraid
+lazy: Does not like to work
+clever: Quick to learn
+honest: Never lies
+secret: Something you do not tell
+promise: Words you must keep
+question: Ends with a question mark
+answer: Reply to a question
+history: Study of the past
+science: Experiments and discoveries
+language: English or Ukrainian, for example
+breakfast: First meal of the day
+dinner: Evening meal
+
+[hard]
+labyrinth: Maze from the myth of the Minotaur
+avalanche: Snow racing down a mountain
+eclipse: When the moon hides the sun
+horizon: Line where the sky meets the earth
+oasis: Water in the middle of a desert
+tundra: Frozen plain without trees
+lagoon: Shallow water behind a reef
+peninsula: Land almost surrounded by water
+geyser: Hot spring that shoots water up
+meteor: Shooting star
+nebula: Cloud of dust and gas in space
+orbit: Path of a planet around the sun
+gravity: Why apples fall down
+telescope: Brings far stars closer
+microbe: Too tiny to see without a lens
+fossil: Ancient remains in stone
+skeleton: All the bones together
+muscle: The biceps is one
+lung: You breathe with it
+spine: Your backbone
+oxygen: Gas we breathe in
+crystal: Clear mineral with flat faces
+diamond: Hardest natural stone
+emerald: Green gemstone
+marble: Stone of many statues
+granite: Hard stone for kitchen tops
+bronze: Third place metal
+mercury: Smallest planet, also a liquid metal
+saturn: Planet with famous rings
+jupiter: Biggest planet
+pyramid: Tomb of a pharaoh
+pharaoh: Ruler of ancient Egypt
+emperor: Ruler of an empire
+senate: Council of ancient Rome
+gladiator: Fought in the Colosseum
+viking: Norse raider in a longship
+samurai: Japanese warrior with a sword
+ninja: Silent Japanese spy in black
+cathedral: Big church with a bishop
+monastery: Home of monks
+beacon: Warning light on a hill
+fortress: Strongly defended stronghold
+chimney: Smoke goes up it
+balcony: Platform outside an upstairs window
+corridor: Long hallway
+basement: Room below the ground floor
+attic: Room under the roof
+fountain: Water shoots up in the square
+statue: Stone or bronze figure
+mosaic: Picture made of small tiles
+portrait: Painting of a person
+sculptor: Carves stone into art
+architect: Designs buildings
+surgeon: Doctor who operates
+lawyer: Speaks for you in court
+judge: Decides in court
+detective: Solves mysteries
+reporter: Writes the news
+librarian: Keeps the books in order
+plumber: Fixes leaking pipes
+carpenter: Works with wood
+jeweller: Sells rings and necklaces
+orchestra: Many musicians and a conductor
+symphony: Long piece for an orchestra
+melody: Tune you can hum
+rhythm: Beat of the music
+harmony: Notes that sound good together
+saxophone: Curved jazz horn
+accordion: Squeezebox with keys
+harp: Angels are drawn playing it
+ballet: Dance on tiptoe
+opera: Play that is sung
+comedy: Funny show
+tragedy: Play with an unhappy end
+novel: Long story in a book
+poem: Words in verse
+riddle: Puzzle in words
+proverb: Old wise saying
+legend: Old story, maybe true
+myth: Ancient story of gods
+phoenix: Bird reborn from ashes
+griffin: Half eagle, half lion
+centaur: Half man, half horse
+vampire: Drinks blood at night
+werewolf: Changes at full moon
+zombie: Walking dead
+goblin: Small, ugly and mischievous
+sorcerer: Master of dark magic
+potion: Magic drink
+amulet: Charm against evil
+chameleon: Changes colour to hide
+flamingo: Pink bird standing on one leg
+peacock: Bird with a fan of tail feathers
+ostrich: Biggest bird, cannot fly
+hippo: River animal with a huge mouth
+rhino: Has a horn on its nose
+panther: Black big cat
+leopard: Spotted big cat
+cheetah: Fastest land animal
+jaguar: Spotted cat of the Amazon
+gorilla: Biggest ape
+koala: Sleepy eucalyptus eater
+beaver: Builds dams
+otter: Floats on its back holding hands
+walrus: Long tusks and whiskers
+jellyfish: Stings and wobbles in the sea
+seahorse: Fish where the dad carries the eggs
+lobster: Turns red when cooked
+oyster: May hide a pearl
+avocado: Green fruit for guacamole
+cinnamon: Spice from tree bark
+vanilla: Flavour of the classic ice cream
+almond: Oval nut
+coconut: Hairy nut with milk inside
+broccoli: Looks like a tiny tree
+spinach: Gave a cartoon sailor his strength
+cucumber: Long green salad vegetable
+asparagus: Green spears you eat
+mustard: Yellow sauce for hot dogs
+yoghurt: Thick sour milk in a pot
+omelette: Folded fried eggs
+dessert: Sweet end of a meal
+souvenir: Reminder brought back from a trip
+luggage: Bags for travel
+journey: Long trip
+voyage: Long trip by sea
+adventure: Exciting experience
+mystery: Puzzle no one has solved
+courage: Bravery
+patience: Waiting without complaining
+wisdom: Comes with age
+freedom: Being free
+justice: Fairness under the law
+memory: Where you keep the past
+silence: No sound at all
+whisper: Very quiet voice
+echo: Your voice comes back
+paradox: Contradiction that might be true

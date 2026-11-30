@@ -4,13 +4,14 @@
   import { t, type Key } from '../lib/i18n'
   import { settings } from '../lib/store.svelte'
 
-  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId | 'five' | 'cross') => void; onSettings: () => void; onContinue?: () => void } = $props()
+  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId | 'five' | 'cross' | 'snake') => void; onSettings: () => void; onContinue?: () => void } = $props()
 
   const games = [
     { id: 'alias', icon: 'bubble', color: 'var(--yellow)' },
     { id: 'charades', icon: 'person', color: 'var(--blue)' },
     { id: 'five', icon: 'tiles', color: 'var(--green)' },
     { id: 'cross', icon: 'crossword', color: 'var(--purple)' },
+    { id: 'snake', icon: 'snake', color: 'var(--orange)' },
   ] as const
 </script>
 

@@ -14,13 +14,23 @@ const lines = (raw: string) => raw.split('\n').map((l) => l.trim()).filter((l) =
 /** Words separated by commas or line breaks. */
 export const parseList = (raw: string) => lines(raw).flatMap((l) => l.split(',')).map((w) => w.trim().toLowerCase()).filter(Boolean)
 
-export type Clue = { w: string; clue: string }
-/** One `word: clue` per line. */
-export const parseClues = (raw: string): Clue[] =>
-  lines(raw).flatMap((l) => {
+export type Level = 'easy' | 'medium' | 'hard'
+export type Clue = { w: string; clue: string; d?: Level }
+/** One `word: clue` per line, grouped under [easy], [medium] and [hard]. */
+export function parseClues(raw: string): Clue[] {
+  let d: Level = 'easy'
+  return lines(raw).flatMap((l) => {
+    const sec = l.match(/^\[(easy|medium|hard)\]$/)
+    if (sec) {
+      d = sec[1] as Level
+      return []
+    }
     const i = l.indexOf(':')
-    return i > 0 ? [{ w: l.slice(0, i).trim().toLowerCase(), clue: l.slice(i + 1).trim() }] : []
+    return i > 0 ? [{ w: l.slice(0, i).trim().toLowerCase(), clue: l.slice(i + 1).trim(), d }] : []
   })
+}
+/** Roulette mixes every level. */
+export const byLevel = (clues: Clue[], level: Level | 'roulette') => (level === 'roulette' ? clues : clues.filter((c) => c.d === level))
 
 // ---- Five Letters ----
 
@@ -159,4 +169,63 @@ export function buildCrossword(clues: Clue[], { count = 8, max = 9, tries = 40, 
   for (const p of moved) p.n = starts.indexOf(p.r * cols + p.c) + 1
   const words = moved.sort((a, b) => Number(a.down) - Number(b.down) || a.n - b.n)
   return { rows, cols, grid, words }
+}
+
+// ---- Word Snake: a grid completely filled by hidden words, each one a path of neighbouring cells ----
+
+export type Cell = readonly [number, number]
+export type Snake = { rows: number; cols: number; grid: string[][]; words: (Clue & { path: Cell[] })[] }
+
+/** A random path through every cell once: always step to the neighbour with the fewest free exits
+ *  (random tie-break), backtracking when stuck. */
+function tour(rows: number, cols: number, rand: () => number): Cell[] | null {
+  const seen = Array.from({ length: rows }, () => Array(cols).fill(false))
+  const path: Cell[] = []
+  let budget = 5000
+  const free = (r: number, c: number) => r >= 0 && c >= 0 && r < rows && c < cols && !seen[r][c]
+  const exits = (r: number, c: number): Cell[] => ([[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]] as Cell[]).filter(([a, b]) => free(a, b))
+  const walk = (r: number, c: number): boolean => {
+    seen[r][c] = true
+    path.push([r, c])
+    if (path.length === rows * cols) return true
+    if (--budget > 0)
+      for (const [a, b] of shuffle(exits(r, c), rand).sort((x, y) => exits(...x).length - exits(...y).length))
+        if (walk(a, b)) return true
+    seen[r][c] = false
+    path.pop()
+    return false
+  }
+  return walk(Math.floor(rand() * rows), Math.floor(rand() * cols)) ? path : null
+}
+
+/** Words whose lengths add up to exactly n letters. */
+function fillWith(clues: Clue[], n: number, rand: () => number): Clue[] | null {
+  const pool = shuffle(clues.filter((c) => c.w.length >= 3 && c.w.length <= 8), rand)
+  const out: Clue[] = []
+  let left = n
+  for (const c of pool) {
+    const L = [...c.w].length
+    if (L === left || left - L >= 3) {
+      out.push(c)
+      left -= L
+      if (!left) return out
+    }
+  }
+  return null
+}
+
+export function buildSnake(clues: Clue[], { rows = 7, cols = 6, rand = Math.random } = {}): Snake {
+  for (;;) {
+    const path = tour(rows, cols, rand)
+    const picked = path && fillWith(clues, rows * cols, rand)
+    if (!path || !picked) continue
+    const grid = Array.from({ length: rows }, () => Array<string>(cols).fill(''))
+    let i = 0
+    const words = picked.map((c) => {
+      const p = path.slice(i, (i += [...c.w].length))
+      p.forEach(([r, col], k) => (grid[r][col] = [...c.w][k]))
+      return { ...c, path: p }
+    })
+    return { rows, cols, grid, words }
+  }
 }

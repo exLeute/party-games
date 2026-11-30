@@ -9,6 +9,7 @@
   import Crossword from './screens/Crossword.svelte'
   import FiveLetters from './screens/FiveLetters.svelte'
   import Home from './screens/Home.svelte'
+  import WordSnake from './screens/WordSnake.svelte'
   import Review from './screens/Review.svelte'
   import Round from './screens/Round.svelte'
   import Settings from './screens/Settings.svelte'
@@ -17,7 +18,7 @@
   import Winner from './screens/Winner.svelte'
   import { WORDS } from './words'
 
-  type Screen = 'home' | 'settings' | 'setup' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross'
+  type Screen = 'home' | 'settings' | 'setup' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'snake'
 
   let screen = $state<Screen>('home')
   let setupId = $state<GameId>('alias')
@@ -133,7 +134,7 @@
   <div class="page" in:screenIn use:scrollbars>
     {#if screen === 'home'}
       <Home
-        onPlay={(id) => { if (id === 'five' || id === 'cross') screen = id; else { setupId = id; screen = 'setup' } }}
+        onPlay={(id) => { if (id === 'five' || id === 'cross' || id === 'snake') screen = id; else { setupId = id; screen = 'setup' } }}
         onSettings={() => (screen = 'settings')}
         onContinue={game ? () => (screen = 'turn') : undefined}
       />
@@ -143,6 +144,8 @@
       <FiveLetters onBack={() => (screen = 'home')} />
     {:else if screen === 'cross'}
       <Crossword onBack={() => (screen = 'home')} />
+    {:else if screen === 'snake'}
+      <WordSnake onBack={() => (screen = 'home')} />
     {:else if screen === 'setup'}
       <Setup id={setupId} onBack={() => (screen = 'home')} onStart={(o) => startGame(setupId, o)} />
     {:else if game && screen === 'turn'}
