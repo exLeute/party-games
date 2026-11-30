@@ -1,0 +1,157 @@
+<script lang="ts">
+  import { onMount } from 'svelte'
+  import { registerSW } from 'virtual:pwa-register'
+  import Modal from './components/Modal.svelte'
+  import { applyTurn, buildDeck, draw, newGame, pool, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
+  import { t } from './lib/i18n'
+  import { load, markSeen, save, seenWords, settings } from './lib/store.svelte'
+  import { screenIn } from './lib/ui'
+  import Home from './screens/Home.svelte'
+  import Review from './screens/Review.svelte'
+  import Round from './screens/Round.svelte'
+  import Settings from './screens/Settings.svelte'
+  import Setup from './screens/Setup.svelte'
+  import Turn from './screens/Turn.svelte'
+  import Winner from './screens/Winner.svelte'
+  import { WORDS } from './words'
+
+  type Screen = 'home' | 'settings' | 'setup' | 'turn' | 'round' | 'review' | 'winner'
+
+  let screen = $state<Screen>('home')
+  let setupId = $state<GameId>('alias')
+  // Restored after the phone kills the app in the background; a finished game is not resumable.
+  let game = $state<GameState | null>(load<GameState | null>('game', null))
+  if (game && winner(game) !== null) game = null
+  let played = $state<Played[]>([])
+  let last = $state<{ word: Word; guessed: boolean } | null>(null)
+  let paused = $state(false)
+  let askQuit = $state(false)
+  let win = $state(0)
+
+  const words = $derived(game ? pool(WORDS[settings.lang], game.o) : [])
+  const inGame = $derived(screen === 'turn' || screen === 'round' || screen === 'review')
+
+  function startGame(id: GameId, o: Options) {
+    const all = pool(WORDS[settings.lang], o)
+    game = { ...newGame(id, o, buildDeck(all, seenWords(settings.lang))), lang: settings.lang }
+    screen = 'turn'
+  }
+  // Switching language mid-game switches the words too.
+  $effect(() => {
+    if (game && game.lang !== settings.lang) {
+      game.lang = settings.lang
+      game.deck = buildDeck(words, seenWords(settings.lang))
+    }
+  })
+  function endRound(p: Played[], l: typeof last) {
+    played = p
+    last = l
+    markSeen(settings.lang, [...p.map((x) => x.word.w), ...(l ? [l.word.w] : [])])
+    screen = 'review'
+  }
+  function nextTurn(p: Played[], lastTeam: number | null) {
+    if (!game) return
+    game = applyTurn(game, p, last?.word ?? null, lastTeam)
+    const w = winner(game)
+    if (w === null) screen = 'turn'
+    else {
+      win = w
+      screen = 'winner'
+    }
+  }
+  function quit() {
+    askQuit = false
+    paused = false
+    game = null
+    screen = 'home'
+  }
+
+  // Persist the game so a killed app can continue (a round in progress restarts).
+  $effect(() => save('game', screen === 'winner' ? null : game))
+  $effect(() => save('settings', settings))
+
+  // Theme, language and status-bar colour.
+  let sysDark = $state(matchMedia('(prefers-color-scheme: dark)').matches)
+  $effect(() => {
+    const root = document.documentElement
+    if (settings.theme === 'auto') delete root.dataset.theme
+    else root.dataset.theme = settings.theme
+    root.lang = settings.lang
+    const dark = settings.theme === 'dark' || (settings.theme === 'auto' && sysDark)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161616' : '#FFF1C9')
+  })
+
+  // Keep the screen on during a game.
+  let lock: WakeLockSentinel | null = null
+  async function keepAwake() {
+    try { lock = (await navigator.wakeLock?.request('screen')) ?? null } catch { /* not supported or denied */ }
+  }
+  $effect(() => {
+    if (inGame) void keepAwake()
+    else { void lock?.release(); lock = null }
+  })
+
+  // Android back button / gesture: pause or ask instead of leaving the app.
+  $effect(() => {
+    if (screen !== 'home' && !history.state?.pg) history.pushState({ pg: 1 }, '')
+  })
+  function onBack() {
+    if (screen === 'round') paused = true
+    else if (screen === 'turn' || screen === 'review') askQuit = true
+    else if (askQuit) askQuit = false
+    else screen = 'home'
+    if (screen !== 'home') history.pushState({ pg: 1 }, '')
+  }
+
+  // App updates install only on the home screen, never mid-game.
+  let needRefresh = $state(false)
+  const updateSW = registerSW({ onNeedRefresh: () => (needRefresh = true) })
+  $effect(() => {
+    if (needRefresh && screen === 'home') void updateSW(true)
+  })
+
+  onMount(() => {
+    const mq = matchMedia('(prefers-color-scheme: dark)')
+    const onScheme = () => (sysDark = mq.matches)
+    const onVisible = () => { if (!document.hidden && inGame) void keepAwake() }
+    mq.addEventListener('change', onScheme)
+    addEventListener('popstate', onBack)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      mq.removeEventListener('change', onScheme)
+      removeEventListener('popstate', onBack)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  })
+</script>
+
+{#key screen}
+  <div class="page" in:screenIn>
+    {#if screen === 'home'}
+      <Home
+        onPlay={(id) => { setupId = id; screen = 'setup' }}
+        onSettings={() => (screen = 'settings')}
+        onContinue={game ? () => (screen = 'turn') : undefined}
+      />
+    {:else if screen === 'settings'}
+      <Settings onBack={() => (screen = 'home')} />
+    {:else if screen === 'setup'}
+      <Setup id={setupId} onBack={() => (screen = 'home')} onStart={(o) => startGame(setupId, o)} />
+    {:else if game && screen === 'turn'}
+      <Turn {game} onStart={() => (screen = 'round')} onQuit={() => (askQuit = true)} />
+    {:else if game && screen === 'round'}
+      <Round {game} drawWord={() => draw(game!, words)} bind:paused onEnd={endRound} onQuit={quit} />
+    {:else if game && screen === 'review'}
+      <Review {game} {played} {last} onNext={nextTurn} />
+    {:else if game && screen === 'winner'}
+      <Winner {game} {win} onAgain={() => startGame(game!.id, game!.o)} onMenu={quit} />
+    {/if}
+  </div>
+{/key}
+
+{#if askQuit}
+  <Modal title={t('quitTitle')} hint={t('quitHint')}>
+    <button type="button" class="btn huge wide go" onclick={() => (askQuit = false)}>{t('keepPlaying')}</button>
+    <button type="button" class="btn big wide danger" onclick={quit}>{t('quit')}</button>
+  </Modal>
+{/if}

@@ -1,0 +1,52 @@
+{
+  "animals": {
+    "easy": ["cat", "dog", "cow", "horse", "fish", "bird", "rabbit", "duck", "pig", "lion", "elephant", "monkey"],
+    "medium": ["giraffe", "penguin", "kangaroo", "octopus", "squirrel", "hedgehog", "crocodile", "owl", "bat", "camel", "dolphin", "parrot"],
+    "hard": ["chameleon", "platypus", "armadillo", "walrus", "flamingo", "jellyfish", "woodpecker", "sloth", "peacock", "scorpion"]
+  },
+  "food": {
+    "easy": ["apple", "bread", "pizza", "egg", "cheese", "banana", "soup", "cake", "milk", "ice cream", "carrot", "candy"],
+    "medium": ["pancake", "sandwich", "popcorn", "sushi", "lemon", "watermelon", "spaghetti", "honey", "chocolate", "cucumber", "burger", "mushroom"],
+    "hard": ["cinnamon", "avocado", "croissant", "lasagna", "broccoli", "ginger", "omelette", "pomegranate", "mayonnaise", "dumplings"]
+  },
+  "home": {
+    "easy": ["chair", "table", "bed", "door", "window", "phone", "cup", "spoon", "lamp", "clock", "key", "sofa"],
+    "medium": ["mirror", "pillow", "fridge", "umbrella", "toothbrush", "ladder", "kettle", "blanket", "scissors", "candle", "remote control", "vacuum cleaner"],
+    "hard": ["chandelier", "thermometer", "doormat", "colander", "radiator", "wardrobe", "hammock", "stapler", "extension cord", "coat hanger"]
+  },
+  "places": {
+    "easy": ["school", "park", "beach", "shop", "house", "zoo", "farm", "city", "garden", "kitchen"],
+    "medium": ["airport", "library", "hospital", "museum", "castle", "island", "cinema", "bakery", "stadium", "desert", "lighthouse", "circus"],
+    "hard": ["volcano", "observatory", "embassy", "pharmacy", "cathedral", "waterfall", "skyscraper", "laboratory", "harbor", "canyon"]
+  },
+  "professions": {
+    "easy": ["doctor", "teacher", "cook", "driver", "farmer", "police officer", "artist", "singer", "dancer", "baker"],
+    "medium": ["pilot", "firefighter", "dentist", "astronaut", "photographer", "waiter", "plumber", "magician", "nurse", "mechanic", "lawyer", "hairdresser"],
+    "hard": ["archaeologist", "surgeon", "architect", "journalist", "programmer", "translator", "veterinarian", "sculptor", "lifeguard", "detective"]
+  },
+  "nature": {
+    "easy": ["sun", "moon", "tree", "flower", "rain", "snow", "star", "sea", "river", "mountain"],
+    "medium": ["rainbow", "forest", "lightning", "cloud", "wind", "leaf", "cave", "storm", "sunset", "ice", "sand", "fog"],
+    "hard": ["earthquake", "tornado", "glacier", "avalanche", "eclipse", "meteor", "swamp", "tide", "iceberg", "drought"]
+  },
+  "sport": {
+    "easy": ["ball", "football", "swimming", "running", "bike", "tennis", "boxing", "skiing"],
+    "medium": ["basketball", "volleyball", "hockey", "skateboard", "chess", "yoga", "surfing", "karate", "marathon", "goalkeeper"],
+    "hard": ["gymnastics", "fencing", "archery", "wrestling", "snowboarding", "javelin", "referee", "biathlon", "figure skating", "weightlifting"]
+  },
+  "actions": {
+    "easy": ["sleep", "eat", "jump", "dance", "swim", "sing", "cry", "laugh", "run", "read"],
+    "medium": ["brush teeth", "take a selfie", "climb", "sneeze", "whistle", "juggle", "knit", "go fishing", "bowling", "hug"],
+    "hard": ["sleepwalk", "tightrope walking", "hiccup", "iron a shirt", "change a tyre", "blow bubbles", "skydiving", "yawn", "meditate", "sunbathe"]
+  },
+  "ideas": {
+    "easy": ["love", "friend", "birthday", "holiday", "dream", "game", "music", "money", "time", "idea"],
+    "medium": ["freedom", "luck", "secret", "memory", "promise", "joke", "weekend", "future", "gift", "adventure", "fear", "victory"],
+    "hard": ["democracy", "nostalgia", "conscience", "inflation", "coincidence", "gravity", "deadline", "tradition", "jealousy", "procrastination"]
+  },
+  "adult": {
+    "easy": ["kiss", "beer", "party", "hangover", "date", "wine", "bikini", "flirt"],
+    "medium": ["hickey", "strip poker", "ex", "blind date", "tequila", "honeymoon", "wingman", "pickup line", "striptease"],
+    "hard": ["one-night stand", "prenup", "booty call", "sugar daddy", "bachelor party", "friends with benefits", "skinny dipping", "love triangle"]
+  }
+}
