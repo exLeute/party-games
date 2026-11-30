@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest'
+import { CLUES, FIVE } from '../words'
+import { buildCrossword, cellsOf, KEYS, keyMarks, score } from './puzzles'
+
+describe('five letters', () => {
+  it('scores greens, yellows and greys', () => {
+    expect(score('train', 'brave').join('')).toBe('xggxx')
+    expect(score('brave', 'brave').join('')).toBe('ggggg')
+  })
+  it('marks a repeated letter only as often as the answer has it', () => {
+    expect(score('sheep', 'peach').join('')).toBe('xyyxy')
+    expect(score('geese', 'sheep').join('')).toBe('xygyx')
+    expect(score('llama', 'hello').join('')).toBe('yyxxx')
+  })
+  it('keeps the best mark per key', () => {
+    expect(keyMarks(['train', 'brave'], 'brave')).toMatchObject({ b: 'g', r: 'g', a: 'g', t: 'x', i: 'x' })
+  })
+})
+
+describe('crossword', () => {
+  const rand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647 })()
+  for (const lang of ['en', 'uk'] as const)
+    it(`builds valid ${lang} grids`, () => {
+      for (let i = 0; i < 30; i++) {
+        const p = buildCrossword(CLUES[lang], { rand })
+        expect(p.words.length).toBeGreaterThanOrEqual(6)
+        expect(Math.max(p.rows, p.cols)).toBeLessThanOrEqual(9)
+        for (const w of p.words) expect(cellsOf(w).map(([r, c]) => p.grid[r][c]).join('')).toBe(w.w)
+        // Every run of 2+ letters on the board is one of the placed words: nothing touches by accident.
+        const runs: string[] = []
+        const scan = (get: (a: number, b: number) => string | null, A: number, B: number, down: boolean) => {
+          for (let a = 0; a < A; a++) {
+            let s = ''
+            for (let b = 0; b <= B; b++) {
+              const ch = b < B ? get(a, b) : null
+              if (ch) s += ch
+              else { if (s.length > 1) runs.push(`${down ? 'd' : 'a'}:${s}`); s = '' }
+            }
+          }
+        }
+        scan((r, c) => p.grid[r][c], p.rows, p.cols, false)
+        scan((c, r) => p.grid[r][c], p.cols, p.rows, true)
+        expect(runs.sort()).toEqual(p.words.map((w) => `${w.down ? 'd' : 'a'}:${w.w}`).sort())
+      }
+    })
+})
+
+describe('puzzle words', () => {
+  for (const lang of ['en', 'uk'] as const) {
+    const keys = new Set(KEYS[lang].join(''))
+    const typeable = (w: string) => [...w].every((ch) => keys.has(ch))
+    it(`${lang}: five-letter answers are typeable and unique`, () => {
+      expect(FIVE[lang].length).toBeGreaterThan(100)
+      expect(FIVE[lang].filter((w) => [...w].length !== 5 || !typeable(w))).toEqual([])
+      expect(FIVE[lang].filter((w, i, a) => a.indexOf(w) !== i)).toEqual([])
+    })
+    it(`${lang}: clue words are typeable, 3-9 letters and unique`, () => {
+      const ws = CLUES[lang].map((c) => c.w)
+      expect(ws.length).toBeGreaterThan(60)
+      expect(CLUES[lang].filter((c) => !c.clue || c.w.length < 3 || c.w.length > 9 || !typeable(c.w))).toEqual([])
+      expect(ws.filter((w, i) => ws.indexOf(w) !== i)).toEqual([])
+    })
+  }
+})

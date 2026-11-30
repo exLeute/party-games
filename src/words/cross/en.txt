@@ -1,0 +1,91 @@
+# Crossword clues: one "word: clue" per line; lines starting with # are ignored.
+# Words are 3 to 9 letters a-z, one word each. Add more lines anywhere.
+planet: We live on a blue one
+lion: King of the jungle
+eagle: Big bird on many flags
+snail: Slow, and carries its house
+sun: Shines all day long
+ant: Tiny worker in a hill
+moon: Lights up the night sky
+cloud: Fluffy, white and full of rain
+river: Flows all the way to the sea
+island: Land with water all around
+desert: Hot, dry and sandy
+forest: Lots and lots of trees
+apple: Fruit that keeps the doctor away
+bread: Baked loaf for a sandwich
+cheese: Mice are said to love it
+honey: Sweet treat made by bees
+lemon: Sour yellow fruit
+carrot: Orange root rabbits munch
+pizza: Round, cheesy and cut in slices
+soup: Eaten from a bowl with a spoon
+tiger: Big cat with stripes
+zebra: Horse in black and white
+giraffe: Animal with a very long neck
+penguin: Bird in a tuxedo that cannot fly
+owl: Wise bird that hoots at night
+whale: Biggest animal in the ocean
+rabbit: Long ears and a fluffy tail
+spider: Spins a web
+horse: You can ride it at a gallop
+piano: Black and white keys
+guitar: Six strings to strum
+drum: Beat it with sticks
+violin: Played with a bow under the chin
+camera: Takes pictures
+clock: Has hands but cannot clap
+mirror: Shows you yourself
+window: Glass you look through
+door: Open it to come in
+chair: You sit on it
+pillow: Soft thing for your head
+candle: Wax with a flame on top
+key: Opens a lock
+book: Has pages and a story
+pencil: Write with it, then erase
+school: Place of lessons and breaks
+doctor: Treats you when you are sick
+teacher: Gives homework
+pilot: Flies the plane
+farmer: Grows food on a field
+chef: Cooks in a restaurant
+train: Rides on rails
+rocket: Goes to space
+bicycle: Two wheels and pedals
+boat: Floats on water
+bridge: Lets a road cross a river
+castle: Home of a king with towers
+dragon: Fire-breathing beast of legends
+wizard: Has a wand and a pointy hat
+ghost: Spooky and see-through
+robot: Machine that can act like a person
+snow: Cold white flakes
+rain: Water falling from clouds
+winter: Coldest season
+summer: Season of holidays and heat
+rainbow: Seven colors after the rain
+star: Twinkles in the night sky
+ocean: Huge salty water
+beach: Sand by the sea
+mountain: Very high land with a peak
+volcano: Mountain that spits lava
+garden: Place for flowers and veggies
+flower: Rose or tulip, for example
+tree: Has a trunk and leaves
+leaf: Green and falls in autumn
+egg: A chicken lays it
+milk: White drink from a cow
+coffee: Morning drink that wakes you up
+tea: Hot drink brewed from leaves
+cake: Birthday treat with candles
+gift: Wrapped present
+party: Celebration with friends
+music: Songs and melodies
+dance: Move to the beat
+smile: Happy face
+dream: What you see while sleeping
+friend: Someone you like to spend time with
+heart: Pumps blood and means love
+hand: Has five fingers
+nose: You smell with it

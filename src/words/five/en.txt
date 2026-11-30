@@ -1,0 +1,11 @@
+# Five Letters answers. One word per line or comma separated; lines starting with # are ignored.
+# Every word must be exactly five letters a-z. Add more words anywhere.
+apple, beach, beard, bench, berry, black, board, brain, bread, brick, brush, cabin, camel, candy, chair
+chalk, chess, cloud, clock, cream, crown, dance, dream, dress, drink, eagle, earth, fence, field, flame
+float, flour, flute, fruit, ghost, giant, glass, globe, glove, grape, grass, happy, heart, honey, horse
+house, juice, knife, laugh, lemon, light, lucky, lunch, magic, mango, maple, metal, money, mouse, music
+night, noise, ocean, olive, onion, otter, paint, panda, paper, party, pasta, peach, pearl, phone, photo
+piano, pilot, pizza, plane, plant, plate, prize, queen, quiet, radio, raven, river, robot, salad, sauce
+scarf, shark, sheep, shell, shirt, shoes, skirt, sleep, slide, smile, snack, snake, sound, space, spice
+spoon, sport, stone, storm, straw, sugar, sunny, sweet, swing, table, teeth, thumb, tiger, toast, tooth
+torch, tower, train, truck, tulip, uncle, video, voice, watch, water, whale, wheel, world, zebra

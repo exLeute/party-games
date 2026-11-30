@@ -6,6 +6,8 @@
   import { t } from './lib/i18n'
   import { load, markSeen, save, seenWords, settings } from './lib/store.svelte'
   import { screenIn, scrollbars } from './lib/ui'
+  import Crossword from './screens/Crossword.svelte'
+  import FiveLetters from './screens/FiveLetters.svelte'
   import Home from './screens/Home.svelte'
   import Review from './screens/Review.svelte'
   import Round from './screens/Round.svelte'
@@ -15,7 +17,7 @@
   import Winner from './screens/Winner.svelte'
   import { WORDS } from './words'
 
-  type Screen = 'home' | 'settings' | 'setup' | 'turn' | 'round' | 'review' | 'winner'
+  type Screen = 'home' | 'settings' | 'setup' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross'
 
   let screen = $state<Screen>('home')
   let setupId = $state<GameId>('alias')
@@ -131,12 +133,16 @@
   <div class="page" in:screenIn use:scrollbars>
     {#if screen === 'home'}
       <Home
-        onPlay={(id) => { setupId = id; screen = 'setup' }}
+        onPlay={(id) => { if (id === 'five' || id === 'cross') screen = id; else { setupId = id; screen = 'setup' } }}
         onSettings={() => (screen = 'settings')}
         onContinue={game ? () => (screen = 'turn') : undefined}
       />
     {:else if screen === 'settings'}
       <Settings onBack={() => (screen = 'home')} />
+    {:else if screen === 'five'}
+      <FiveLetters onBack={() => (screen = 'home')} />
+    {:else if screen === 'cross'}
+      <Crossword onBack={() => (screen = 'home')} />
     {:else if screen === 'setup'}
       <Setup id={setupId} onBack={() => (screen = 'home')} onStart={(o) => startGame(setupId, o)} />
     {:else if game && screen === 'turn'}

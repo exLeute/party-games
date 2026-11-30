@@ -1,14 +1,16 @@
 <script lang="ts">
   import Icon from '../components/Icon.svelte'
   import type { GameId } from '../lib/game'
-  import { t } from '../lib/i18n'
+  import { t, type Key } from '../lib/i18n'
   import { settings } from '../lib/store.svelte'
 
-  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId) => void; onSettings: () => void; onContinue?: () => void } = $props()
+  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId | 'five' | 'cross') => void; onSettings: () => void; onContinue?: () => void } = $props()
 
   const games = [
     { id: 'alias', icon: 'bubble', color: 'var(--yellow)' },
     { id: 'charades', icon: 'person', color: 'var(--blue)' },
+    { id: 'five', icon: 'tiles', color: 'var(--green)' },
+    { id: 'cross', icon: 'crossword', color: 'var(--purple)' },
   ] as const
 </script>
 
@@ -39,12 +41,12 @@
         <span class="display name grow ellipsis">{t(g.id)}</span>
         <span class="go-arrow"><Icon name="arrow" size={24} stroke={3} /></span>
       </span>
-      <span class="desc">{t(g.id === 'alias' ? 'aliasDesc' : 'charadesDesc')}</span>
-      <span class="tag">{t(g.id === 'alias' ? 'aliasMeta' : 'charadesMeta')}</span>
+      <span class="desc">{t(`${g.id}Desc` as Key)}</span>
+      <span class="tag">{t(`${g.id}Meta` as Key)}</span>
     </button>
   {/each}
 
-  <div class="more rise" style="--i: 4"><Icon name="plus" size={20} stroke={3} />{t('more')}</div>
+  <div class="more rise" style="--i: {games.length + 2}"><Icon name="plus" size={20} stroke={3} />{t('more')}</div>
 </main>
 
 <style>
@@ -62,7 +64,7 @@
     background: #fff; border: var(--bw) solid var(--ink); border-radius: 10px;
     animation: float 2.4s ease-in-out infinite;
   }
-  .card:nth-of-type(2) .icon-tile { animation-delay: -1.2s; }
+  .card:nth-of-type(even) .icon-tile { animation-delay: -1.2s; }
   .name { font-size: clamp(18px, 5.5vw, 22px); }
   .go-arrow { transition: transform .2s var(--bounce); }
   .card:active .go-arrow { transform: translateX(6px); }

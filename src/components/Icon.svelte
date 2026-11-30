@@ -13,6 +13,13 @@
     trophy: 'M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z',
     play: 'M8 5l11 7-11 7V5z',
     phone: 'M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 18.5h2',
+    tiles: 'M2 8h5.5v8H2zM9.25 8h5.5v8h-5.5zM16.5 8H22v8h-5.5z',
+    crossword: 'M9 3h6v6H9zM3 9h6v6H3zM9 9h6v6H9zM15 9h6v6h-6zM9 15h6v6H9z',
+    help: 'M9.2 9.2a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2 1-1.2 1.9v.4M12 18v.1',
+    prev: 'M15 6l-6 6 6 6',
+    next: 'M9 6l6 6-6 6',
+    erase: 'M9 6h11v12H9l-5-6zM13 10l4 4M17 10l-4 4',
+    bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.4.8 2.4h6c0-1 .2-1.8.8-2.4A6 6 0 0 0 12 3z',
     flame: 'M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.2 1.1-3.7 2.3-4.8.1 2 .9 3.1 2 3.3-.5-3 .1-6 .7-9z',
   }
   let { name, size = 22, stroke = 2.6 }: { name: keyof typeof PATHS; size?: number; stroke?: number } = $props()
