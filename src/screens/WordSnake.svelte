@@ -53,7 +53,7 @@
     later(1400, () => msg === m && (msg = ''))
   }
 
-  /** Checks the traced letters: a hit locks the word, a miss shakes. `final` = the finger was lifted after a swipe. */
+  /** Checks the traced letters: a hit locks the word, a miss flashes red. `final` = the finger was lifted after a swipe. */
   function judge(final: boolean) {
     if (sel.length < 2) return
     const word = sel.map(([r, c]) => s.grid[r][c]).join('')
@@ -73,11 +73,12 @@
     }
     if (final || sel.length >= longest) {
       if (s.words.some((w, i) => !found.includes(i) && w.w === word)) toast(t('otherPath'))
+      // A light nudge, not a punishment: the traced letters flash red, wiggle once and clear quickly.
       bad = true
-      sfx.skip()
-      buzz([10, 40, 10])
+      sfx.miss()
+      buzz(12)
       const gone = sel
-      later(380, () => sel === gone && (sel = [])) // a new trace started meanwhile stays
+      later(260, () => sel === gone && ((sel = []), (bad = false))) // a new trace started meanwhile stays
     }
   }
 
@@ -151,7 +152,6 @@
   <div class="wrap">
     <div
       class="grid"
-      class:shake={bad}
       style="--rows: {s.rows}; --cols: {s.cols}"
       role="application"
       aria-label={t('snake')}
@@ -159,7 +159,6 @@
       onpointermove={move}
       onpointerup={up}
       onpointercancel={up}
-      onanimationend={(e) => e.target === e.currentTarget && (bad = false)}
     >
       {#each s.grid as row, r (r)}
         {#each row as ch, c (c)}
@@ -171,6 +170,7 @@
             class:found={found.includes(w)}
             class:hop={pop === w}
             class:picked={picked.has(k)}
+            class:miss={bad && picked.has(k)}
             class:shown={!done && shown.has(k) && !picked.has(k)}
             class:done
             style="--d: {done ? (r + c) * 40 : s.words[w].path.findIndex((p) => p[0] === r && p[1] === c) * 55}ms"
@@ -243,8 +243,8 @@
   @keyframes glow { 40% { opacity: 1; transform: scale(1.12); background: var(--yellow); } 100% { opacity: 1; transform: none; background: var(--green); } }
   .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .trail polyline { fill: none; stroke: var(--orange); stroke-width: .16; stroke-linecap: round; stroke-linejoin: round; opacity: .65; }
-  .shake { animation: shake .36s; }
-  @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  .picked.miss { background: var(--red); animation: miss .24s ease-out; }
+  @keyframes miss { 30% { translate: -3px 0; } 70% { translate: 3px 0; } }
   .toast {
     position: absolute; top: 4px; left: 50%; translate: -50% 0; z-index: 5;
     padding: 10px 16px; background: var(--ink); color: #fff;

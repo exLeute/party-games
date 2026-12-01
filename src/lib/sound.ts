@@ -15,16 +15,25 @@ export function unlockAudio() {
 
 type Note = [freq: number, at: number, dur: number, type?: OscillatorType, vol?: number]
 
+// Sounds start a moment ahead of the audio clock. Scheduled exactly "now", a short sound on Android
+// lost its start to clock jitter and came out quieter than usual, except right after the app woke up.
+const lead = () => ctx!.currentTime + 0.03
+/** Fade in over 4 ms (no click), then decay to silence. */
+function envelope(gain: GainNode, at: number, dur: number, vol: number) {
+  gain.gain.setValueAtTime(0.0001, at)
+  gain.gain.linearRampToValueAtTime(vol, at + 0.004)
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + dur)
+}
+
 function play(notes: Note[]) {
   if (!settings.sound || !ctx) return
-  const now = ctx.currentTime
+  const now = lead()
   for (const [freq, at, dur, type = 'square', vol = 0.06] of notes) {
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
     osc.type = type
     osc.frequency.setValueAtTime(freq, now + at)
-    gain.gain.setValueAtTime(vol, now + at)
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + at + dur)
+    envelope(gain, now + at, dur, vol)
     osc.connect(gain).connect(ctx.destination)
     osc.start(now + at)
     osc.stop(now + at + dur + 0.02)
@@ -34,7 +43,7 @@ function play(notes: Note[]) {
 /** Band-passed white noise sweeping from → to Hz: whooshes, swishes and crashes. */
 function noise(at: number, dur: number, from: number, to: number, vol = 0.08) {
   if (!settings.sound || !ctx) return
-  const now = ctx.currentTime
+  const now = lead()
   const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate)
   const d = buf.getChannelData(0)
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
@@ -46,8 +55,7 @@ function noise(at: number, dur: number, from: number, to: number, vol = 0.08) {
   filter.Q.value = 1.2
   filter.frequency.setValueAtTime(from, now + at)
   filter.frequency.exponentialRampToValueAtTime(to, now + at + dur)
-  gain.gain.setValueAtTime(vol, now + at)
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + at + dur)
+  envelope(gain, now + at, dur, vol)
   src.connect(filter).connect(gain).connect(ctx.destination)
   src.start(now + at)
 }
@@ -59,7 +67,8 @@ export function buzz(pattern: number | number[]) {
 const semi = (f: number, n: number) => f * 2 ** (n / 12)
 
 export const sfx = {
-  tap: () => play([[520, 0, 0.035, 'triangle', 0.08]]),
+  // Up where phone speakers are loud (a 520 Hz blip barely came through), still softer than the countdown.
+  tap: () => play([[1050, 0, 0.06, 'triangle', 0.13], [2100, 0, 0.025, 'sine', 0.025]]),
   /** Climbs a semitone per word in a streak, so a hot run audibly builds. */
   correct: (streak = 1) => {
     const up = Math.min(streak - 1, 12)
@@ -76,6 +85,8 @@ export const sfx = {
     play([[300, 0, 0.09, 'sawtooth', 0.035], [200, 0.07, 0.12, 'sawtooth', 0.035]])
     buzz([10, 50, 10])
   },
+  /** A soft low bonk for a wrong guess: noticeable, never harsh. */
+  miss: () => play([[392, 0, 0.08, 'triangle', 0.13], [294, 0.06, 0.12, 'triangle', 0.12], [784, 0, 0.04, 'square', 0.015]]),
   /** Last seconds: higher ticks plus a light tap so the holder feels the pressure. */
   tick: (s: number) => { play([[s <= 3 ? 1500 : 1200, 0, 0.03, 'square', 0.04]]); if (s <= 3) buzz(12) },
   count: () => { play([[440, 0, 0.09, 'square', 0.05]]); buzz(15) },

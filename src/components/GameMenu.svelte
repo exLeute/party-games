@@ -20,7 +20,7 @@
 
 <div class="backdrop" transition:fade={{ duration: 120 }}>
   <div class="box card" role="dialog" aria-modal="true" aria-label={title} in:popIn>
-    <span class="badge {kind}"><Icon name={kind === 'pause' ? 'pause' : 'exit'} size={30} stroke={3.2} /></span>
+    <span class="badge b-{kind}" aria-hidden="true"><Icon name={kind === 'pause' ? 'pause' : 'exit'} size={30} stroke={3.2} /></span>
     <h2 class="h1 title">{title}</h2>
     {#if hint}<p class="hint">{hint}</p>{/if}
 
@@ -55,7 +55,7 @@
     background: var(--yellow); color: var(--ink); border: var(--bw) solid var(--line); border-radius: 18px;
     box-shadow: 4px 4px 0 var(--line); transform: rotate(-6deg); animation: float 2.4s ease-in-out infinite;
   }
-  .badge.quit { background: var(--red); transform: rotate(6deg); }
+  .b-quit { background: var(--red); transform: rotate(6deg); }
   .title { text-align: center; font-size: clamp(26px, 9vw, 36px); }
   .hint { margin-top: -8px; font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
 
