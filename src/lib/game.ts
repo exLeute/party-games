@@ -14,8 +14,7 @@ export interface Options {
   unlimited?: boolean // no clock: the explainer ends the turn
   targetScore: number
   difficulty: DifficultyMode
-  themes: string[]
-  adult: boolean
+  themes: string[] // may include ADULT_THEME, which is off unless picked
   skipPenalty: boolean
   lastWord: boolean
   equalTurns: boolean
@@ -89,6 +88,7 @@ export function parseWords(files: Record<string, string>): WordData {
   return data
 }
 export const ADULT_THEME = 'adult'
+export const isAdult = (o: Pick<Options, 'themes'>) => o.themes.includes(ADULT_THEME)
 
 export const POINTS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 }
 
@@ -104,7 +104,6 @@ export function defaultOptions(id: GameId, teamNames: string[]): Options {
     targetScore: id === 'charades' ? 20 : 30,
     difficulty: 'medium',
     themes: themesFor(id),
-    adult: false,
     skipPenalty: id === 'alias',
     unlimited: false,
     lastWord: id === 'alias',
@@ -112,8 +111,8 @@ export function defaultOptions(id: GameId, teamNames: string[]): Options {
   }
 }
 
-export function pool(data: WordData, o: Pick<Options, 'difficulty' | 'themes' | 'adult'>): Word[] {
-  const themes = o.adult ? [...o.themes, ADULT_THEME] : o.themes
+export function pool(data: WordData, o: Pick<Options, 'difficulty' | 'themes'>): Word[] {
+  const themes = o.themes
   const levels: Difficulty[] = o.difficulty === 'roulette' ? ['easy', 'medium', 'hard'] : [o.difficulty]
   const out: Word[] = []
   const seen = new Set<string>()

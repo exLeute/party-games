@@ -69,11 +69,13 @@ describe('puzzle words', () => {
 })
 
 describe('silly team names', async () => {
-  const { SILLY, sillyName } = await import('./names')
+  const { RUDE, SILLY, sillyName } = await import('./names')
   for (const lang of ['en', 'uk'] as const)
     it(`${lang}: always fit the name field and avoid taken names`, () => {
-      const [adj, noun] = SILLY[lang]
+      const adj = [...SILLY[lang][0], ...RUDE[lang][0]]
+      const noun = [...SILLY[lang][1], ...RUDE[lang][1]]
       expect(Math.max(...adj.map((a) => a.length)) + 1 + Math.max(...noun.map((n) => n.length))).toBeLessThanOrEqual(20)
+      expect(sillyName(lang, [], true).length).toBeLessThanOrEqual(20)
       const taken = [sillyName(lang, [])]
       expect(sillyName(lang, taken)).not.toBe(taken[0])
     })

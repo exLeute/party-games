@@ -10,16 +10,16 @@ const data: WordData = {
 const opts = (over = {}) => ({ ...defaultOptions('alias', ['A', 'B']), ...over })
 
 describe('pool', () => {
-  it('filters by difficulty and theme, dedupes, hides adult unless enabled', () => {
-    expect(pool(data, { difficulty: 'easy', themes: ['animals', 'food'], adult: false }).map((w) => w.w)).toEqual(['cat', 'dog', 'bread'])
-    expect(pool(data, { difficulty: 'easy', themes: ['food'], adult: true }).map((w) => w.w)).toEqual(['bread', 'cat', 'hangover'])
-    expect(pool(data, { difficulty: 'roulette', themes: ['animals'], adult: false })).toHaveLength(4)
+  it('filters by difficulty and theme, dedupes; adult words only as a picked theme', () => {
+    expect(pool(data, { difficulty: 'easy', themes: ['animals', 'food'] }).map((w) => w.w)).toEqual(['cat', 'dog', 'bread'])
+    expect(pool(data, { difficulty: 'easy', themes: ['food', 'adult'] }).map((w) => w.w)).toEqual(['bread', 'cat', 'hangover'])
+    expect(pool(data, { difficulty: 'roulette', themes: ['animals'] })).toHaveLength(4)
   })
 })
 
 describe('deck', () => {
   it('draws unseen words first and refills when empty', () => {
-    const words = pool(data, { difficulty: 'easy', themes: ['animals'], adult: false })
+    const words = pool(data, { difficulty: 'easy', themes: ['animals'] })
     const g = newGame('alias', opts(), buildDeck(words, new Set(['cat'])))
     expect(draw(g, words).w).toBe('dog')
     expect(draw(g, words).w).toBe('cat')

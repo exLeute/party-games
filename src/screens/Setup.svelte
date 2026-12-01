@@ -2,7 +2,7 @@
   import Icon from '../components/Icon.svelte'
   import Stepper from '../components/Stepper.svelte'
   import Toggle from '../components/Toggle.svelte'
-  import { defaultOptions, pool, themesFor, type DifficultyMode, type GameId, type Options } from '../lib/game'
+  import { ADULT_THEME, defaultOptions, isAdult, pool, themesFor, type DifficultyMode, type GameId, type Options } from '../lib/game'
   import { t, teamNames, type Key } from '../lib/i18n'
   import { sillyName } from '../lib/names'
   import { load, save, settings } from '../lib/store.svelte'
@@ -12,10 +12,11 @@
   let { id, onBack, onStart }: { id: GameId; onBack: () => void; onStart: (o: Options) => void } = $props()
 
   const allThemes = themesFor(id)
-  const saved = load<Options>(`opts2-${id}`, defaultOptions(id, teamNames()))
+  const saved = load<Options & { adult?: boolean }>(`opts2-${id}`, defaultOptions(id, teamNames()))
   let o = $state<Options>({
     ...saved,
-    themes: saved.themes.filter((x) => allThemes.includes(x)),
+    // Older saves kept 18+ as a separate switch; it is a theme now.
+    themes: [...saved.themes.filter((x) => allThemes.includes(x) || x === ADULT_THEME), ...(saved.adult && !saved.themes.includes(ADULT_THEME) ? [ADULT_THEME] : [])],
     players: saved.teams.map((_, i) => saved.players?.[i] ?? []), // older saves have no players
   })
   let drafts = $state<string[]>([])
@@ -23,7 +24,8 @@
 
   const count = $derived(pool(WORDS[settings.lang], o).length)
   const levels: DifficultyMode[] = ['easy', 'medium', 'hard', 'roulette']
-  const allOn = $derived(o.themes.length === allThemes.length)
+  const allOn = $derived(allThemes.every((x) => o.themes.includes(x)))
+  const adult = $derived(isAdult(o))
   const hat = id === 'hat'
 
   function toggleTheme(th: string) {
@@ -76,7 +78,7 @@
           <div class="row team">
             <span class="dot" style="background: {TEAM_COLORS[i]}"></span>
             <input class="grow" bind:value={o.teams[i]} maxlength="20" aria-label="{t('teamName')} {i + 1}" />
-            <button type="button" class="btn icon dice" aria-label={t('randomName')} onclick={() => (o.teams[i] = sillyName(settings.lang, o.teams))}><Icon name="dice" size={20} /></button>
+            <button type="button" class="btn icon dice" aria-label={t('randomName')} onclick={() => (o.teams[i] = sillyName(settings.lang, o.teams, adult))}><Icon name="dice" size={20} /></button>
             {#if o.teams.length > 2}
               <button type="button" class="btn icon" aria-label="{t('removeTeam')} {o.teams[i]}" onclick={() => removeTeam(i)}><Icon name="close" size={18} stroke={3} /></button>
             {/if}
@@ -120,10 +122,12 @@
     <section class="box sec rise" style="--i: 3">
       <h2 class="label">{t('themes')}</h2>
       <div class="chips">
-        <button type="button" class="chip" aria-pressed={allOn} onclick={() => (o.themes = allOn ? [] : [...allThemes])}>{t('all')}</button>
+        <button type="button" class="chip" aria-pressed={allOn} onclick={() => (o.themes = [...(allOn ? [] : allThemes), ...(adult ? [ADULT_THEME] : [])])}>{t('all')}</button>
         {#each allThemes as th (th)}
           <button type="button" class="chip" aria-pressed={o.themes.includes(th)} onclick={() => toggleTheme(th)}>{t(`t_${th}` as Key)}</button>
         {/each}
+        <!-- Kept apart from "All": rude words come up only when this is picked, alone or with other themes. -->
+        <button type="button" class="chip adult" aria-pressed={adult} onclick={() => toggleTheme(ADULT_THEME)}>{t('t_adult')}</button>
       </div>
     </section>
 
@@ -134,7 +138,6 @@
         <Toggle label={t('lastWord')} hint={t('lastWordHint')} bind:checked={o.lastWord} />
         <Toggle label={t('equalTurns')} hint={t('equalTurnsHint')} bind:checked={o.equalTurns} />
       {/if}
-      <Toggle label={t('adult')} bind:checked={o.adult} />
     </section>
   </div>
 
@@ -171,6 +174,7 @@
   }
   input:focus { outline: none; box-shadow: 3px 3px 0 var(--line); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .adult[aria-pressed='true'] { background: var(--red); }
   .hint { font-size: 13px; font-weight: 600; color: var(--muted); }
   .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
   .count { text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); }

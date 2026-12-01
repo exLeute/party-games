@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import Icon from '../components/Icon.svelte'
-  import type { GameState } from '../lib/game'
+  import { isAdult, type GameState } from '../lib/game'
   import { awards, type AwardId } from '../lib/awards'
   import { t, type Key } from '../lib/i18n'
   import { settings } from '../lib/store.svelte'
@@ -21,7 +21,7 @@
     w: 8 + Math.random() * 8,
   }))
   // Picked once, so titles don't change on re-render.
-  const list = awards(game.stats, game.o.adult, settings.lang)
+  const list = awards(game.stats, isAdult(game.o), settings.lang)
   const LOOK: Record<AwardId, { icon: 'medal' | 'flame' | 'bolt' | 'skipicon' | 'snail' | 'help'; color: string }> = {
     mvp: { icon: 'medal', color: 'var(--yellow)' },
     streak: { icon: 'flame', color: 'var(--orange)' },
