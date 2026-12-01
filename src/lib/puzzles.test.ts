@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CLUES, FIVE, GUESSES } from '../words'
-import { buildCrossword, byLevel, cellsOf, KEYS, keyMarks, score } from './puzzles'
+import { CLUES, FIVE, GUESSES, MINI } from '../words'
+import { buildCrossword, buildMini, byLevel, cellsOf, KEYS, keyMarks, score } from './puzzles'
 
 describe('five letters', () => {
   it('scores greens, yellows and greys', () => {
@@ -95,6 +95,28 @@ describe('word snake', async () => {
         }
         expect(used.size).toBe(s.rows * s.cols)
         expect(new Set(s.words.map((w) => w.w)).size).toBe(s.words.length)
+      }
+    })
+})
+
+describe('mini crossword', () => {
+  for (const lang of ['en', 'uk'] as const)
+    it(`${lang}: every row and column is a different clued word`, () => {
+      const keys = new Set(KEYS[lang].join(''))
+      for (let i = 0; i < 15; i++) {
+        const p = buildMini(MINI[lang])
+        expect(p.words).toHaveLength(10)
+        expect(new Set(p.words.map((w) => w.w)).size).toBe(10)
+        for (const w of p.words) {
+          expect(w.clue.length).toBeGreaterThan(0)
+          expect(cellsOf(w).map(([r, c]) => p.grid[r][c]).join('')).toBe(w.w)
+          expect([...w.w].every((ch) => keys.has(ch))).toBe(true)
+        }
+        // Each open cell is crossed by exactly one across and one down word.
+        for (let r = 0; r < 5; r++)
+          for (let c = 0; c < 5; c++)
+            if (p.grid[r][c] !== null)
+              for (const down of [false, true]) expect(p.words.filter((w) => w.down === down && cellsOf(w).some(([y, x]) => y === r && x === c))).toHaveLength(1)
       }
     })
 })

@@ -26,6 +26,7 @@
   --orange: #FF9A3D;
   --red-text: #B8260B;
   --absent: #C9C0A6; /* letter not in the word */
+  --shadow: rgba(60, 40, 0, .16);
   --display: 'Unbounded', system-ui, sans-serif;
   --body: 'Manrope', system-ui, sans-serif;
   --bw: 2.5px;
@@ -37,12 +38,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #161616; --surface: #242424; --text: #F5F5F5; --muted: #C4C4C4; --line: #F5F5F5; --red-text: #FF7A5C; --absent: #5C574B;
+    --bg: #161616; --surface: #242424; --text: #F5F5F5; --muted: #C4C4C4; --line: #F5F5F5; --red-text: #FF7A5C; --absent: #5C574B; --shadow: rgba(0, 0, 0, .55);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #161616; --surface: #242424; --text: #F5F5F5; --muted: #C4C4C4; --line: #F5F5F5; --red-text: #FF7A5C; --absent: #5C574B;
+  --bg: #161616; --surface: #242424; --text: #F5F5F5; --muted: #C4C4C4; --line: #F5F5F5; --red-text: #FF7A5C; --absent: #5C574B; --shadow: rgba(0, 0, 0, .55);
   color-scheme: dark;
 }
 
@@ -160,6 +161,18 @@ h1, h2, h3, p { margin: 0; }
   margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 12px;
   display: flex; flex-direction: column; gap: 16px;
 }
+
+/* A scrolling list that shows where more is hiding: a ledge line with a soft shadow on the edge
+   that has content past it (toggled by the shade action in ui.ts). */
+.shade { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.shade > .scroll { flex: 1; }
+.shade::before, .shade::after {
+  content: ''; position: absolute; z-index: 3; left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); height: 18px;
+  pointer-events: none; opacity: 0; transition: opacity .2s, transform .25s var(--bounce);
+}
+.shade::before { top: 0; border-top: var(--bw) solid var(--line); background: linear-gradient(var(--shadow), transparent); transform: translateY(-6px); }
+.shade::after { bottom: 0; border-bottom: var(--bw) solid var(--line); background: linear-gradient(transparent, var(--shadow)); transform: translateY(6px); }
+.shade.more-up::before, .shade.more-down::after { opacity: 1; transform: none; }
 
 /* Playful motion */
 @keyframes pop-in { from { transform: scale(.7) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }

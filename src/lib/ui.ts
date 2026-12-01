@@ -58,3 +58,19 @@ export function toss(_: Element, { dir = 1 } = {}) {
       `transform: translate(${u * dir * 115}%, ${-u * 40}px) rotate(${u * dir * 22}deg); opacity: ${1 - u * 0.3}`,
   }
 }
+
+/** Svelte action for a `.shade` box around one `.scroll`: marks which edges have more content past them,
+ *  so CSS can show a soft ledge there instead of cutting the list off hard. */
+export function shade(box: HTMLElement) {
+  const sc = box.firstElementChild as HTMLElement
+  const update = () => {
+    box.classList.toggle('more-up', sc.scrollTop > 2)
+    box.classList.toggle('more-down', sc.scrollTop + sc.clientHeight < sc.scrollHeight - 2)
+  }
+  const ro = new ResizeObserver(update)
+  ro.observe(sc)
+  for (const child of sc.children) ro.observe(child)
+  sc.addEventListener('scroll', update, { passive: true })
+  update()
+  return { destroy: () => { ro.disconnect(); sc.removeEventListener('scroll', update) } }
+}

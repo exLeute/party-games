@@ -12,6 +12,7 @@ export const WORDS: Record<Lang, WordData> = {
 
 // Five Letters answers and crossword clues: src/words/five/<lang>.txt, src/words/cross/<lang>.txt
 const five = import.meta.glob<string>('./five/*.txt', { query: '?raw', import: 'default', eager: true })
+const mini = import.meta.glob<string>('./mini/*.txt', { query: '?raw', import: 'default', eager: true })
 const cross = import.meta.glob<string>('./cross/*.txt', { query: '?raw', import: 'default', eager: true })
 export const FIVE: Record<Lang, string[]> = { en: parseList(five['./five/en.txt']), uk: parseList(five['./five/uk.txt']) }
 /** Real words a guess may be: the answers, src/words/five/<lang>-guesses.txt, and every five-letter Alias word. */
@@ -22,3 +23,6 @@ const guesses = (lang: Lang) => {
 }
 export const GUESSES: Record<Lang, Set<string>> = { en: guesses('en'), uk: guesses('uk') }
 export const CLUES: Record<Lang, Clue[]> = { en: parseClues(cross['./cross/en.txt']), uk: parseClues(cross['./cross/uk.txt']) }
+// Mini crossword: its own short words plus every short crossword word (src/words/mini/<lang>.txt).
+const short = (lang: Lang) => [...parseClues(mini[`./mini/${lang}.txt`]), ...CLUES[lang]]
+export const MINI: Record<Lang, Clue[]> = { en: short('en'), uk: short('uk') }

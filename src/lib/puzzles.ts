@@ -229,3 +229,69 @@ export function buildSnake(clues: Clue[], { rows = 7, cols = 6, rand = Math.rand
     return { rows, cols, grid, words }
   }
 }
+
+// Mini crossword: a 5×5 tight grid where every row and every column is a word.
+// '#' is a black square: a staircase in two corners. Fuller grids need a far bigger word list to fill.
+const MINI = ['##...', '#....', '.....', '....#', '...##']
+
+/** Fills a tight grid by backtracking: always the slot with the fewest fitting words first. */
+export function buildMini(clues: Clue[], { rand = Math.random, tries = 40, budget = 3000 } = {}): Puzzle {
+  const pool = new Map<string, Clue>()
+  for (const c of clues) if (c.w.length >= 3 && c.w.length <= 5 && !pool.has(c.w)) pool.set(c.w, c)
+  const byLen = new Map<number, string[]>()
+  for (const w of pool.keys()) byLen.set(w.length, [...(byLen.get(w.length) ?? []), w])
+
+  const memo = new Map<string, string[]>()
+  for (let t = 0; t < tries; t++) {
+    const rows = rand() < 0.5 ? MINI : MINI.map((r) => [...r].reverse().join('')) // mirrored corners
+    const n = rows.length
+    const slots: { r: number; c: number; down: boolean; len: number }[] = []
+    for (let i = 0; i < n; i++)
+      for (const down of [false, true]) {
+        const line = [...Array(n)].map((_, k) => (down ? rows[k][i] : rows[i][k]))
+        const a = line.indexOf('.'), len = line.lastIndexOf('.') - a + 1
+        slots.push(down ? { r: a, c: i, down, len } : { r: i, c: a, down, len })
+      }
+    const g: string[][] = rows.map((r) => [...r].map(() => ''))
+    const at = (s: (typeof slots)[0], k: number) => (s.down ? [s.r + k, s.c] : [s.r, s.c + k]) as [number, number]
+    const fits = (s: (typeof slots)[0]) => {
+      const pat = [...Array(s.len)].map((_, k) => { const [r, c] = at(s, k); return g[r][c] || '.' }).join('')
+      let list = memo.get(pat)
+      if (!list) memo.set(pat, (list = (byLen.get(s.len) ?? []).filter((w) => [...w].every((ch, k) => pat[k] === '.' || pat[k] === ch))))
+      return list.filter((w) => !used.has(w))
+    }
+    const used = new Set<string>()
+    const chosen = new Map<number, string>()
+    let steps = 0
+    const solve = (): boolean => {
+      if (chosen.size === slots.length) return true
+      if (++steps > budget) return false
+      let best = -1, cands: string[] = []
+      for (let i = 0; i < slots.length; i++) {
+        if (chosen.has(i)) continue
+        const f = fits(slots[i])
+        if (best < 0 || f.length < cands.length) [best, cands] = [i, f]
+        if (!f.length) return false
+      }
+      const s = slots[best]
+      for (const w of shuffle(cands, rand).slice(0, 25)) {
+        const before = [...w].map((_, k) => { const [r, c] = at(s, k); return g[r][c] })
+        ;[...w].forEach((ch, k) => { const [r, c] = at(s, k); g[r][c] = ch })
+        used.add(w); chosen.set(best, w)
+        if (solve()) return true
+        used.delete(w); chosen.delete(best)
+        before.forEach((ch, k) => { const [r, c] = at(s, k); g[r][c] = ch })
+      }
+      return false
+    }
+    if (!solve()) continue
+
+    // Number cells the usual way: left to right, top to bottom; across words first, then down.
+    const starts = [...new Set(slots.map((s) => s.r * n + s.c))].sort((a, b) => a - b)
+    const words = slots
+      .map((s, i) => ({ ...pool.get(chosen.get(i)!)!, r: s.r, c: s.c, down: s.down, n: starts.indexOf(s.r * n + s.c) + 1 }))
+      .sort((a, b) => +a.down - +b.down || a.n - b.n)
+    return { rows: n, cols: n, grid: g.map((row, r) => row.map((ch, c) => (rows[r][c] === '#' ? null : ch))), words }
+  }
+  throw new Error('no mini crossword fits these words')
+}

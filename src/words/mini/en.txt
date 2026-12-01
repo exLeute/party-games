@@ -1,0 +1,1511 @@
+# Mini crossword clues: short words (3 to 5 letters), one "word: clue" per line.
+# The game also uses every 3 to 5 letter word from cross/en.txt. More words make more grids possible.
+act: Do something on stage
+add: Plus, in maths
+age: How old you are
+ago: In the past
+aid: Help
+aim: Point at a target
+air: What we breathe
+all: Every single one
+and: Joins two words
+any: Even one
+ape: Big monkey
+arm: Limb with an elbow
+art: Paintings and sculpture
+ash: Left after a fire
+ask: Put a question
+ate: Had dinner, past tense
+awe: Wonder mixed with fear
+axe: Chops wood
+bad: Not good
+bag: You carry things in it
+ban: Forbid
+bar: Place to get a drink
+bat: Flying mammal or cricket tool
+bay: Small part of the sea in a coast
+bed: You sleep in it
+bee: Makes honey
+beg: Ask very humbly
+bet: Wager
+bib: Baby's eating cloth
+big: Large
+bin: Rubbish goes in it
+bit: Small piece
+boa: Big snake or fluffy scarf
+bow: Bend at the waist
+box: Cardboard container
+boy: Young man
+bud: Flower before it opens
+bug: Insect, or a code error
+bun: Sweet bread roll
+bus: Big vehicle with many seats
+but: However
+buy: Pay for
+cab: Taxi
+can: Tin, or be able to
+cap: Hat with a peak
+car: Has four wheels and a driver
+cat: Says meow
+cow: Gives milk
+cry: Shed tears
+cub: Young bear or lion
+cue: Signal to start
+cup: You drink tea from it
+cut: Use scissors
+dad: Father
+dam: Beavers build one
+day: Not night
+den: Animal's home
+dew: Morning drops on grass
+did: Made, done, past of do
+die: One of a pair of dice
+dig: Use a spade
+dim: Not bright
+dip: Quick swim
+dog: Says woof
+dot: Small round mark
+dry: Not wet
+due: Owed or expected
+dug: Used a spade, past tense
+dye: Colours hair or cloth
+ear: You hear with it
+eat: Have a meal
+egg: Hens lay it
+elf: Santa's little helper
+elm: Tall shade tree
+emu: Big bird that can't fly
+end: The finish
+era: Long period of time
+eve: Night before a holiday
+eye: You see with it
+fan: Keeps you cool, or a supporter
+far: Not near
+fat: Not thin
+fax: Old way to send a page
+fed: Gave food to
+fee: Price for a service
+few: Not many
+fig: Sweet fruit with tiny seeds
+fin: Fish part for swimming
+fir: Christmas tree
+fit: Healthy, in good shape
+fix: Repair
+flu: Winter illness
+fly: Buzzing insect
+fog: Thick mist
+for: In favour of
+fox: Sly orange animal
+fry: Cook in oil
+fun: Good times
+fur: Animal's coat
+gap: Space between
+gas: Not a solid or liquid
+gem: Precious stone
+get: Receive
+gum: You chew it
+gun: Fires bullets
+gut: Belly
+guy: Man, informally
+gym: Place to work out
+had: Owned, past tense
+ham: Pig meat
+has: Owns
+hat: Worn on the head
+hay: Dried grass for horses
+hen: Female chicken
+her: Not his
+hid: Played hide and seek, past tense
+him: Not her
+hip: Joint above the leg
+his: Belongs to him
+hit: Strike
+hog: Pig
+hop: Jump on one leg
+hot: Very warm
+how: In what way
+hub: Centre of a wheel
+hug: Embrace
+hum: Sing with closed lips
+hut: Small simple house
+ice: Frozen water
+icy: Very cold and slippery
+ill: Sick
+ink: Pen liquid
+inn: Small hotel
+ion: Charged atom
+its: Belonging to it
+ivy: Climbing plant
+jab: Quick punch
+jam: Fruit spread
+jar: Glass pot
+jaw: Holds your teeth
+jet: Fast plane
+job: Work
+jog: Slow run
+joy: Great happiness
+jug: Pitcher for water
+key: Opens a lock
+kid: Child
+kin: Family
+kit: Set of tools
+lab: Place for experiments
+lad: Young boy
+lap: One time around the track
+law: Rule of the land
+lay: Put down
+leg: Limb with a knee
+let: Allow
+lid: Top of a pot
+lie: Not the truth
+lip: Part of the mouth
+log: Piece of a tree trunk
+lot: A great deal
+low: Not high
+mad: Angry
+man: Adult male
+map: Shows the way
+mat: Wipe your feet on it
+may: Month of spring
+men: More than one man
+met: Saw for the first time
+mix: Stir together
+mob: Angry crowd
+mom: Mother
+mop: Cleans the floor
+mud: Wet dirt
+mug: Big cup
+nap: Short sleep
+net: Catches fish
+new: Not old
+nod: Say yes with your head
+nor: Neither's partner
+not: Opposite of yes
+now: At this moment
+nun: Woman of the church
+nut: Squirrels love it
+oak: Tree that gives acorns
+oar: Rowing paddle
+oat: Grain for porridge
+odd: Strange, or like 3 and 5
+off: Not on
+oil: Slippery liquid
+old: Not new
+one: The first number
+orb: Ball or sphere
+our: Belonging to us
+out: Not in
+owe: Need to pay back
+owl: Hoots at night
+own: Have
+pad: Writing block or cushion
+pal: Friend
+pan: For frying
+paw: Animal's foot
+pay: Hand over money
+pea: Small green vegetable
+pen: Writes with ink
+pet: Animal at home
+pie: Baked dish with a crust
+pig: Says oink
+pin: Sharp little fastener
+pit: Hole in the ground
+pod: Holds peas
+pop: Burst
+pot: For cooking soup
+pub: British bar
+pun: Play on words
+pup: Baby dog
+put: Place
+rag: Old cloth
+ram: Male sheep
+ran: Moved fast, past tense
+rap: Spoken music style
+rat: Big rodent
+raw: Not cooked
+ray: Beam of light
+red: Colour of blood
+rib: Bone in the chest
+rid: Get ___ of
+rim: Edge of a cup
+rip: Tear
+rob: Steal from
+rod: Fishing pole
+rot: Go bad
+row: Line of seats
+rub: Massage
+rug: Small carpet
+rum: Pirate's drink
+run: Faster than walk
+rye: Grain for dark bread
+sad: Unhappy
+sag: Droop
+sat: Took a seat
+saw: Cuts wood
+say: Speak
+sea: Big salty water
+see: Look
+set: Group of things
+sew: Use a needle and thread
+she: Not he
+shy: Timid
+sin: Wrong deed
+sip: Small drink
+sir: Polite word for a man
+sit: Take a seat
+six: Half a dozen
+ski: Glide down snow
+sky: Above us, blue by day
+sly: Cunning
+sob: Cry loudly
+son: Male child
+soy: Bean for tofu
+spa: Place to relax
+spy: Secret agent
+sum: Total
+tag: Label, or a chasing game
+tan: Brown from the sun
+tap: Water comes out of it
+tar: Black road goo
+tax: Paid to the state
+tea: Hot drink from leaves
+ten: Number of fingers
+the: Most common English word
+tie: Worn with a shirt
+tin: Can for food
+tip: Extra for the waiter
+toe: Part of the foot
+ton: Very heavy weight
+too: Also
+top: Highest point
+toy: Child plays with it
+try: Attempt
+tub: Bath
+tug: Pull hard
+two: Pair
+use: Make use of
+van: Delivery vehicle
+vet: Animal doctor
+war: Opposite of peace
+was: Past of is
+wax: Candle material
+way: Path
+web: Spider's trap
+wed: Marry
+wet: Not dry
+who: Which person
+why: For what reason
+wig: Fake hair
+win: Come first
+wit: Clever humour
+wok: Chinese pan
+won: Came first
+yak: Hairy ox
+yam: Sweet potato
+yes: Not no
+yet: Still
+you: Not me
+zoo: Animals live there
+zip: Fastener on a jacket
+able: Can do it
+ache: Dull pain
+acid: Lemon juice is one
+acre: Area of farmland
+aged: Very old
+also: Too
+area: Region
+army: Soldiers
+atom: Tiny building block of matter
+aunt: Your mum's sister
+away: Not here
+baby: Newborn
+back: Behind
+bake: Cook in the oven
+bald: Without hair
+ball: Round thing to kick
+band: Group that plays music
+bank: Keeps your money
+bare: Naked
+bark: Dog's sound
+barn: Farm building
+base: Bottom part
+bath: Tub for washing
+bead: Small ball on a string
+beak: Bird's mouth
+beam: Ray of light
+bean: Grows in a pod
+beef: Cow meat
+beer: Drink made from hops
+bell: Rings at church
+belt: Holds up trousers
+bend: Curve
+best: Better than all
+bike: Two wheels and pedals
+bill: Bird's beak, or a check
+bird: Has wings and feathers
+bite: Use your teeth
+blue: Colour of the sky
+boat: Floats on water
+body: Arms, legs and the rest
+bold: Brave
+bone: Dogs chew it
+book: You read it
+boot: Tall shoe
+born: Came into the world
+boss: Head of the office
+both: The two together
+bowl: Holds soup
+bulb: Lamp part
+bull: Male cow
+burn: Be on fire
+busy: Lots to do
+cafe: Coffee shop
+cage: Bird's prison
+cake: Birthday treat
+calf: Baby cow
+call: Phone someone
+calm: Not stressed
+camp: Tents in a field
+card: Birthday greeting
+care: Look after
+cart: Shopping trolley
+case: Box or a detective's job
+cash: Notes and coins
+cave: Bats live in it
+cell: Smallest unit of life
+chef: Kitchen boss
+chin: Below the mouth
+chip: Fried potato strip
+city: Big town
+clap: Applaud
+claw: Cat's sharp nail
+clay: Pottery material
+club: Group with members
+coal: Black fuel
+coat: Warm outer jacket
+code: Secret writing
+coin: Round money
+cold: Not hot
+comb: Tidies hair
+cone: Ice cream holder
+cook: Make food
+cool: A bit cold
+cope: Manage
+copy: Duplicate
+cord: Thin rope
+core: Apple centre
+corn: Yellow on the cob
+cost: Price
+cozy: Warm and snug
+crab: Walks sideways
+crew: Ship's team
+crop: Harvest
+crow: Black bird
+cube: Six square sides
+cure: Make well
+cute: Adorable
+dame: Lady
+damp: A little wet
+dare: Challenge
+dark: No light
+dart: Thrown at a board
+dash: Short run
+data: Facts and numbers
+date: Day on a calendar
+dawn: Sunrise
+deal: Agreement
+dear: Loved
+deck: Ship's floor
+deep: Far down
+deer: Has antlers
+desk: Work table
+dice: Roll them in games
+diet: What you eat
+dirt: Mud and dust
+dish: Plate
+dive: Jump into water
+dock: Where ships tie up
+doll: Toy person
+dome: Round roof
+done: Finished
+door: Way into a room
+dose: Amount of medicine
+dove: Bird of peace
+down: Not up
+drag: Pull along
+draw: Make a picture
+drop: Let fall
+drum: Bang it with sticks
+duck: Says quack
+dull: Boring
+dune: Hill of sand
+dust: Fine dirt
+duty: Obligation
+each: Every one
+earn: Get paid
+ease: Comfort
+east: Where the sun rises
+easy: Not hard
+echo: Sound bouncing back
+edge: Rim
+else: Otherwise
+even: Like 2 and 4
+ever: At any time
+exit: Way out
+face: Front of the head
+fact: True thing
+fade: Lose colour
+fail: Not pass
+fair: Just
+fall: Autumn, or drop
+fame: Being famous
+farm: Cows and crops
+fast: Quick
+fate: Destiny
+fear: Fright
+feed: Give food
+feel: Touch
+feet: You stand on them
+fern: Leafy forest plant
+file: Folder
+fill: Make full
+film: Movie
+find: Discover
+fine: Okay
+fire: Hot flames
+firm: Company
+fish: Swims with gills
+fist: Closed hand
+five: Fingers on one hand
+flag: Waves on a pole
+flat: Level
+flea: Jumping pest
+flip: Turn over
+flow: Stream along
+foam: Bubbles
+fold: Bend paper
+folk: People
+food: What you eat
+fool: Silly person
+foot: End of the leg
+fork: Eat with it
+form: Shape
+fort: Castle
+four: Legs on a dog
+free: Costs nothing
+frog: Green jumper
+fuel: Petrol
+full: Not empty
+fund: Money set aside
+gain: Win
+game: Something you play
+gate: Fence door
+gear: Equipment
+gift: Present
+girl: Young woman
+give: Hand over
+glad: Happy
+glow: Shine softly
+glue: Sticks things
+goal: Target
+goat: Has a beard and horns
+gold: Shiny yellow metal
+golf: Game with clubs and holes
+gone: Not here any more
+good: Not bad
+gown: Long dress
+grab: Snatch
+gray: Colour of ash
+grew: Got bigger
+grid: Squares like a crossword
+grin: Big smile
+grip: Hold tight
+grow: Get bigger
+gulf: Big bay
+hail: Ice from the sky
+hair: Grows on your head
+half: One of two parts
+hall: Big room
+hand: Has five fingers
+hang: Suspend
+hard: Not soft
+harm: Hurt
+harp: Angel's instrument
+hate: Opposite of love
+have: Own
+hawk: Bird of prey
+head: Top of the body
+heal: Get better
+heap: Pile
+hear: Use your ears
+heat: Warmth
+heel: Back of the foot
+help: Aid
+herb: Basil or mint
+herd: Group of cows
+here: Not there
+hero: Saves the day
+hide: Go out of sight
+high: Tall
+hike: Long walk
+hill: Small mountain
+hint: Clue
+hire: Employ
+hold: Grip
+hole: Gap
+holy: Sacred
+home: Where you live
+hood: Covers your head
+hook: Catches fish
+hope: Wish
+horn: Car beeper
+hose: Garden water pipe
+host: Party giver
+hour: Sixty minutes
+huge: Very big
+hunt: Search
+hurt: Injure
+idea: Thought
+inch: Small length
+iron: Metal, or smooths clothes
+isle: Island
+item: Thing on a list
+jail: Prison
+jazz: Music style
+jeep: Off-road car
+joke: Funny story
+jump: Leap
+jury: Court group
+just: Fair
+keen: Eager
+keep: Hold on to
+kick: Use your foot
+kind: Nice
+king: Wears a crown
+kiss: Smooch
+kite: Flies on a string
+knee: Middle of the leg
+knit: Make a scarf
+knot: Tie in a rope
+know: Be sure
+lace: Shoe string
+lady: Woman
+lake: Pond's big brother
+lamb: Baby sheep
+lamp: Gives light
+land: Ground
+lane: Narrow road
+last: Final
+late: Not on time
+lava: Hot rock from a volcano
+lazy: Doesn't want to work
+lead: Guide
+leaf: Green on a tree
+lean: Thin
+left: Not right
+lend: Give for a while
+lens: Camera glass
+less: Not as much
+life: Being alive
+lift: Raise
+like: Enjoy
+lime: Green citrus
+line: Straight mark
+link: Connection
+lion: King of the jungle
+list: Shopping ___
+live: Be alive
+load: Cargo
+loaf: Bread
+loan: Borrowed money
+lock: Needs a key
+long: Not short
+look: See
+loop: Circle
+lord: Noble
+lose: Not win
+loss: Defeat
+lost: Can't find the way
+loud: Noisy
+love: Strong affection
+luck: Good fortune
+lump: Bump
+lung: Breathing organ
+made: Built
+mail: Letters
+main: Most important
+make: Build
+male: Man or boy
+mall: Shopping centre
+mane: Lion's hair
+many: Lots
+mark: Spot
+mars: Red planet
+mask: Covers the face
+mass: Weight
+mate: Friend
+math: Numbers subject
+maze: Puzzle of paths
+meal: Dinner
+mean: Unkind
+meat: Steak
+meet: Get together
+melt: Turn to liquid
+menu: List of dishes
+mess: Untidy
+mild: Gentle
+milk: White drink
+mill: Grinds grain
+mind: Brain
+mine: Belongs to me
+mint: Fresh herb
+miss: Not hit
+mist: Light fog
+mole: Digs tunnels
+mood: Feeling
+moon: Lights the night
+more: Extra
+moss: Green carpet on rocks
+most: Nearly all
+moth: Night butterfly
+move: Go
+much: A lot
+mule: Half horse, half donkey
+must: Have to
+nail: Hammer it in
+name: What you're called
+navy: Sea army
+near: Close
+neat: Tidy
+neck: Holds up the head
+need: Must have
+nest: Bird's home
+news: Latest reports
+next: Following
+nice: Pleasant
+nine: Three times three
+node: Point in a network
+none: Not any
+noon: Midday
+nose: You smell with it
+note: Short message
+oath: Promise
+obey: Follow orders
+odor: Smell
+okay: Fine
+once: One time
+only: Just one
+open: Not shut
+oven: Bakes bread
+over: Above
+pace: Speed
+pack: Fill a bag
+page: Side of paper
+pain: Hurt
+pair: Two
+pale: Light coloured
+palm: Tree or inside of the hand
+park: Green space
+part: Piece
+pass: Go by
+past: Before now
+path: Track
+peak: Mountain top
+pear: Green fruit
+peel: Banana skin
+pest: Annoying bug
+pick: Choose
+pile: Heap
+pill: Tablet
+pine: Evergreen tree
+pink: Light red
+pipe: Tube
+plan: Scheme
+play: Have fun
+plot: Story line
+plug: Into the socket
+plum: Purple fruit
+poem: Verse
+poet: Writes verse
+pole: Long stick
+pond: Small lake
+pony: Small horse
+pool: Swimming place
+poor: Not rich
+pork: Pig meat
+port: Harbour
+pose: Stand for a photo
+post: Mail
+pour: Tip liquid
+pray: Talk to God
+pull: Opposite of push
+pump: Moves air or water
+pure: Clean
+push: Shove
+quit: Give up
+race: Run to win
+rack: Shelf
+rage: Fury
+raid: Attack
+rail: Train track
+rain: Water from the sky
+rare: Uncommon
+rate: Speed
+read: Look at a book
+real: True
+rear: Back
+rent: Pay for a flat
+rest: Relax
+rice: White grain
+rich: Wealthy
+ride: Go by horse or bike
+ring: Worn on a finger
+riot: Wild crowd
+rise: Go up
+risk: Danger
+road: Cars drive on it
+roar: Lion's sound
+robe: Long gown
+rock: Stone
+role: Part in a play
+roll: Turn over and over
+roof: Top of a house
+room: Part of a house
+root: Below the plant
+rope: Thick cord
+rose: Red flower
+ruby: Red gem
+rude: Impolite
+rule: Law
+rush: Hurry
+rust: Red on old iron
+safe: Not in danger
+sail: Boat's cloth
+salt: Sea seasoning
+same: Identical
+sand: On the beach
+save: Rescue
+scar: Mark from a wound
+seal: Sea animal that barks
+seat: Chair
+seed: Grows into a plant
+seek: Look for
+seem: Appear
+self: You
+sell: Not buy
+send: Post
+ship: Big boat
+shoe: Foot cover
+shop: Store
+shot: Photo or a try
+show: Display
+shut: Closed
+sick: Ill
+side: Edge
+sign: Notice
+silk: Smooth cloth from worms
+sing: Make music with your voice
+sink: Kitchen basin
+size: How big
+skin: Body cover
+skip: Jump over
+slow: Not fast
+snow: White winter cover
+soap: For washing
+sock: Foot warmer
+sofa: Couch
+soft: Not hard
+soil: Earth
+sold: Was bought
+song: Tune
+soon: In a moment
+sort: Kind
+soul: Spirit
+soup: Hot dish in a bowl
+sour: Like lemon
+spin: Twirl
+spot: Dot
+star: Twinkles at night
+stay: Remain
+stem: Flower stalk
+step: Stair
+stew: Slow cooked meal
+stop: Halt
+suit: Jacket and trousers
+swan: White water bird
+swim: Move through water
+tail: Dog wags it
+take: Grab
+tale: Story
+talk: Speak
+tall: High
+tame: Not wild
+tank: Holds fuel
+tape: Sticky strip
+task: Job
+team: Group of players
+tear: Rip, or a drop from the eye
+tell: Say
+tent: Camping house
+term: School period
+test: Exam
+text: Written words
+than: Compared with
+that: Not this
+then: After that
+they: Those people
+thin: Not fat
+tide: Sea goes in and out
+tidy: Neat
+tile: Floor square
+time: Clock shows it
+tiny: Very small
+tire: Get sleepy
+toad: Warty frog
+toll: Road fee
+tone: Sound quality
+tool: Hammer or saw
+torn: Ripped
+tour: Trip
+town: Small city
+trap: Catch
+tray: Carries food
+tree: Has a trunk and leaves
+trip: Journey
+true: Not false
+tube: Pipe
+tuna: Big fish in a can
+tune: Melody
+turn: Rotate
+twin: One of two
+type: Kind
+ugly: Not pretty
+unit: One
+upon: On
+used: Not new
+user: Uses the app
+vase: Holds flowers
+vast: Huge
+verb: Action word
+very: Really
+view: Sight
+vine: Grapes grow on it
+vote: Choose in an election
+wage: Pay
+wait: Stay
+wake: Stop sleeping
+walk: Go on foot
+wall: Side of a room
+want: Wish for
+warm: A bit hot
+wash: Clean
+wasp: Stings
+wave: Sea ripple or hand hello
+weak: Not strong
+wear: Have on
+week: Seven days
+well: Water hole, or fine
+west: Where the sun sets
+what: Which thing
+when: At what time
+whip: Lash
+wide: Broad
+wife: Married woman
+wild: Not tame
+will: Shall
+wind: Moving air
+wine: Grape drink
+wing: Bird's arm
+wire: Metal thread
+wise: Clever
+wish: Want
+wolf: Howls at the moon
+wood: From trees
+wool: From sheep
+word: Made of letters
+work: Job
+worm: Wiggly creature
+wrap: Cover a gift
+yard: Garden
+yarn: Knitting thread
+year: Twelve months
+yell: Shout
+zero: Nothing
+zone: Area
+about: On the subject of
+above: Higher than
+actor: Plays a role
+adult: Grown up
+after: Later than
+again: Once more
+agent: Spy
+agree: Say yes to
+ahead: In front
+alarm: Wakes you up
+album: Collection of songs
+alert: Wide awake
+alien: From another planet
+alive: Not dead
+allow: Let
+alone: By yourself
+along: Beside
+alter: Change
+amber: Golden fossil resin
+angel: Has wings and a halo
+anger: Rage
+angle: Corner in maths
+angry: Cross
+ankle: Joint above the foot
+apart: Separated
+apron: Kitchen cover-up
+arena: Stadium
+argue: Quarrel
+arise: Get up
+aroma: Nice smell
+arrow: Shot from a bow
+aside: To one side
+asset: Something valuable
+attic: Room under the roof
+award: Prize
+aware: Knowing
+awful: Terrible
+bacon: Breakfast pork
+badge: Pin on a jacket
+baker: Makes bread
+basic: Simple
+basin: Washing bowl
+beach: Sand by the sea
+beard: Hair on the chin
+beast: Wild animal
+begin: Start
+being: Creature
+below: Under
+bench: Park seat
+berry: Small juicy fruit
+birth: Start of life
+black: Colour of night
+blade: Knife edge
+blame: Say it's your fault
+blank: Empty
+blast: Explosion
+blaze: Big fire
+bleak: Gloomy
+blend: Mix
+bless: Wish well
+blind: Can't see
+block: Cube of wood
+blond: Fair haired
+blood: Red in your veins
+bloom: Flower
+board: Plank
+boast: Brag
+bonus: Extra money
+boost: Lift up
+booth: Small cabin
+brain: Thinks
+brake: Stops the car
+brand: Company name
+brass: Yellow metal
+brave: Bold
+bread: Baked loaf
+break: Snap
+brick: Building block
+bride: Wears white at a wedding
+brief: Short
+bring: Carry here
+broad: Wide
+broom: Sweeps the floor
+brown: Colour of chocolate
+brush: For painting or hair
+build: Make
+bunch: Bouquet
+burst: Pop
+cabin: Wooden hut
+cable: Thick wire
+camel: Has a hump
+canal: Man-made river
+candy: Sweets
+canoe: Paddled boat
+cargo: Ship's load
+carry: Hold and move
+catch: Grab a ball
+cause: Reason
+chain: Linked rings
+chair: Seat with a back
+chalk: Writes on a board
+charm: Appeal
+chart: Graph
+chase: Run after
+cheap: Low price
+check: Examine
+cheek: Side of the face
+cheer: Shout hooray
+chess: Game with kings and pawns
+chest: Treasure box
+chick: Baby chicken
+chief: Leader
+child: Kid
+chill: Cold
+civil: Polite
+claim: Say it's yours
+class: School group
+clean: Not dirty
+clear: See-through
+clerk: Office worker
+click: Mouse sound
+cliff: Steep rock face
+climb: Go up
+clock: Tells time
+close: Shut
+cloth: Fabric
+cloud: Floats in the sky
+clown: Circus joker
+coach: Trainer
+coast: Seaside
+cocoa: Hot chocolate drink
+color: Red or blue
+coral: Reef builder
+couch: Sofa
+cough: Sound when you're ill
+count: One, two, three
+court: Judge's room
+cover: Lid
+crane: Lifts heavy loads
+crash: Collision
+crazy: Mad
+cream: Top of the milk
+crime: Breaking the law
+crisp: Crunchy
+cross: Angry, or an X
+crowd: Lots of people
+crown: King's hat
+crumb: Bit of bread
+crust: Bread edge
+curly: Not straight hair
+curve: Bend
+cycle: Ride a bike
+daily: Every day
+dairy: Milk farm
+daisy: White and yellow flower
+dance: Move to music
+delay: Wait
+depth: How deep
+diary: Daily journal
+dirty: Not clean
+ditch: Trench
+dizzy: Spinning head
+dough: Raw bread
+dozen: Twelve
+draft: First version
+drain: Water goes down it
+drama: Play
+dream: In your sleep
+dress: Gown
+drink: Swallow
+drive: Steer a car
+drone: Flying camera
+eager: Keen
+eagle: Big bird of prey
+early: Before time
+earth: Our planet
+eight: Number after seven
+elbow: Arm joint
+empty: Nothing inside
+enemy: Foe
+enjoy: Like
+enter: Go in
+equal: The same
+error: Mistake
+event: Happening
+exact: Precise
+extra: More
+fairy: Has wings and a wand
+faith: Belief
+false: Not true
+fancy: Posh
+feast: Big meal
+fence: Garden border
+fever: High temperature
+field: Grass area
+fifty: Half a hundred
+fight: Battle
+final: Last
+first: Number one
+flame: Fire
+flash: Quick light
+fleet: Group of ships
+float: Stay on water
+flock: Group of sheep
+flood: Too much water
+floor: You walk on it
+flour: Bread powder
+fluid: Liquid
+flute: Wind instrument
+focus: Pay attention
+force: Strength
+forty: Four tens
+found: Discovered
+frame: Holds a picture
+fresh: New
+front: Not back
+frost: Ice on the window
+fruit: Apple or pear
+funny: Makes you laugh
+genie: Grants three wishes
+ghost: Says boo
+giant: Very big person
+given: Handed over
+glass: Window material
+globe: Round map
+glove: Hand warmer
+grain: Wheat seed
+grand: Great
+grape: Makes wine
+grass: Green lawn
+grave: Serious
+great: Very good
+greed: Wanting too much
+green: Colour of grass
+greet: Say hello
+grill: Barbecue
+group: Team
+guard: Protector
+guess: Try to answer
+guest: Visitor
+guide: Shows the way
+habit: Usual thing you do
+happy: Glad
+harsh: Rough
+heart: Beats in your chest
+heavy: Weighs a lot
+hedge: Bushy fence
+hello: Greeting
+honey: Bees make it
+horse: Neighs
+hotel: Place to stay
+house: Home
+human: Person
+humor: Funniness
+hurry: Rush
+ideal: Perfect
+image: Picture
+inner: Inside
+input: What goes in
+irony: Saying the opposite
+issue: Problem
+ivory: Elephant tusk material
+jelly: Wobbly dessert
+jewel: Gem
+joint: Knee or elbow
+judge: Rules in court
+juice: Orange drink
+jumbo: Huge
+kayak: One-person boat
+knife: Cuts food
+knock: Tap on a door
+koala: Australian tree bear
+label: Tag
+large: Big
+laser: Strong beam of light
+later: After
+laugh: Ha ha
+layer: One level
+learn: Study
+lemon: Sour yellow fruit
+level: Flat
+light: Not dark
+limit: Maximum
+liver: Organ that cleans the blood
+llama: Woolly animal from Peru
+local: Nearby
+lodge: Mountain cabin
+logic: Reason
+loose: Not tight
+lorry: Truck
+loyal: Faithful
+lucky: Fortunate
+lunch: Midday meal
+magic: Tricks with a wand
+major: Big
+maker: Builder
+mango: Tropical fruit
+maple: Canada's leaf
+march: Walk like soldiers
+match: Lights a fire
+mayor: Head of a town
+medal: Olympic prize
+melon: Big juicy fruit
+mercy: Kindness
+metal: Iron or steel
+meter: Hundred centimetres
+might: Power
+minor: Small
+minus: Take away
+model: Poses for photos
+money: Cash
+month: About thirty days
+moral: Lesson of a story
+motor: Engine
+mouse: Squeaks
+mouth: You eat with it
+movie: Film
+muddy: Covered in mud
+music: Songs
+nasty: Mean
+nerve: Courage
+never: Not ever
+night: Dark time
+noble: Lord or lady
+noise: Loud sound
+north: Up on a map
+novel: Long story book
+nurse: Hospital helper
+ocean: Huge sea
+offer: Propose
+often: Many times
+olive: Small green fruit
+onion: Makes you cry
+opera: Sung drama
+orbit: Path around a planet
+order: Command
+organ: Heart or lung
+other: Different
+otter: River animal
+outer: Outside
+owner: Has it
+paint: Colour a wall
+panda: Black and white bear
+panel: Flat board
+panic: Sudden fear
+paper: You write on it
+party: Celebration
+pasta: Spaghetti
+patch: Fixes a hole
+peace: No war
+peach: Fuzzy fruit
+pearl: From an oyster
+pedal: Bike part you push
+penny: Small coin
+phone: Rings
+photo: Picture
+piano: Black and white keys
+piece: Bit
+pilot: Flies a plane
+pizza: Italian pie
+place: Spot
+plain: Simple
+plane: Flies
+plant: Grows in soil
+plate: Dish
+point: Tip
+polar: ___ bear
+pound: British money
+power: Strength
+press: Push
+price: Cost
+pride: Lion group
+prince: King's son
+print: Put on paper
+prize: Award
+proud: Pleased
+pupil: Student
+puppy: Young dog
+purse: Small bag for money
+queen: King's wife
+quick: Fast
+quiet: Silent
+quilt: Bed cover
+quite: Rather
+quote: Repeat words
+radar: Detects planes
+radio: Plays music
+raise: Lift
+range: Distance
+rapid: Fast
+raven: Black bird
+reach: Get to
+ready: Prepared
+relax: Rest
+reply: Answer
+rider: On a horse
+ridge: Mountain edge
+rifle: Long gun
+right: Correct
+rival: Competitor
+river: Flows to the sea
+roast: Cook in the oven
+robin: Red-breasted bird
+robot: Machine helper
+rocky: Full of stones
+rough: Not smooth
+round: Like a circle
+route: Way
+royal: Like a king
+rugby: Oval ball game
+ruler: Measures lines
+rural: Of the country
+salad: Green dish
+sauce: Ketchup
+scale: Weighs things
+scarf: Neck warmer
+scene: Part of a play
+scent: Smell
+score: Points
+scout: Explorer
+screw: Twist it in
+shade: Out of the sun
+shake: Wobble
+shape: Form
+share: Divide
+shark: Big fish with teeth
+sharp: Not blunt
+sheep: Gives wool
+shelf: Holds books
+shell: Snail's house
+shift: Move
+shine: Glow
+shirt: Has buttons
+shock: Surprise
+shore: Beach
+short: Not long
+shout: Yell
+sight: Vision
+silly: Foolish
+skate: Glide on ice
+skill: Talent
+skirt: Worn below the waist
+skull: Head bone
+sleep: Night rest
+slice: Piece of cake
+slide: Playground slope
+smart: Clever
+smell: Sniff
+smile: Happy face
+smoke: From a fire
+snack: Small bite
+snake: Hisses
+solid: Hard
+solve: Work out
+sorry: Apology
+sound: Noise
+south: Down on a map
+space: Stars and planets
+spare: Extra
+speak: Talk
+speed: How fast
+spell: Magic words
+spend: Pay out
+spice: Pepper
+spike: Point
+spill: Knock over
+spoon: Eat soup with it
+sport: Football or tennis
+squad: Team
+staff: Workers
+stage: Where actors stand
+stair: Step
+stamp: On an envelope
+stand: Get up
+start: Begin
+state: Condition
+steam: Hot vapour
+steel: Strong metal
+steep: Sharp slope
+stick: Twig
+still: Not moving
+stone: Rock
+stool: Seat without a back
+store: Shop
+storm: Thunder and rain
+story: Tale
+stove: Cooker
+straw: Drinking tube
+study: Learn
+style: Fashion
+sugar: Sweet stuff
+sunny: Bright day
+super: Great
+sweet: Like sugar
+swift: Quick
+swing: Playground seat
+sword: Knight's weapon
+table: You eat at it
+taste: Flavour
+teach: Show how
+teeth: In your mouth
+thank: Show gratitude
+theme: Topic
+thick: Not thin
+thief: Robber
+thing: Object
+think: Use your brain
+three: Number after two
+throw: Toss
+thumb: Short finger
+tiger: Striped big cat
+title: Name of a book
+toast: Grilled bread
+today: This day
+token: Coin for a machine
+tooth: Bites
+topic: Subject
+torch: Flashlight
+total: Sum
+touch: Feel
+tough: Hard
+tower: Tall building
+toxic: Poisonous
+trace: Track
+track: Path
+trade: Swap
+trail: Path in the woods
+train: Runs on rails
+treat: Reward
+trend: Fashion
+trial: Court case
+trick: Magic act
+truck: Lorry
+trunk: Elephant's nose
+trust: Believe
+truth: Not a lie
+tulip: Dutch flower
+twice: Two times
+uncle: Your dad's brother
+under: Below
+union: Joining
+unity: Togetherness
+until: Up to
+upper: Higher
+upset: Sad
+urban: Of the city
+usual: Normal
+valid: Good to use
+value: Worth
+video: Moving pictures
+visit: Go to see
+vital: Essential
+vivid: Bright
+vocal: Of the voice
+voice: How you sound
+wagon: Cart
+waste: Rubbish
+watch: Look at
+water: You drink it
+whale: Biggest sea animal
+wheat: Grain for flour
+wheel: Round and turns
+where: In which place
+white: Colour of snow
+whole: Entire
+witch: Has a broom
+woman: Adult female
+world: Planet Earth
+worry: Feel anxious
+worth: Value
+wrist: Hand joint
+write: Use a pen
+wrong: Not right
+yacht: Fancy boat
+young: Not old
+youth: Being young
+zebra: Striped horse

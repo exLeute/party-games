@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte'
   import { backOut } from 'svelte/easing'
-  import { fade } from 'svelte/transition'
+  import GameMenu from '../components/GameMenu.svelte'
   import Icon from '../components/Icon.svelte'
   import { explainer, roundPoints, wordPoints, type GameState, type Played, type Word } from '../lib/game'
   import { t, type Key } from '../lib/i18n'
@@ -207,20 +207,14 @@
 </main>
 
 {#if paused}
-  <div class="backdrop" transition:fade={{ duration: 120 }}>
-    <div class="box pausebox" role="dialog" aria-modal="true" aria-label={t('paused')} in:popIn>
-      <span class="badge"><Icon name="pause" size={30} stroke={3.4} /></span>
-      <h2 class="h1 ptitle">{t('paused')}</h2>
-      <div class="pstats">
-        <span class="pstat"><span class="display">{clock}</span><span class="label">{t('left')}</span></span>
-        <span class="pstat"><span class="display">{guessed}</span><span class="label">{t('got')}</span></span>
-      </div>
-      <button type="button" class="resume" onclick={() => (paused = false)}>
-        <span class="play"><Icon name="play" size={22} stroke={3} /></span>{t('resume')}
-      </button>
-      <button type="button" class="pquit" onclick={onQuit}><Icon name="close" size={18} stroke={3} />{t('quit')}</button>
-    </div>
-  </div>
+  <GameMenu
+    kind="pause"
+    title={t('paused')}
+    stats={[{ v: clock, label: t('left') }, { v: guessed, label: t('got') }, { v: score, label: t('points') }]}
+    primary={t('resume')}
+    onPrimary={() => (paused = false)}
+    {onQuit}
+  />
 {/if}
 
 <style>
@@ -242,42 +236,6 @@
   /* Blur, not just dim, so nobody can peek at the word behind the pause dialog. */
   .stage { transition: filter .15s; }
   .stage.hidden { filter: blur(22px); }
-  /* Pause: a centred card with a floating badge, the round so far, and two clearly different buttons. */
-  .backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: var(--pad); background: rgba(0, 0, 0, .55); }
-  .pausebox {
-    position: relative; width: 100%; max-width: 360px; padding: 44px 22px 22px;
-    display: flex; flex-direction: column; align-items: center; gap: 16px; box-shadow: 8px 8px 0 var(--line);
-  }
-  .badge {
-    position: absolute; top: -32px; width: 64px; height: 64px; display: grid; place-items: center;
-    background: var(--yellow); color: var(--ink); border: var(--bw) solid var(--line); border-radius: 18px;
-    box-shadow: 4px 4px 0 var(--line); transform: rotate(-6deg); animation: float 2.4s ease-in-out infinite;
-  }
-  .ptitle { text-align: center; font-size: clamp(30px, 10vw, 40px); }
-  .pstats { display: flex; gap: 10px; width: 100%; }
-  .pstat {
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px;
-    background: var(--bg); border: var(--bw) solid var(--line); border-radius: var(--r-sm);
-  }
-  .pstat .display { font-size: 24px; }
-  .resume {
-    width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: center; gap: 14px;
-    background: var(--green); color: var(--ink); border: var(--bw) solid var(--line); border-radius: 20px;
-    box-shadow: 6px 6px 0 var(--line); font-family: var(--display); font-weight: 800; font-size: clamp(18px, 6vw, 22px); text-transform: uppercase;
-    transition: transform .08s, box-shadow .08s;
-  }
-  .resume:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--line); }
-  .play {
-    width: 42px; height: 42px; display: grid; place-items: center; padding-left: 3px;
-    background: #fff; border: var(--bw) solid var(--ink); border-radius: 50%; animation: pulse 1.2s ease-out infinite alternate;
-  }
-  .pquit {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
-    background: none; color: var(--red-text); border: var(--bw) dashed currentColor; border-radius: 99px;
-    font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .04em;
-    transition: transform .1s, background-color .15s;
-  }
-  .pquit:active { transform: scale(.94); background: var(--red); color: var(--ink); }
   .card {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
     padding: 20px; text-align: center; box-shadow: 6px 6px 0 var(--line); min-width: 0;

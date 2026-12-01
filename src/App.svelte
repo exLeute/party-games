@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { registerSW } from 'virtual:pwa-register'
-  import Modal from './components/Modal.svelte'
+  import GameMenu from './components/GameMenu.svelte'
   import { applyTurn, buildDeck, draw, newGame, pool, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
   import { t } from './lib/i18n'
   import { load, markSeen, save, seenWords, settings } from './lib/store.svelte'
-  import { screenIn, scrollbars } from './lib/ui'
+  import { screenIn, scrollbars, TEAM_COLORS } from './lib/ui'
   import Crossword from './screens/Crossword.svelte'
   import FiveLetters from './screens/FiveLetters.svelte'
   import Home from './screens/Home.svelte'
@@ -18,7 +18,7 @@
   import Winner from './screens/Winner.svelte'
   import { WORDS } from './words'
 
-  type Screen = 'home' | 'settings' | 'setup' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'snake'
+  type Screen = 'home' | 'settings' | 'setup' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'mini' | 'snake'
 
   let screen = $state<Screen>('home')
   let setupId = $state<GameId>('alias')
@@ -134,7 +134,7 @@
   <div class="page" in:screenIn use:scrollbars>
     {#if screen === 'home'}
       <Home
-        onPlay={(id) => { if (id === 'five' || id === 'cross' || id === 'snake') screen = id; else { setupId = id; screen = 'setup' } }}
+        onPlay={(id) => { if (id === 'five' || id === 'cross' || id === 'mini' || id === 'snake') screen = id; else { setupId = id; screen = 'setup' } }}
         onSettings={() => (screen = 'settings')}
         onContinue={game ? () => (screen = 'turn') : undefined}
       />
@@ -144,6 +144,8 @@
       <FiveLetters onBack={() => (screen = 'home')} />
     {:else if screen === 'cross'}
       <Crossword onBack={() => (screen = 'home')} />
+    {:else if screen === 'mini'}
+      <Crossword mini onBack={() => (screen = 'home')} />
     {:else if screen === 'snake'}
       <WordSnake onBack={() => (screen = 'home')} />
     {:else if screen === 'setup'}
@@ -160,9 +162,14 @@
   </div>
 {/key}
 
-{#if askQuit}
-  <Modal title={t('quitTitle')} hint={t('quitHint')}>
-    <button type="button" class="btn huge wide go" onclick={() => (askQuit = false)}>{t('keepPlaying')}</button>
-    <button type="button" class="btn big wide danger" onclick={quit}>{t('quit')}</button>
-  </Modal>
+{#if askQuit && game}
+  <GameMenu
+    kind="quit"
+    title={t('quitTitle')}
+    hint={t('quitHint')}
+    teams={game.o.teams.map((name, i) => ({ name, score: game!.scores[i], color: TEAM_COLORS[i] }))}
+    primary={t('keepPlaying')}
+    onPrimary={() => (askQuit = false)}
+    onQuit={quit}
+  />
 {/if}

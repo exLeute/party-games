@@ -5,28 +5,30 @@
   import LevelPicker from '../components/LevelPicker.svelte'
   import Modal from '../components/Modal.svelte'
   import { t } from '../lib/i18n'
-  import { buildCrossword, byLevel, cellsOf, type Level, type Placed, type Puzzle } from '../lib/puzzles'
+  import { buildCrossword, buildMini, byLevel, cellsOf, type Level, type Placed, type Puzzle } from '../lib/puzzles'
   import { sfx } from '../lib/sound'
   import { load, save, settings } from '../lib/store.svelte'
-  import { CLUES } from '../words'
+  import { CLUES, MINI } from '../words'
 
-  let { onBack }: { onBack: () => void } = $props()
+  // mini: a 5×5 tight grid where every row and column is a word, built from short words.
+  let { onBack, mini = false }: { onBack: () => void; mini?: boolean } = $props()
+  const key = mini ? 'mini' : 'cross'
 
   const lang = settings.lang
   const blank = (p: Puzzle) => p.grid.map((row) => row.map(() => ''))
 
   // The puzzle and what is typed survive the phone killing the app.
-  const saved = load<{ lang: string; p: Puzzle; fill: string[][] } | null>('cross', null)
+  const saved = load<{ lang: string; p: Puzzle; fill: string[][] } | null>(key, null)
   const resume = saved?.lang === lang && saved.p?.words?.length > 0
   let level = $state(load<Level | 'roulette'>('cross-level', 'easy'))
-  const build = () => buildCrossword(byLevel(CLUES[lang], level))
+  const build = () => (mini ? buildMini(MINI[lang]) : buildCrossword(byLevel(CLUES[lang], level)))
   let p = $state<Puzzle>(resume ? saved!.p : build())
   let fill = $state<string[][]>(resume ? saved!.fill : blank(p))
   let sel = $state({ r: p.words[0].r, c: p.words[0].c })
   let down = $state(p.words[0].down)
   let help = $state(false)
 
-  $effect(() => save('cross', { lang, p, fill }))
+  $effect(() => save(key, { lang, p, fill }))
 
   const wordAt = (r: number, c: number, d: boolean) =>
     p.words.find((w) => w.down === d && (d ? w.c === c && r >= w.r && r < w.r + w.w.length : w.r === r && c >= w.c && c < w.c + w.w.length))
@@ -128,18 +130,18 @@
 <main class="screen fixed">
   <header class="row">
     <button type="button" class="btn icon" aria-label={t('back')} onclick={onBack}><Icon name="back" /></button>
-    <h1 class="h1 title grow ellipsis">{t('cross')}</h1>
+    <h1 class="h1 title grow ellipsis">{t(mini ? 'mini' : 'cross')}</h1>
     <button type="button" class="btn yellow hint" aria-label={t('hint')} disabled={solved} onclick={hint}><Icon name="bulb" size={18} /><span class="hint-text">{t('hint')}</span></button>
   </header>
 
   <div class="row chips">
     {#key solvedN}<span class="tag chipish grow" class:bump={solvedN > 0}>{t('wordsOf', { n: solvedN, total: p.words.length })}</span>{/key}
-    <LevelPicker {level} onPick={(l) => { level = l; save('cross-level', l); fresh() }} />
+    {#if !mini}<LevelPicker {level} onPick={(l) => { level = l; save('cross-level', l); fresh() }} />{/if}
     <button type="button" class="tag chipish sq" aria-label={t('howTo')} onclick={() => (help = true)}><Icon name="help" size={18} /></button>
   </div>
 
   <div class="wrap">
-    <div class="grid" style="--rows: {p.rows}; --cols: {p.cols}">
+    <div class="grid" class:tight={mini} style="--rows: {p.rows}; --cols: {p.cols}">
       {#each p.grid as row, r (r)}
         {#each row as ch, c (c)}
           {#if ch === null}
@@ -221,6 +223,10 @@
     transition: background-color .15s, transform .15s var(--bounce);
   }
   .block { visibility: hidden; }
+  /* Mini: cells joined into one solid board like a printed crossword, with one hard shadow under the staircase shape. */
+  .tight { --g: 0px; --cell: min(calc((100cqw - 12px) / var(--cols)), calc((100cqh - 12px) / var(--rows)), 68px); filter: drop-shadow(5px 5px 0 var(--line)); }
+  .tight .cell { margin: calc(var(--bw) / -2); border-width: var(--bw); border-radius: 0; font-size: calc(var(--cell) * .46); }
+  .tight .cursor { transform: none; box-shadow: inset 0 0 0 3px var(--line); }
   .ok { background: var(--green); color: var(--ink); }
   .word { background: #FFE08A; color: var(--ink); }
   .cursor { background: var(--orange); color: var(--ink); transform: scale(1.06); z-index: 1; }

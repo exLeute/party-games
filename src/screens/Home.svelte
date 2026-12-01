@@ -3,19 +3,21 @@
   import type { GameId } from '../lib/game'
   import { t, type Key } from '../lib/i18n'
   import { settings } from '../lib/store.svelte'
+  import { shade } from '../lib/ui'
 
-  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId | 'five' | 'cross' | 'snake') => void; onSettings: () => void; onContinue?: () => void } = $props()
+  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId | 'five' | 'cross' | 'mini' | 'snake') => void; onSettings: () => void; onContinue?: () => void } = $props()
 
   const games = [
     { id: 'alias', icon: 'bubble', color: 'var(--yellow)' },
     { id: 'charades', icon: 'person', color: 'var(--blue)' },
     { id: 'five', icon: 'tiles', color: 'var(--green)' },
     { id: 'cross', icon: 'crossword', color: 'var(--purple)' },
+    { id: 'mini', icon: 'mini', color: 'var(--pink)' },
     { id: 'snake', icon: 'snake', color: 'var(--orange)' },
   ] as const
 </script>
 
-<main class="screen">
+<main class="screen fixed">
   <header class="row between">
     <span class="display app ellipsis">{t('app')}</span>
     <div class="row" style="gap: 8px">
@@ -35,6 +37,8 @@
     <button type="button" class="btn big wide go rise" style="--i: 1" onclick={onContinue}><Icon name="play" size={18} />{t('continue')}</button>
   {/if}
 
+  <div class="shade" use:shade>
+  <div class="scroll">
   {#each games as g, i (g.id)}
     <button type="button" class="box card rise" style="--i: {i + 2}; background: {g.color}" onclick={() => onPlay(g.id)}>
       <span class="row">
@@ -48,6 +52,8 @@
   {/each}
 
   <div class="more rise" style="--i: {games.length + 2}"><Icon name="plus" size={20} stroke={3} />{t('more')}</div>
+  </div>
+  </div>
 </main>
 
 <style>
