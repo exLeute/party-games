@@ -2,7 +2,9 @@
   import { onMount } from 'svelte'
   import Icon from '../components/Icon.svelte'
   import type { GameState } from '../lib/game'
-  import { t } from '../lib/i18n'
+  import { awards, type AwardId } from '../lib/awards'
+  import { t, type Key } from '../lib/i18n'
+  import { settings } from '../lib/store.svelte'
   import { sfx } from '../lib/sound'
   import { TEAM_COLORS } from '../lib/ui'
 
@@ -18,9 +20,19 @@
     color: colors[i % colors.length],
     w: 8 + Math.random() * 8,
   }))
-  const st = game.stats
-  // Picked once so the word doesn't change on re-render.
-  const missed = st?.missed.length ? st.missed[Math.floor(Math.random() * st.missed.length)] : null
+  // Picked once, so titles don't change on re-render.
+  const list = awards(game.stats, game.o.adult, settings.lang)
+  const LOOK: Record<AwardId, { icon: 'medal' | 'flame' | 'bolt' | 'skipicon' | 'snail' | 'help'; color: string }> = {
+    mvp: { icon: 'medal', color: 'var(--yellow)' },
+    streak: { icon: 'flame', color: 'var(--orange)' },
+    turbo: { icon: 'bolt', color: 'var(--blue)' },
+    skipper: { icon: 'skipicon', color: 'var(--purple)' },
+    snail: { icon: 'snail', color: 'var(--green)' },
+    mystery: { icon: 'help', color: 'var(--pink)' },
+  }
+  // Only the hat can end level at the top; the others play on until someone leads.
+  const top = Math.max(...game.scores)
+  const tied = game.o.teams.filter((_, i) => game.scores[i] === top)
   onMount(() => sfx.win())
 </script>
 
@@ -30,11 +42,12 @@
   {/each}
 </div>
 
-<main class="screen">
+<main class="screen fixed">
+  <div class="scroll">
   <div class="hero">
     <span class="trophy box pop"><Icon name="trophy" size={56} stroke={2.4} /></span>
-    <span class="label">{t('winner')}</span>
-    <h1 class="display name pop" style="animation-delay: .12s">{game.o.teams[win]}</h1>
+    <span class="label">{tied.length > 1 ? t('tie') : t('winner')}</span>
+    <h1 class="display name pop" style="animation-delay: .12s">{tied.length > 1 ? tied.join(' & ') : game.o.teams[win]}</h1>
   </div>
 
   <section class="box board">
@@ -48,31 +61,26 @@
     {/each}
   </section>
 
-  {#if st?.bestStreak || st?.bestRound || missed}
+  {#if list.length}
     <section class="box recs">
-      <h2 class="label">{t('records')}</h2>
-      {#if st?.bestStreak}
-        <div class="row rec rise" style="--i: 6">
-          <span class="ricon" style="background: var(--orange)"><Icon name="flame" size={20} stroke={2.6} /></span>
-          <div class="grow col"><span class="label">{t('bestStreak')}</span><span class="ellipsis val"><span class="mini" style="background: {TEAM_COLORS[st.bestStreak.team]}"></span>{st.bestStreak.who}</span></div>
-          <span class="display n">{st.bestStreak.n}</span>
+      <h2 class="label">{t('awards')}</h2>
+      {#each list as a, k (a.id)}
+        <div class="row rec rise" style="--i: {k + 6}">
+          <span class="ricon" style="background: {LOOK[a.id].color}"><Icon name={LOOK[a.id].icon} size={20} stroke={2.6} /></span>
+          <div class="grow col">
+            <span class="display title">{a.title}</span>
+            {#if a.id === 'mystery'}
+              <span class="sub">{t('aw_mystery')}: <b class="word">{a.who}</b></span>
+            {:else}
+              <span class="sub ellipsis">{#if a.team !== null}<span class="mini" style="background: {TEAM_COLORS[a.team]}"></span>{/if}<b>{a.who}</b> · {t(`aw_${a.id}` as Key, { n: a.n })}</span>
+            {/if}
+          </div>
         </div>
-      {/if}
-      {#if st?.bestRound}
-        <div class="row rec rise" style="--i: 7">
-          <span class="ricon" style="background: var(--green)"><Icon name="check" size={20} stroke={3} /></span>
-          <div class="grow col"><span class="label">{t('bestRound')}</span><span class="ellipsis val"><span class="mini" style="background: {TEAM_COLORS[st.bestRound.team]}"></span>{st.bestRound.who}</span></div>
-          <span class="display n">{st.bestRound.n}</span>
-        </div>
-      {/if}
-      {#if missed}
-        <div class="row rec rise" style="--i: 8">
-          <span class="ricon" style="background: var(--pink)"><Icon name="close" size={20} stroke={3} /></span>
-          <div class="grow col"><span class="label">{t('missed')}</span><span class="val word">{missed}</span></div>
-        </div>
-      {/if}
+      {/each}
     </section>
   {/if}
+
+  </div>
 
   <div class="buttons">
     <button type="button" class="btn huge wide go" onclick={onAgain}>{t('playAgain')}</button>
@@ -99,8 +107,10 @@
     border: var(--bw) solid var(--line); border-radius: 11px; box-shadow: 2px 2px 0 var(--line);
   }
   .col { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
-  .val { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; }
-  .val.word { font-family: var(--display, inherit); overflow-wrap: anywhere; }
+  .title { font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+  .sub { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .sub b { color: var(--text); font-weight: 800; }
+  .sub .word { display: contents; }
   .mini { flex: none; width: 12px; height: 12px; border: 2px solid var(--line); border-radius: 4px; }
   .n { font-size: 22px; flex: none; }
   .buttons { margin-top: auto; display: flex; flex-direction: column; gap: 14px; }

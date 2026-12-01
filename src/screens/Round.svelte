@@ -6,22 +6,28 @@
   import { explainer, roundPoints, wordPoints, type GameState, type Played, type Word } from '../lib/game'
   import { t, type Key } from '../lib/i18n'
   import { sfx } from '../lib/sound'
+  import { settings } from '../lib/store.svelte'
   import { popIn, toss } from '../lib/ui'
 
   let {
     game, drawWord, paused = $bindable(false), onEnd, onQuit,
   }: {
     game: GameState
-    drawWord: () => Word
+    drawWord: (played: Played[]) => Word | null // null: the hat is empty
     paused?: boolean
     onEnd: (played: Played[], last: { word: Word; guessed: boolean } | null) => void
     onQuit: () => void
   } = $props()
 
+  const unlimited = !!game.o.unlimited
   const total = game.o.roundSeconds * 1000
+  const stage = game.hat?.stage ?? 0
   let phase = $state<'count' | 'play' | 'last' | 'done'>('count')
   let count = $state(3)
-  let remaining = $state(total)
+  let elapsed = $state(0) // ms of play, pauses excluded
+  const remaining = $derived(Math.max(0, total - elapsed))
+  let empty = $state(false) // the hat ran out of words mid-turn
+  let shownAt = 0 // elapsed when the current word appeared
   let word = $state<Word | null>(null)
   let n = $state(0) // bumps on every new word, keys the card animation
   let dir = $state(1)
@@ -53,19 +59,23 @@
   const rise = (_: Element) => ({ duration: 320, easing: backOut, css: (t: number) => `transform: translateY(${(1 - t) * 100}%)` })
   const sink = (_: Element) => ({ duration: 220, css: (t: number) => `transform: translateY(${(1 - t) * 100}%)` })
 
-  const sec = $derived(Math.ceil(remaining / 1000))
+  const sec = $derived(unlimited ? Math.floor(elapsed / 1000) : Math.ceil(remaining / 1000))
   const clock = $derived(`${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`)
+  const hurry = $derived(!unlimited && sec <= 10 && phase === 'play')
   const totalClock = `${Math.floor(game.o.roundSeconds / 60)}:${String(game.o.roundSeconds % 60).padStart(2, '0')}`
   const score = $derived(game.scores[game.team] + roundPoints(played, game.o))
   const guessed = $derived(played.filter((p) => p.got).length)
 
-  let deadline = 0
-  let timer: ReturnType<typeof setInterval> | undefined
+  // The clock runs every frame, so the bar glides instead of stepping (short rounds made the steps obvious).
+  let base = 0
+  let frame = 0
   let lastSec = Math.ceil(total / 1000)
   let endTimer: ReturnType<typeof setTimeout> | undefined
 
   function tick() {
-    remaining = Math.max(0, deadline - performance.now())
+    elapsed = performance.now() - base
+    frame = requestAnimationFrame(tick)
+    if (unlimited) return
     const s = Math.ceil(remaining / 1000)
     if (s !== lastSec) {
       lastSec = s
@@ -74,13 +84,13 @@
     if (remaining <= 0) timeUp()
   }
   function startClock() {
-    deadline = performance.now() + remaining
-    timer = setInterval(tick, 100)
+    base = performance.now() - elapsed
+    frame = requestAnimationFrame(tick)
   }
   function stopClock() {
-    clearInterval(timer)
-    timer = undefined
-    remaining = Math.max(0, deadline - performance.now())
+    cancelAnimationFrame(frame)
+    frame = 0
+    elapsed = performance.now() - base
   }
 
   // The clock runs only while playing and not paused.
@@ -91,13 +101,16 @@
   })
 
   function next() {
-    word = drawWord()
+    word = drawWord($state.snapshot(played))
+    shownAt = elapsed
     n++
+    if (!word) hatEmpty()
   }
-  function answer(got: boolean) {
+  function answer(got: boolean, x = 0) {
     if (phase !== 'play' || paused || !word) return
     dir = got ? 1 : -1
-    played.push({ word, got })
+    flingX = x
+    played.push({ word, got, ms: Math.round(elapsed - shownAt) })
     delta = got ? wordPoints(word, game.o) : game.o.skipPenalty ? -1 : 0
     if (got) {
       streak++
@@ -108,14 +121,52 @@
     }
     next()
   }
+  function hatEmpty() {
+    cancelAnimationFrame(frame)
+    phase = 'done'
+    empty = true
+    sfx.win()
+    endTimer = setTimeout(() => onEnd($state.snapshot(played), null), 1300)
+  }
+  function endTurn() {
+    if (phase !== 'play' || paused) return
+    cancelAnimationFrame(frame)
+    phase = 'done'
+    sfx.timeUp()
+    onEnd($state.snapshot(played), null)
+  }
   function timeUp() {
-    clearInterval(timer)
-    phase = game.o.lastWord ? 'last' : 'done'
+    cancelAnimationFrame(frame)
+    phase = game.o.lastWord && !game.hat ? 'last' : 'done'
     shake = true
     sfx.timeUp()
     // Let the shake and buzzer land before leaving the screen.
     if (phase === 'done') endTimer = setTimeout(() => onEnd($state.snapshot(played), null), 600)
   }
+  // Swipe the card (optional, in Settings): right for "got it", left for "skip".
+  let dragX = $state(0)
+  let dragging = $state(false)
+  let flingX = 0 // where a swiped card was let go, so it flies on from there
+  let startX = 0
+  let pointer = -1
+  const SWIPE = 80
+  function down(e: PointerEvent) {
+    if (!settings.swipe || phase !== 'play' || paused) return
+    pointer = e.pointerId
+    startX = e.clientX
+    dragging = true
+    ;(e.currentTarget as Element).setPointerCapture(pointer)
+  }
+  function move(e: PointerEvent) {
+    if (dragging && e.pointerId === pointer) dragX = e.clientX - startX
+  }
+  function up(e: PointerEvent) {
+    if (!dragging || e.pointerId !== pointer) return
+    dragging = false
+    if (Math.abs(dragX) >= SWIPE) answer(dragX > 0, dragX)
+    dragX = 0
+  }
+
   function finishLast(guessedIt: boolean) {
     onEnd($state.snapshot(played), word ? { word: $state.snapshot(word), guessed: guessedIt } : null)
   }
@@ -137,7 +188,7 @@
     document.addEventListener('visibilitychange', onHide)
     return () => {
       clearInterval(iv)
-      clearInterval(timer)
+      cancelAnimationFrame(frame)
       clearTimeout(endTimer)
       document.removeEventListener('visibilitychange', onHide)
     }
@@ -148,17 +199,21 @@
   <header class="row between">
     <button type="button" class="btn icon" aria-label={t('pause')} disabled={phase !== 'play'} onclick={() => (paused = true)}><Icon name="pause" stroke={3} /></button>
     <div class="who">
-      <span class="label">{t('round', { n: Math.min(...game.turns) + 1 })}</span>
+      <span class="label">{game.hat ? t('hatStage', { n: stage + 1 }) : t('round', { n: Math.min(...game.turns) + 1 })}</span>
       <span class="ellipsis team">{who ? `${who} · ${game.o.teams[game.team]}` : game.o.teams[game.team]}</span>
     </div>
     {#key score}<span class="score display bump">{score}</span>{/key}
   </header>
 
-  <div class="row between time" class:hurry={sec <= 10 && phase === 'play'}>
-    {#key sec <= 10 ? sec : 0}<span class="display clock" class:beat={sec <= 10}>{clock}</span>{/key}
-    <span class="muted of">/ {totalClock}</span>
+  <div class="row between time" class:hurry>
+    {#key hurry ? sec : 0}<span class="display clock" class:beat={hurry}>{clock}</span>{/key}
+    {#if unlimited}
+      <button type="button" class="btn end" disabled={phase !== 'play'} onclick={endTurn}>{t('endTurn')}</button>
+    {:else}
+      <span class="muted of">/ {totalClock}</span>
+    {/if}
   </div>
-  <div class="bar"><div class="fill" style="width: {(remaining / total) * 100}%"></div></div>
+  {#if !unlimited}<div class="bar"><div class="fill" style="width: {(remaining / total) * 100}%"></div></div>{/if}
 
   <div class="stage" class:hidden={paused}>
     {#if fire && phase === 'play'}
@@ -172,18 +227,27 @@
     {/if}
     {#if phase === 'count'}
       {#key count}<div class="count display" in:popIn>{count}</div>{/key}
+    {:else if empty}
+      <div class="box card empty" in:popIn><span class="hat-ico"><Icon name="hat" size={44} stroke={2.4} /></span><span class="display word">{t('hatEmpty')}</span></div>
     {:else if word}
       {#key n}
-        <div class="box card" class:last={phase === 'last'} in:popIn out:toss={{ dir }}>
+        <!-- svelte-ignore a11y_no_static_element_interactions (swiping is an optional extra; the buttons below do the same) -->
+        <div
+          class="box card" class:last={phase === 'last'} class:swipe={settings.swipe} class:dragging
+          class:will-got={dragX >= SWIPE} class:will-skip={dragX <= -SWIPE}
+          style:transform={dragX ? `translateX(${dragX}px) rotate(${dragX / 18}deg)` : undefined}
+          onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}
+          in:popIn out:toss={{ dir, x: flingX }}
+        >
           {#if phase === 'last'}
             <span class="tag pop">{t('lastWordTitle')}</span>
           {:else if fire}
             <span class="tag streak"><Icon name="flame" stroke={2.5} />×{streak}</span>
           {:else}
-            <span class="tag" style="background: var(--yellow)">{t(word.d as Key)} · {t(`t_${word.theme}` as Key)}</span>
+            <span class="tag" style="background: var(--yellow)">{game.hat ? t(`stage${stage}` as Key) : `${t(word.d as Key)} · ${t(`t_${word.theme}` as Key)}`}</span>
           {/if}
           <span class="display word" class:long={word.w.length > 11}>{word.w}</span>
-          <span class="muted hint">{phase === 'last' ? t('lastWordSub') : t(game.id === 'alias' ? 'aliasDesc' : 'charadesDesc')}</span>
+          <span class="muted hint">{phase === 'last' ? t('lastWordSub') : game.hat ? t(`rule${stage}` as Key) : t(game.id === 'alias' ? 'aliasDesc' : 'charadesDesc')}</span>
         </div>
       {/key}
       {#if delta}
@@ -210,7 +274,7 @@
   <GameMenu
     kind="pause"
     title={t('paused')}
-    stats={[{ v: clock, label: t('left') }, { v: guessed, label: t('got') }, { v: score, label: t('points') }]}
+    stats={[{ v: clock, label: unlimited ? t('elapsed') : t('left') }, { v: guessed, label: t('got') }, { v: score, label: t('points') }]}
     primary={t('resume')}
     onPrimary={() => (paused = false)}
     {onQuit}
@@ -241,6 +305,13 @@
     padding: 20px; text-align: center; box-shadow: 6px 6px 0 var(--line); min-width: 0;
   }
   .card { position: relative; z-index: 1; }
+  .card.swipe { touch-action: none; transition: transform .25s var(--bounce), box-shadow .15s; }
+  .card.dragging { transition: box-shadow .15s; }
+  .card.will-got { box-shadow: 6px 6px 0 var(--green); }
+  .card.will-skip { box-shadow: 6px 6px 0 var(--red); }
+  .card.empty { background: var(--green); color: var(--ink); }
+  .hat-ico { display: grid; animation: wiggle .5s ease-in-out 2; }
+  .end { height: 40px; padding: 0 14px; font-size: 14px; }
   .card.last { background: var(--pink); color: var(--ink); }
   .flames {
     position: relative; z-index: 0; align-self: start; height: 64px; margin: calc(-18px - var(--heat) * 1px) 22px 0 16px;

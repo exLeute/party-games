@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyTurn, buildDeck, defaultOptions, draw, explainer, guessers, longestStreak, newGame, pool, roundPoints, winner, type Played, type WordData } from './game'
+import { applyTurn, buildDeck, defaultOptions, draw, drawHat, explainer, guessers, longestStreak, newGame, pool, roundPoints, winner, type Played, type WordData } from './game'
 
 const data: WordData = {
   animals: { easy: ['cat', 'dog'], medium: ['otter'], hard: ['axolotl'] },
@@ -72,6 +72,46 @@ describe('players and records', () => {
     let g = newGame('alias', opts({ players: [['Ann'], []] }), [])
     g = applyTurn(g, [w(true), w(true), w(false)], null, null)
     g = applyTurn(g, [w(true)], null, null)
-    expect(g.stats).toEqual({ bestRound: { who: 'Ann', team: 0, n: 2 }, bestStreak: { who: 'Ann', team: 0, n: 2 }, missed: ['no'] })
+    expect(g.stats).toMatchObject({ bestRound: { who: 'Ann', team: 0, n: 2 }, bestStreak: { who: 'Ann', team: 0, n: 2 }, missed: ['no'] })
+  })
+})
+
+describe('hat', () => {
+  const W = (w: string) => ({ w, d: 'easy' as const, theme: 'hat' })
+  const start = () => {
+    const g = newGame('hat', { ...defaultOptions('hat', ['A', 'B']) }, [])
+    g.hat!.words = [W('a'), W('b'), W('c')]
+    g.hat!.left = g.hat!.words.slice()
+    g.hat!.ready = true
+    return g
+  }
+
+  it('draws unshown words first, then skipped ones, then runs dry', () => {
+    const g = start()
+    const played: Played[] = []
+    for (let i = 0; i < 3; i++) played.push({ word: drawHat(g, played)!, got: i !== 1 })
+    expect(new Set(played.map((p) => p.word.w)).size).toBe(3) // all three once before any repeat
+    expect(drawHat(g, played)!.w).toBe(played[1].word.w) // only the skipped one is left
+    played.push({ word: played[1].word, got: true })
+    expect(drawHat(g, played)).toBeNull()
+  })
+
+  it('guessed words leave; an empty hat refills for the next stage; three stages end it', () => {
+    let g = start()
+    g = applyTurn(g, [{ word: W('a'), got: true }, { word: W('b'), got: false }], null, null)
+    expect(g.hat!.left.map((w) => w.w).sort()).toEqual(['b', 'c'])
+    expect(g.hat!.stage).toBe(0)
+    for (let stage = 1; stage <= 3; stage++) {
+      g = applyTurn(g, g.hat!.left.map((word) => ({ word, got: true })), null, null)
+      expect(g.hat!.stage).toBe(stage)
+      expect(g.hat!.left).toHaveLength(3)
+    }
+    expect(winner(g)).not.toBeNull()
+  })
+
+  it('keeps per-explainer totals for the awards', () => {
+    let g = start()
+    g = applyTurn(g, [{ word: W('a'), got: true, ms: 1500 }, { word: W('b'), got: true, ms: 900 }, { word: W('c'), got: false }], null, null)
+    expect(g.stats!.people!['0:A']).toEqual({ who: 'A', team: 0, got: 2, skip: 1, time: 2400, fast: 900 })
   })
 })

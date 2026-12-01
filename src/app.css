@@ -19,6 +19,7 @@
   --ink: #111111; /* text on bright fills, same in both themes */
   --paper: #FFFFFF; /* white chips on coloured cards: tags, icon tiles */
   --hl: #FFE08A; /* the crossword word being typed */
+  --tray: #F2E2B5; --key: #FFFFFF; --key-fn: #E4D3A4; --lip: #B9A675; /* in-game keyboard */
   --yellow: #FFB800;
   --blue: #8DB8FF;
   --red: #FF5A36;
@@ -42,6 +43,7 @@
   :root:not([data-theme='light']) {
     /* Soft Ink: the light theme's black outlines and hard shadows on charcoal, with toned-down accents. */
     --bg: #1C1B19; --surface: #2A2825; --text: #EEE9DF; --muted: #A8A296; --line: #0B0B0A; --paper: #EEE9DF; --hl: #B9944A;
+    --tray: #161513; --key: #3A3733; --key-fn: #4A4640; --lip: #0B0B0A;
     --yellow: #E3A72A; --blue: #7D9FD9; --red: #DE5A3E; --green: #3DB875; --pink: #D97DBA; --purple: #9C88D9; --orange: #E08A40;
     --red-text: #F0806A; --absent: #3E3B36; --shadow: rgba(0, 0, 0, .55);
     color-scheme: dark;
@@ -50,6 +52,7 @@
 :root[data-theme='dark'] {
   /* Soft Ink: the light theme's black outlines and hard shadows on charcoal, with toned-down accents. */
     --bg: #1C1B19; --surface: #2A2825; --text: #EEE9DF; --muted: #A8A296; --line: #0B0B0A; --paper: #EEE9DF; --hl: #B9944A;
+    --tray: #161513; --key: #3A3733; --key-fn: #4A4640; --lip: #0B0B0A;
     --yellow: #E3A72A; --blue: #7D9FD9; --red: #DE5A3E; --green: #3DB875; --pink: #D97DBA; --purple: #9C88D9; --orange: #E08A40;
     --red-text: #F0806A; --absent: #3E3B36; --shadow: rgba(0, 0, 0, .55);
   color-scheme: dark;
@@ -84,11 +87,29 @@ button { cursor: pointer; }
 /* Native scrollbars differ per device, so they are hidden and ui.ts draws one in the app's style. */
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
-.thumb {
-  position: fixed; z-index: 40; width: 5px; border-radius: 3px;
-  background: var(--text); opacity: 0; pointer-events: none;
-  transition: opacity .25s;
+/* Scroll areas (drawn by the scrollbars action in ui.ts): ledges, thumb and the More chip. */
+.ledge {
+  position: fixed; z-index: 4; height: 7px; pointer-events: none; background: var(--shadow);
+  opacity: 0; transition: opacity .2s, transform .25s var(--bounce);
 }
+.ledge.up { border-top: var(--bw) solid var(--line); transform: translateY(-5px); }
+.ledge.down { border-bottom: var(--bw) solid var(--line); transform: translateY(calc(-100% + 5px)); }
+.ledge.up.on { opacity: 1; transform: none; }
+.ledge.down.on { opacity: 1; transform: translateY(-100%); }
+.knob {
+  position: fixed; z-index: 5; width: 12px; pointer-events: none;
+  background: var(--yellow); border: var(--bw) solid var(--line); border-radius: 6px; box-shadow: 2px 2px 0 var(--line);
+  opacity: 0; transition: opacity .25s;
+}
+.knob.on { opacity: 1; }
+.more-chip {
+  position: fixed; z-index: 5; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 16px;
+  background: var(--surface); color: var(--text); border: var(--bw) solid var(--line); border-radius: 19px; box-shadow: 3px 3px 0 var(--line);
+  font-family: var(--body); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  translate: -50% 8px; opacity: 0; pointer-events: none; transition: opacity .2s, translate .25s var(--bounce);
+}
+.more-chip.on { opacity: 1; translate: -50% 0; pointer-events: auto; }
+.more-chip:active { translate: calc(-50% + 3px) 3px; box-shadow: 0 0 0 var(--line); }
 
 /* Screen shell: phone-width column, safe areas, never wider than a phone layout. */
 .screen {
@@ -166,21 +187,11 @@ h1, h2, h3, p { margin: 0; }
 /* Scrolling middle of a .fixed screen; padding keeps hard shadows from being clipped. */
 .scroll {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-  margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 12px;
+  /* Extra room on the right keeps the scroll thumb clear of cards and their shadows. */
+  margin: 0 calc(-1 * var(--pad)); padding: 4px calc(var(--pad) + 10px) 12px var(--pad);
   display: flex; flex-direction: column; gap: 16px;
 }
 
-/* A scrolling list that shows where more is hiding: a ledge line with a soft shadow on the edge
-   that has content past it (toggled by the shade action in ui.ts). */
-.shade { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.shade > .scroll { flex: 1; }
-.shade::before, .shade::after {
-  content: ''; position: absolute; z-index: 3; left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); height: 18px;
-  pointer-events: none; opacity: 0; transition: opacity .2s, transform .25s var(--bounce);
-}
-.shade::before { top: 0; border-top: var(--bw) solid var(--line); background: linear-gradient(var(--shadow), transparent); transform: translateY(-6px); }
-.shade::after { bottom: 0; border-bottom: var(--bw) solid var(--line); background: linear-gradient(transparent, var(--shadow)); transform: translateY(6px); }
-.shade.more-up::before, .shade.more-down::after { opacity: 1; transform: none; }
 
 /* Playful motion */
 @keyframes pop-in { from { transform: scale(.7) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -15,4 +15,17 @@ document.addEventListener('contextmenu', (e) => {
 })
 document.addEventListener('gesturestart', (e) => e.preventDefault())
 
+// Android, installed app: coming back from the app switcher can leave a black strip where the status bar
+// sits until the system bars are toggled. Asking for fullscreen again on the next tap hides it
+// (the browser only allows that during a tap).
+let refullscreen = false
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement) refullscreen = true
+})
+document.addEventListener('pointerup', () => {
+  if (!refullscreen) return
+  refullscreen = false
+  document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {})
+})
+
 export default mount(App, { target: document.getElementById('app')! })

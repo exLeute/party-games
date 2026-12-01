@@ -2,12 +2,13 @@
   import { onMount } from 'svelte'
   import { registerSW } from 'virtual:pwa-register'
   import GameMenu from './components/GameMenu.svelte'
-  import { applyTurn, buildDeck, draw, newGame, pool, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
+  import { applyTurn, buildDeck, draw, drawHat, newGame, pool, shuffle, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
   import { t } from './lib/i18n'
   import { load, markSeen, save, seenWords, settings } from './lib/store.svelte'
   import { screenIn, scrollbars, TEAM_COLORS } from './lib/ui'
   import Crossword from './screens/Crossword.svelte'
   import FiveLetters from './screens/FiveLetters.svelte'
+  import Fill from './screens/Fill.svelte'
   import Home from './screens/Home.svelte'
   import WordSnake from './screens/WordSnake.svelte'
   import Review from './screens/Review.svelte'
@@ -18,7 +19,7 @@
   import Winner from './screens/Winner.svelte'
   import { WORDS } from './words'
 
-  type Screen = 'home' | 'settings' | 'setup' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'mini' | 'snake'
+  type Screen = 'home' | 'settings' | 'setup' | 'fill' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'mini' | 'snake'
 
   let screen = $state<Screen>('home')
   let setupId = $state<GameId>('alias')
@@ -32,11 +33,33 @@
   let win = $state(0)
 
   const words = $derived(game ? pool(WORDS[settings.lang], game.o) : [])
-  const inGame = $derived(screen === 'turn' || screen === 'round' || screen === 'review')
+  const inGame = $derived(screen === 'fill' || screen === 'turn' || screen === 'round' || screen === 'review')
 
   function startGame(id: GameId, o: Options) {
     const all = pool(WORDS[settings.lang], o)
     game = { ...newGame(id, o, buildDeck(all, seenWords(settings.lang))), lang: settings.lang }
+    screen = id === 'hat' ? 'fill' : 'turn'
+  }
+  // A hat game opens on filling the hat until it is started.
+  const resume = () => (screen = game?.hat && !game.hat.ready ? 'fill' : 'turn')
+
+  // Hat: words typed by the players (matched without case), plus random ones from the chosen themes.
+  const key = (w: string) => w.trim().toLocaleLowerCase()
+  function addToHat(w: string) {
+    const h = game!.hat!
+    if (!key(w) || h.words.some((x) => key(x.w) === key(w))) return false
+    h.words.push({ w: w.trim(), d: 'easy', theme: 'hat' })
+    return true
+  }
+  function randomToHat(n: number) {
+    const h = game!.hat!
+    const have = new Set(h.words.map((x) => key(x.w)))
+    h.words.push(...shuffle(words.filter((x) => !have.has(key(x.w)))).slice(0, n))
+  }
+  function startHat() {
+    const h = game!.hat!
+    h.left = shuffle(h.words)
+    h.ready = true
     screen = 'turn'
   }
   // Switching language mid-game switches the words too.
@@ -49,7 +72,7 @@
   function endRound(p: Played[], l: typeof last) {
     played = p
     last = l
-    markSeen(settings.lang, [...p.map((x) => x.word.w), ...(l ? [l.word.w] : [])])
+    markSeen(settings.lang, [...p, ...(l ? [l] : [])].map((x) => x.word).filter((w) => w.theme !== 'hat').map((w) => w.w))
     screen = 'review'
   }
   function nextTurn(p: Played[], lastTeam: number | null) {
@@ -102,7 +125,7 @@
   })
   function onBack() {
     if (screen === 'round') paused = true
-    else if (screen === 'turn' || screen === 'review') askQuit = true
+    else if (screen === 'fill' || screen === 'turn' || screen === 'review') askQuit = true
     else if (askQuit) askQuit = false
     else screen = 'home'
     if (screen !== 'home') history.pushState({ pg: 1 }, '')
@@ -136,7 +159,7 @@
       <Home
         onPlay={(id) => { if (id === 'five' || id === 'cross' || id === 'mini' || id === 'snake') screen = id; else { setupId = id; screen = 'setup' } }}
         onSettings={() => (screen = 'settings')}
-        onContinue={game ? () => (screen = 'turn') : undefined}
+        onContinue={game ? resume : undefined}
       />
     {:else if screen === 'settings'}
       <Settings onBack={() => (screen = 'home')} />
@@ -150,10 +173,12 @@
       <WordSnake onBack={() => (screen = 'home')} />
     {:else if screen === 'setup'}
       <Setup id={setupId} onBack={() => (screen = 'home')} onStart={(o) => startGame(setupId, o)} />
+    {:else if game?.hat && screen === 'fill'}
+      <Fill count={game.hat.words.length} min={Math.max(4, game.o.teams.length * 2)} onAdd={addToHat} onRandom={randomToHat} onStart={startHat} onQuit={() => (askQuit = true)} />
     {:else if game && screen === 'turn'}
       <Turn {game} onStart={() => (screen = 'round')} onQuit={() => (askQuit = true)} />
     {:else if game && screen === 'round'}
-      <Round {game} drawWord={() => draw(game!, words)} bind:paused onEnd={endRound} onQuit={quit} />
+      <Round {game} drawWord={(p) => (game!.hat ? drawHat(game!, p) : draw(game!, words))} bind:paused onEnd={endRound} onQuit={quit} />
     {:else if game && screen === 'review'}
       <Review {game} {played} {last} onNext={nextTurn} />
     {:else if game && screen === 'winner'}

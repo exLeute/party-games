@@ -2,6 +2,31 @@
 import { settings } from './store.svelte'
 
 let ctx: AudioContext | null = null
+let out: AudioNode | null = null
+
+/** A limiter in front of the speaker, so sounds that land together can never add up to a loud blast. */
+function output() {
+  if (!out) {
+    const c = ctx!.createDynamicsCompressor()
+    c.threshold.value = -10
+    c.knee.value = 0
+    c.ratio.value = 20
+    c.attack.value = 0.002
+    c.release.value = 0.15
+    c.connect(ctx!.destination)
+    out = c
+  }
+  return out
+}
+
+// Sounds play only while the audio clock really runs. After the screen was off, Android wakes the audio
+// up a moment after the first tap; sounds asked for before that all fired at once, as one loud click.
+const ready = () => settings.sound && ctx?.state === 'running'
+
+// Rest the audio while the app is hidden; the next tap wakes it (unlockAudio).
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && ctx?.state === 'running') void ctx.suspend()
+})
 
 /** iOS only allows audio after a user gesture, so main.ts calls this on every tap. */
 export function unlockAudio() {
@@ -26,15 +51,16 @@ function envelope(gain: GainNode, at: number, dur: number, vol: number) {
 }
 
 function play(notes: Note[]) {
-  if (!settings.sound || !ctx) return
+  if (!ready()) return
+  const c = ctx!
   const now = lead()
   for (const [freq, at, dur, type = 'square', vol = 0.06] of notes) {
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
+    const osc = c.createOscillator()
+    const gain = c.createGain()
     osc.type = type
     osc.frequency.setValueAtTime(freq, now + at)
     envelope(gain, now + at, dur, vol)
-    osc.connect(gain).connect(ctx.destination)
+    osc.connect(gain).connect(output())
     osc.start(now + at)
     osc.stop(now + at + dur + 0.02)
   }
@@ -42,21 +68,22 @@ function play(notes: Note[]) {
 
 /** Band-passed white noise sweeping from → to Hz: whooshes, swishes and crashes. */
 function noise(at: number, dur: number, from: number, to: number, vol = 0.08) {
-  if (!settings.sound || !ctx) return
+  if (!ready()) return
+  const c = ctx!
   const now = lead()
-  const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate)
+  const buf = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate)
   const d = buf.getChannelData(0)
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
-  const src = ctx.createBufferSource()
-  const filter = ctx.createBiquadFilter()
-  const gain = ctx.createGain()
+  const src = c.createBufferSource()
+  const filter = c.createBiquadFilter()
+  const gain = c.createGain()
   src.buffer = buf
   filter.type = 'bandpass'
   filter.Q.value = 1.2
   filter.frequency.setValueAtTime(from, now + at)
   filter.frequency.exponentialRampToValueAtTime(to, now + at + dur)
   envelope(gain, now + at, dur, vol)
-  src.connect(filter).connect(gain).connect(ctx.destination)
+  src.connect(filter).connect(gain).connect(output())
   src.start(now + at)
 }
 

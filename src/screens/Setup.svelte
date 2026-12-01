@@ -24,6 +24,7 @@
   const count = $derived(pool(WORDS[settings.lang], o).length)
   const levels: DifficultyMode[] = ['easy', 'medium', 'hard', 'roulette']
   const allOn = $derived(o.themes.length === allThemes.length)
+  const hat = id === 'hat'
 
   function toggleTheme(th: string) {
     o.themes = o.themes.includes(th) ? o.themes.filter((x) => x !== th) : [...o.themes, th]
@@ -37,6 +38,12 @@
     o.teams.splice(i, 1)
     o.players!.splice(i, 1)
     drafts.splice(i, 1)
+  }
+  const resettable = $derived(o.teams.length > 2 || o.players!.some((p) => p.length > 0))
+  function resetTeams() {
+    o.teams = teamNames().slice(0, 2)
+    o.players = [[], []]
+    drafts = []
   }
   function addPlayer(i: number) {
     const name = (drafts[i] ?? '').trim()
@@ -60,7 +67,10 @@
 
   <div class="scroll">
     <section class="box sec rise" style="--i: 0">
-      <h2 class="label">{t('teams')}</h2>
+      <div class="row between">
+        <h2 class="label">{t('teams')}</h2>
+        {#if resettable}<button type="button" class="reset pop" aria-label={t('resetTeamsLabel')} onclick={resetTeams}>{t('resetTeams')}</button>{/if}
+      </div>
       {#each o.teams as _, i (i)}
         <div class="teambox pop">
           <div class="row team">
@@ -91,10 +101,12 @@
     </section>
 
     <section class="box sec rise" style="--i: 1">
-      <Stepper label={t('roundTime')} bind:value={o.roundSeconds} min={15} max={180} step={15} unit={t('sec')} />
-      <Stepper label={t('target')} bind:value={o.targetScore} min={5} max={150} step={5} />
+      {#if !o.unlimited}<Stepper label={t('roundTime')} bind:value={o.roundSeconds} min={15} max={180} step={15} unit={t('sec')} />{/if}
+      <Toggle label={t('unlimited')} hint={t('unlimitedHint')} bind:checked={o.unlimited} />
+      {#if !hat}<Stepper label={t('target')} bind:value={o.targetScore} min={5} max={150} step={5} />{/if}
     </section>
 
+    {#if hat}<p class="hint rise" style="--i: 2"><b>{t('randomThemes')}.</b> {t('randomHint')}</p>{/if}
     <section class="box sec rise" style="--i: 2">
       <h2 class="label">{t('difficulty')}</h2>
       <div class="chips">
@@ -118,20 +130,29 @@
     <section class="box sec rise" style="--i: 4">
       <h2 class="label">{t('rules')}</h2>
       <Toggle label={t('skipPenalty')} bind:checked={o.skipPenalty} />
-      <Toggle label={t('lastWord')} hint={t('lastWordHint')} bind:checked={o.lastWord} />
-      <Toggle label={t('equalTurns')} hint={t('equalTurnsHint')} bind:checked={o.equalTurns} />
+      {#if !hat}
+        <Toggle label={t('lastWord')} hint={t('lastWordHint')} bind:checked={o.lastWord} />
+        <Toggle label={t('equalTurns')} hint={t('equalTurnsHint')} bind:checked={o.equalTurns} />
+      {/if}
       <Toggle label={t('adult')} bind:checked={o.adult} />
     </section>
   </div>
 
   <footer class="foot">
-    {#key count}<p class="count bump" class:low={count < 30}>{count < 30 ? t('poolLow') : t('poolCount', { n: count })}</p>{/key}
-    <button type="button" class="btn huge wide go" disabled={count === 0} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
+    {#if !hat}{#key count}<p class="count bump" class:low={count < 30}>{count < 30 ? t('poolLow') : t('poolCount', { n: count })}</p>{/key}{/if}
+    <button type="button" class="btn huge wide go" disabled={!hat && count === 0} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
   </footer>
 </main>
 
 <style>
   .sec { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  /* Deliberately quiet: a small text button, so it is there when needed but never in the way. */
+  .reset {
+    min-height: 32px; padding: 0 4px; background: none; border: 0; color: var(--muted);
+    font-family: var(--body); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    text-decoration: underline dotted; text-underline-offset: 3px;
+  }
+  .reset:active { color: var(--text); }
   .dice:active :global(svg) { animation: roll .35s var(--bounce); }
   @keyframes roll { from { transform: rotate(-180deg) scale(.6); } }
   .teambox { display: flex; flex-direction: column; gap: 8px; }

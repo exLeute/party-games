@@ -31,12 +31,18 @@
 
 <svelte:window {onkeydown} />
 
-<!-- Laid out like a phone keyboard: a tray along the bottom edge, letter rows, delete at the end of
-     the last row, and Enter as its own wide bar where the space bar would be. -->
+<!-- Laid out like a phone keyboard: a tray along the bottom edge and letter rows, with Enter and delete
+     as the two wide keys at the ends of the last row. -->
 <div class="kb" style="--n: {Math.max(...rows.map((r) => r.length))}">
   {#each rows as row, i (i)}
     <div class="kr">
-      {#if i === rows.length - 1}<span class="key wide ghost" aria-hidden="true"></span>{/if}
+      {#if i === rows.length - 1}
+        {#if onEnter}
+          <button type="button" class="key wide enter" aria-label={t('enter')} onclick={press(onEnter)}><Icon name="enter" size={22} stroke={2.8} /></button>
+        {:else}
+          <span class="key wide ghost" aria-hidden="true"></span>
+        {/if}
+      {/if}
       {#each row as k (k)}
         <button type="button" class="key {marks[k] ?? ''}" data-k={k} onclick={press(() => onKey(k))}>{k}</button>
       {/each}
@@ -45,17 +51,14 @@
       {/if}
     </div>
   {/each}
-  {#if onEnter}
-    <div class="kr"><button type="button" class="key bar" onclick={press(onEnter)}>{t('enter')}</button></div>
-  {/if}
 </div>
 
 <style>
   .kb {
-    display: flex; flex-direction: column; gap: 9px;
+    display: flex; flex-direction: column; gap: 10px;
     margin: 0 calc(-1 * var(--pad)) calc(-20px - env(safe-area-inset-bottom));
-    padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--line) 8%, var(--bg)); border-top: var(--bw) solid var(--line);
+    padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+    background: var(--tray); border-top: var(--bw) solid var(--line);
     --gap: clamp(3px, 1.3vw, 6px);
   }
   .kr { display: flex; justify-content: center; gap: var(--gap); }
@@ -63,11 +66,12 @@
     /* Every letter key has the same width across rows, so shorter rows sit centred like on a phone. */
     position: relative; flex: 0 1 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); min-width: 0;
     height: clamp(40px, 6dvh, 48px); padding: 0; display: grid; place-items: center;
-    background: var(--surface); color: var(--text); border: 0; border-radius: 7px; box-shadow: 0 2.5px 0 var(--line);
-    font-family: var(--body); font-weight: 700; font-size: min(22px, calc((100vw - 8px) / var(--n) * .6)); text-transform: uppercase;
-    transition: background-color .25s;
+    background: var(--key); color: var(--text); border: 0; border-radius: 10px; box-shadow: 0 3px 0 var(--lip);
+    font-family: var(--body); font-weight: 800; font-size: min(22px, calc((100vw - 8px) / var(--n) * .6)); text-transform: uppercase;
+    transition: background-color .25s, translate .06s, box-shadow .06s;
   }
-  .key:active { background: color-mix(in srgb, var(--line) 18%, var(--surface)); }
+  /* Soft caps: a press sinks the key onto its lip. */
+  .key:active { translate: 0 2px; box-shadow: 0 1px 0 var(--lip); filter: brightness(.94); }
   /* The pressed letter pops up above the finger. */
   .key[data-k]:active::after {
     content: attr(data-k); position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 6px); translate: -50% 0;
@@ -75,10 +79,10 @@
     background: var(--surface); color: var(--text); border: var(--bw) solid var(--line); border-radius: 12px; box-shadow: 3px 3px 0 var(--line);
     font-family: var(--display); font-weight: 800; font-size: 26px; text-transform: uppercase;
   }
-  .key.wide { flex: 1.45 1 0; max-width: 64px; }
+  .key.wide { flex: 1.5 1 0; max-width: 64px; }
   .ghost { visibility: hidden; }
-  .fn { background: color-mix(in srgb, var(--line) 14%, var(--surface)); }
-  .bar { flex: 1; max-width: 360px; background: var(--green); color: var(--ink); font-size: 15px; font-weight: 800; letter-spacing: .08em; }
+  .fn { background: var(--key-fn); }
+  .enter { background: var(--green); color: var(--ink); }
   .g { background: var(--green); color: var(--ink); }
   .y { background: var(--yellow); color: var(--ink); }
   .x { background: var(--absent); }

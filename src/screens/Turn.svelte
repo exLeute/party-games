@@ -1,23 +1,33 @@
 <script lang="ts">
   import Icon from '../components/Icon.svelte'
   import { explainer, guessers, type GameState } from '../lib/game'
-  import { t } from '../lib/i18n'
+  import { t, type Key } from '../lib/i18n'
   import { TEAM_COLORS } from '../lib/ui'
 
   let { game, onStart, onQuit }: { game: GameState; onStart: () => void; onQuit: () => void } = $props()
   const round = $derived(Math.min(...game.turns) + 1)
   const who = $derived(explainer(game))
   const rest = $derived(guessers(game))
-  const pass = $derived(who ? t('passTo', { name: who }) : t(game.id === 'alias' ? 'passAlias' : 'passCharades'))
+  const hat = $derived(game.hat)
+  const acting = $derived(hat ? hat.stage === 1 : game.id === 'charades')
+  const pass = $derived(who ? t('passTo', { name: who }) : t(acting ? 'passCharades' : 'passAlias'))
+  const role = $derived(hat?.stage === 2 ? t('saysOne') : t(acting ? 'acts' : 'explains'))
 </script>
 
-<main class="screen">
+<main class="screen fixed">
   <header class="row between">
     <button type="button" class="btn icon" aria-label={t('quit')} onclick={onQuit}><Icon name="close" stroke={3} /></button>
-    <span class="label">{t('round', { n: round })}</span>
-    <span class="tag">{t('toWin', { n: game.o.targetScore })}</span>
+    <span class="label">{hat ? t('hatStage', { n: hat.stage + 1 }) : t('round', { n: round })}</span>
+    <span class="tag">{hat ? t('leftInHat', { n: hat.left.length }) : t('toWin', { n: game.o.targetScore })}</span>
   </header>
 
+  <div class="scroll">
+  {#if hat}
+    <section class="box stage rise">
+      <span class="hat-ico"><Icon name="hat" size={26} stroke={2.6} /></span>
+      <div class="col"><span class="display sname">{t(`stage${hat.stage}` as Key)}</span><span class="srule">{t(`rule${hat.stage}` as Key)}</span></div>
+    </section>
+  {/if}
   <section class="box next pop" style="background: {TEAM_COLORS[game.team]}">
     <div class="row between top">
       <span class="label ink">{t('nextUp')}</span>
@@ -25,7 +35,7 @@
     </div>
     {#if who}
       <h1 class="display big">{who}</h1>
-      <p class="role">{t(game.id === 'alias' ? 'explains' : 'acts')}</p>
+      <p class="role">{role}</p>
       {#if rest.length}<p class="guess">{t('guess', { names: rest.join(', ') })}</p>{/if}
     {:else}
       <h1 class="display big">{game.o.teams[game.team]}</h1>
@@ -41,15 +51,21 @@
           <span class="grow ellipsis">{name}</span>
           <span class="display">{game.scores[i]}</span>
         </div>
-        <div class="bar"><div class="fill" style="width: {Math.max(0, Math.min(100, (game.scores[i] / game.o.targetScore) * 100))}%; background: {TEAM_COLORS[i]}"></div></div>
+ {#if !hat}<div class="bar"><div class="fill" style="width: {Math.max(0, Math.min(100, (game.scores[i] / game.o.targetScore) * 100))}%; background: {TEAM_COLORS[i]}"></div></div>{/if}
       </div>
     {/each}
   </section>
+  </div>
 
   <button type="button" class="btn huge wide go start" onclick={onStart}><Icon name="play" />{t('go')}</button>
 </main>
 
 <style>
+  .stage { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); }
+  .hat-ico { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: var(--red); color: var(--ink); border: var(--bw) solid var(--line); border-radius: 12px; }
+  .col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .sname { font-size: 18px; }
+  .srule { font-size: 14px; font-weight: 700; color: var(--muted); }
   .next { padding: 24px 20px; color: var(--ink); display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
   .ink { color: var(--ink); }
   .top { gap: 10px; }

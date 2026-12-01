@@ -8,12 +8,13 @@
   let reset = $state(false)
 </script>
 
-<main class="screen">
+<main class="screen fixed">
   <header class="row">
     <button type="button" class="btn icon" aria-label={t('back')} onclick={onBack}><Icon name="back" /></button>
     <h1 class="h1 grow ellipsis">{t('settings')}</h1>
   </header>
 
+  <div class="scroll">
   <section class="box sec rise" style="--i: 0">
     <h2 class="label">{t('language')}</h2>
     <div class="chips">
@@ -34,6 +35,7 @@
   <section class="box sec rise" style="--i: 2">
     <Toggle label={t('sound')} bind:checked={settings.sound} />
     <Toggle label={t('vibration')} hint={t('vibrationHint')} bind:checked={settings.vibration} />
+    <Toggle label={t('swipe')} hint={t('swipeHint')} bind:checked={settings.swipe} />
   </section>
 
   <section class="box sec rise" style="--i: 3">
@@ -42,6 +44,7 @@
       {#key reset}<span class="bump">{reset ? t('resetDone') : t('resetSeen')}</span>{/key}
     </button>
   </section>
+  </div>
 </main>
 
 <style>

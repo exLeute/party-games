@@ -28,6 +28,7 @@ export const settings = $state(
     theme: 'auto' as 'auto' | 'light' | 'dark',
     sound: true,
     vibration: true,
+    swipe: false, // swipe the word card instead of (as well as) the buttons
   }),
 )
 

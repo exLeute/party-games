@@ -1,6 +1,6 @@
 // Pure game rules: no DOM, no storage. Covered by game.test.ts.
 
-export type GameId = 'alias' | 'charades'
+export type GameId = 'alias' | 'charades' | 'hat'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type DifficultyMode = Difficulty | 'roulette'
 export type WordData = Record<string, Partial<Record<Difficulty, string[]>>>
@@ -11,6 +11,7 @@ export interface Options {
   teams: string[]
   players?: string[][] // optional names per team; the explainer rotates through them
   roundSeconds: number
+  unlimited?: boolean // no clock: the explainer ends the turn
   targetScore: number
   difficulty: DifficultyMode
   themes: string[]
@@ -20,11 +21,17 @@ export interface Options {
   equalTurns: boolean
 }
 
-export interface Played { word: Word; got: boolean }
+export interface Played { word: Word; got: boolean; ms?: number } // ms: how long the word took
 
 /** Best result so far: `who` is the explainer's name, or the team name when no players are set. */
 export interface Best { who: string; team: number; n: number }
-export interface Stats { bestRound: Best | null; bestStreak: Best | null; missed: string[] }
+/** Totals per explainer (or per team when no names are set), for the awards. `fast` is the quickest word in ms, 0 = none. */
+export interface Person { who: string; team: number; got: number; skip: number; time: number; fast: number }
+export interface Stats { bestRound: Best | null; bestStreak: Best | null; missed: string[]; people?: Record<string, Person> }
+
+/** Hat: everyone's words go in once, then come out three times (explain, act, one word). */
+export interface Hat { words: Word[]; left: Word[]; stage: number; ready: boolean }
+export const HAT_STAGES = 3
 
 export interface GameState {
   id: GameId
@@ -35,6 +42,7 @@ export interface GameState {
   deck: Word[]
   lang?: string // language the deck was built in
   stats?: Stats // missing in games saved before records existed
+  hat?: Hat
 }
 
 // `charades: false` themes are too abstract to act out.
@@ -85,19 +93,20 @@ export const ADULT_THEME = 'adult'
 export const POINTS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 }
 
 export function themesFor(id: GameId): string[] {
-  return THEMES.filter((t) => id === 'alias' || t.charades).map((t) => t.id)
+  return THEMES.filter((t) => id !== 'charades' || t.charades).map((t) => t.id)
 }
 
 export function defaultOptions(id: GameId, teamNames: string[]): Options {
   return {
     teams: teamNames.slice(0, 2),
     players: [[], []],
-    roundSeconds: id === 'alias' ? 60 : 90,
-    targetScore: id === 'alias' ? 30 : 20,
+    roundSeconds: id === 'charades' ? 90 : 60,
+    targetScore: id === 'charades' ? 20 : 30,
     difficulty: 'medium',
     themes: themesFor(id),
     adult: false,
     skipPenalty: id === 'alias',
+    unlimited: false,
     lastWord: id === 'alias',
     equalTurns: true,
   }
@@ -132,7 +141,9 @@ export function buildDeck(words: Word[], seen: Set<string>, rnd = Math.random): 
 }
 
 export function newGame(id: GameId, o: Options, deck: Word[]): GameState {
-  return { id, o, scores: o.teams.map(() => 0), turns: o.teams.map(() => 0), team: 0, deck }
+  const g: GameState = { id, o, scores: o.teams.map(() => 0), turns: o.teams.map(() => 0), team: 0, deck }
+  if (id === 'hat') g.hat = { words: [], left: [], stage: 0, ready: false }
+  return g
 }
 
 export function wordPoints(w: Word, o: Options): number {
@@ -168,8 +179,26 @@ function record(prev: Best | null, who: string, team: number, n: number): Best |
   return n > 0 && n > (prev?.n ?? 0) ? { who, team, n } : prev
 }
 
+function tally(people: Record<string, Person> = {}, who: string, team: number, played: Played[]) {
+  const key = `${team}:${who}`
+  const p = people[key] ?? { who, team, got: 0, skip: 0, time: 0, fast: 0 }
+  const got = played.filter((x) => x.got)
+  const times = got.map((x) => x.ms ?? 0).filter((ms) => ms > 0)
+  const fast = Math.min(p.fast || Infinity, ...times)
+  return {
+    ...people,
+    [key]: {
+      ...p,
+      got: p.got + got.length,
+      skip: p.skip + played.length - got.length,
+      time: p.time + times.reduce((a, b) => a + b, 0),
+      fast: Number.isFinite(fast) ? fast : 0,
+    },
+  }
+}
+
 /** Applies a finished turn. `lastWordTeam` is who guessed the shared last word (null = nobody). */
-export function applyTurn(g: GameState, played: Played[], last: Word | null, lastWordTeam: number | null): GameState {
+export function applyTurn(g: GameState, played: Played[], last: Word | null, lastWordTeam: number | null, rnd = Math.random): GameState {
   const scores = g.scores.slice()
   scores[g.team] += roundPoints(played, g.o)
   if (last && lastWordTeam !== null) scores[lastWordTeam] += wordPoints(last, g.o)
@@ -179,15 +208,36 @@ export function applyTurn(g: GameState, played: Played[], last: Word | null, las
     bestRound: record(st.bestRound, who, g.team, played.filter((p) => p.got).length),
     bestStreak: record(st.bestStreak, who, g.team, longestStreak(played)),
     missed: [...st.missed, ...played.filter((p) => !p.got).map((p) => p.word.w)],
+    people: tally(st.people, who, g.team, played),
   }
   const turns = g.turns.slice()
   turns[g.team]++
-  return { ...g, scores, turns, stats, team: (g.team + 1) % g.o.teams.length }
+  let hat = g.hat
+  if (hat) {
+    // Guessed words leave the hat; when it is empty, every word goes back in for the next stage.
+    const got = new Set(played.filter((p) => p.got).map((p) => p.word.w))
+    const left = hat.left.filter((w) => !got.has(w.w))
+    hat = left.length ? { ...hat, left } : { ...hat, left: shuffle(hat.words, rnd), stage: hat.stage + 1 }
+  }
+  return { ...g, scores, turns, stats, hat, team: (g.team + 1) % g.o.teams.length }
+}
+
+/** Next word from the hat: one not shown yet this turn, else a skipped one again; null when the hat is empty. */
+export function drawHat(g: GameState, played: Played[], rnd = Math.random): Word | null {
+  const got = new Set(played.filter((p) => p.got).map((p) => p.word.w))
+  const left = (g.hat?.left ?? []).filter((w) => !got.has(w.w))
+  if (!left.length) return null
+  const shown = new Set(played.map((p) => p.word.w))
+  const fresh = left.filter((w) => !shown.has(w.w))
+  const from = fresh.length ? fresh : left
+  return from[Math.floor(rnd() * from.length)]
 }
 
 /** Winner index, or null to keep playing (nobody at target, unequal turns, or a tie at the top). */
 export function winner(g: GameState): number | null {
   const top = Math.max(...g.scores)
+  // The hat ends after its last stage, whatever the scores (a tie is shown as a draw).
+  if (g.hat) return g.hat.stage >= HAT_STAGES ? g.scores.indexOf(top) : null
   if (top < g.o.targetScore) return null
   if (g.o.equalTurns && g.turns.some((t) => t !== g.turns[0])) return null
   const leaders = g.scores.filter((s) => s === top).length
