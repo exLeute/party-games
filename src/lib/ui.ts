@@ -6,6 +6,8 @@ export const TEAM_COLORS = ['var(--yellow)', 'var(--blue)', 'var(--green)', 'var
 /** Svelte action for a screen: every `.scroll` area in it gets the app's own scroll look, the same on every
  *  phone: a hard ledge on each edge that has more content past it, a chunky thumb while scrolling, and a
  *  "More" chip until the first scroll. The parts are fixed overlays in <body>, so they never shift the layout. */
+const KNOB = 7 // thumb width, as in app.css
+
 export function scrollbars(page: HTMLElement) {
   const cleanups = [...page.querySelectorAll<HTMLElement>('.scroll')].map((node) => {
     const el = (tag: string, cls: string) => {
@@ -36,7 +38,9 @@ export function scrollbars(page: HTMLElement) {
       if (extra > 1) {
         const h = Math.max(40, (clientHeight * clientHeight) / scrollHeight)
         const y = r.top + 10 + ((clientHeight - h - 20) * scrollTop) / extra
-        Object.assign(knob.style, { top: `${y}px`, left: `${r.right - 17}px`, height: `${h}px` })
+        // Centred in the gap between the cards' 5px shadows and the screen edge, so both gaps match.
+        const gap = (parseFloat(getComputedStyle(node).paddingRight) - 5 - KNOB) / 2
+        Object.assign(knob.style, { top: `${y}px`, left: `${r.right - gap - KNOB}px`, height: `${h}px` })
       }
       ;(more.firstChild as HTMLElement).textContent = t('moreBelow')
       Object.assign(more.style, { top: `${r.bottom - 62}px`, left: `${r.left + r.width / 2}px` })

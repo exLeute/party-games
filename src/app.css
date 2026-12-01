@@ -89,17 +89,17 @@ button { cursor: pointer; }
 *::-webkit-scrollbar { display: none; }
 /* Scroll areas (drawn by the scrollbars action in ui.ts): ledges, thumb and the More chip. */
 .ledge {
-  position: fixed; z-index: 4; height: 7px; pointer-events: none; background: var(--shadow);
-  opacity: 0; transition: opacity .2s, transform .25s var(--bounce);
+  position: fixed; z-index: 4; height: 16px; pointer-events: none;
+  opacity: 0; transition: opacity .1s;
 }
-.ledge.up { border-top: var(--bw) solid var(--line); transform: translateY(-5px); }
-.ledge.down { border-bottom: var(--bw) solid var(--line); transform: translateY(calc(-100% + 5px)); }
-.ledge.up.on { opacity: 1; transform: none; }
-.ledge.down.on { opacity: 1; transform: translateY(-100%); }
+/* A hard line on the edge, with a shadow that fades out into the list. */
+.ledge.up { border-top: var(--bw) solid var(--line); background: linear-gradient(var(--shadow), transparent); }
+.ledge.down { border-bottom: var(--bw) solid var(--line); background: linear-gradient(transparent, var(--shadow)); transform: translateY(-100%); }
+.ledge.on { opacity: 1; }
 .knob {
-  position: fixed; z-index: 5; width: 12px; pointer-events: none;
-  background: var(--yellow); border: var(--bw) solid var(--line); border-radius: 6px; box-shadow: 2px 2px 0 var(--line);
-  opacity: 0; transition: opacity .25s;
+  position: fixed; z-index: 5; width: 7px; pointer-events: none;
+  background: var(--yellow); border: 2px solid var(--line); border-radius: 4px;
+  opacity: 0; transition: opacity .2s;
 }
 .knob.on { opacity: 1; }
 .more-chip {
@@ -187,8 +187,8 @@ h1, h2, h3, p { margin: 0; }
 /* Scrolling middle of a .fixed screen; padding keeps hard shadows from being clipped. */
 .scroll {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-  /* Extra room on the right keeps the scroll thumb clear of cards and their shadows. */
-  margin: 0 calc(-1 * var(--pad)); padding: 4px calc(var(--pad) + 10px) 12px var(--pad);
+  /* Same width as everything outside the list; the thumb sits in the side margin (see ui.ts). */
+  margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 12px;
   display: flex; flex-direction: column; gap: 16px;
 }
 

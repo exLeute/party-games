@@ -16,9 +16,9 @@ export default defineConfig({
         description: 'Alias, Charades, crosswords and more: word games to play together.',
         theme_color: '#1C1B19',
         background_color: '#1C1B19', // splash screen
-        // Android can't recolour its system bars per theme for installed web apps, so hide them like a game.
-        // iOS doesn't support fullscreen and falls back to standalone.
-        display: 'fullscreen',
+        // Standalone, not fullscreen: Android's fullscreen web apps came back from the app switcher with a
+        // black strip over the status bar. The status bar takes the page's theme-color (set in App.svelte).
+        display: 'standalone',
         orientation: 'portrait',
         start_url: '.',
         icons: [

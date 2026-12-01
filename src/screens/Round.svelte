@@ -146,6 +146,7 @@
   // Swipe the card (optional, in Settings): right for "got it", left for "skip".
   let dragX = $state(0)
   let dragging = $state(false)
+  let snap = $state(false) // springs back only when let go short of a swipe
   let flingX = 0 // where a swiped card was let go, so it flies on from there
   let startX = 0
   let pointer = -1
@@ -155,6 +156,7 @@
     pointer = e.pointerId
     startX = e.clientX
     dragging = true
+    snap = false
     ;(e.currentTarget as Element).setPointerCapture(pointer)
   }
   function move(e: PointerEvent) {
@@ -164,6 +166,7 @@
     if (!dragging || e.pointerId !== pointer) return
     dragging = false
     if (Math.abs(dragX) >= SWIPE) answer(dragX > 0, dragX)
+    else snap = true
     dragX = 0
   }
 
@@ -216,6 +219,8 @@
   {#if !unlimited}<div class="bar"><div class="fill" style="width: {(remaining / total) * 100}%"></div></div>{/if}
 
   <div class="stage" class:hidden={paused}>
+    <!-- Dragging moves this whole layer, so the streak flames stay attached to the card. -->
+    <div class="drag" class:snap style:transform={dragX ? `translateX(${dragX}px) rotate(${dragX / 18}deg)` : undefined}>
     {#if fire && phase === 'play'}
       <!-- Tips peek out from behind the card's top edge; the card paints over the rest. -->
       <div class="flames" style="--heat: {heat}" in:rise out:sink aria-hidden="true">
@@ -233,9 +238,8 @@
       {#key n}
         <!-- svelte-ignore a11y_no_static_element_interactions (swiping is an optional extra; the buttons below do the same) -->
         <div
-          class="box card" class:last={phase === 'last'} class:swipe={settings.swipe} class:dragging
+          class="box card" class:last={phase === 'last'} class:swipe={settings.swipe}
           class:will-got={dragX >= SWIPE} class:will-skip={dragX <= -SWIPE}
-          style:transform={dragX ? `translateX(${dragX}px) rotate(${dragX / 18}deg)` : undefined}
           onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}
           in:popIn out:toss={{ dir, x: flingX }}
         >
@@ -254,6 +258,7 @@
         {#key n}<span class="delta display" class:minus={delta < 0}>{delta > 0 ? `+${delta}` : '−1'}</span>{/key}
       {/if}
     {/if}
+    </div>
   </div>
 
   {#if phase === 'last'}
@@ -296,7 +301,9 @@
   .bar { height: 18px; border: var(--bw) solid var(--line); border-radius: 9px; overflow: hidden; background: var(--surface); flex: none; }
   .fill { height: 100%; background: var(--red); border-right: var(--bw) solid var(--line); }
   .stage { flex: 1; min-height: 180px; display: grid; margin: 8px 6px 10px 0; }
-  .stage > :global(*) { grid-area: 1 / 1; }
+  .stage > :global(*), .drag > :global(*) { grid-area: 1 / 1; }
+  .drag { display: grid; min-width: 0; min-height: 0; }
+  .drag.snap { transition: transform .25s var(--bounce); }
   /* Blur, not just dim, so nobody can peek at the word behind the pause dialog. */
   .stage { transition: filter .15s; }
   .stage.hidden { filter: blur(22px); }
@@ -305,8 +312,7 @@
     padding: 20px; text-align: center; box-shadow: 6px 6px 0 var(--line); min-width: 0;
   }
   .card { position: relative; z-index: 1; }
-  .card.swipe { touch-action: none; transition: transform .25s var(--bounce), box-shadow .15s; }
-  .card.dragging { transition: box-shadow .15s; }
+  .card.swipe { touch-action: none; transition: box-shadow .15s; }
   .card.will-got { box-shadow: 6px 6px 0 var(--green); }
   .card.will-skip { box-shadow: 6px 6px 0 var(--red); }
   .card.empty { background: var(--green); color: var(--ink); }

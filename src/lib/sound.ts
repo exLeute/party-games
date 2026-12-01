@@ -19,9 +19,22 @@ function output() {
   return out
 }
 
-// Sounds play only while the audio clock really runs. After the screen was off, Android wakes the audio
-// up a moment after the first tap; sounds asked for before that all fired at once, as one loud click.
-const ready = () => settings.sound && ctx?.state === 'running'
+// Some Android phones play the first sound after the speaker stream (re)starts much louder than usual.
+// So the stream never goes quiet while the app is open (an inaudible hum keeps it open), and after it
+// starts, effects wait a moment until it has settled. Sounds only play while the audio clock really runs.
+let settledAt = 0
+const ready = () => settings.sound && ctx?.state === 'running' && performance.now() >= settledAt
+
+function start(c: AudioContext) {
+  const hum = c.createOscillator()
+  const gain = c.createGain()
+  hum.frequency.value = 30 // below what phone speakers can play, and far below hearing at this level
+  gain.gain.value = 0.0003
+  hum.connect(gain).connect(c.destination)
+  hum.start()
+  c.onstatechange = () => { if (c.state === 'running') settledAt = performance.now() + 300 }
+  if (c.state === 'running') settledAt = performance.now() + 300
+}
 
 // Rest the audio while the app is hidden; the next tap wakes it (unlockAudio).
 document.addEventListener('visibilitychange', () => {
@@ -31,7 +44,7 @@ document.addEventListener('visibilitychange', () => {
 /** iOS only allows audio after a user gesture, so main.ts calls this on every tap. */
 export function unlockAudio() {
   try {
-    ctx ??= new AudioContext()
+    if (!ctx) start((ctx = new AudioContext()))
     if (ctx.state === 'suspended') void ctx.resume()
   } catch {
     /* no Web Audio: stay silent */
