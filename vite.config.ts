@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Party Games',
-        short_name: 'Party Games',
-        description: 'Alias, Charades and more: pass-the-phone party games.',
+        name: 'Word Games',
+        short_name: 'Word Games',
+        description: 'Alias, Charades, crosswords and more: word games to play together.',
         theme_color: '#161616',
         background_color: '#161616', // splash screen
         // Android can't recolour its system bars per theme for installed web apps, so hide them like a game.

@@ -1,7 +1,7 @@
 import { settings } from './store.svelte'
 
 const en = {
-  app: 'Party Games',
+  app: 'Word Games',
   tagline: 'Pass the phone, take turns.',
   choose: 'Choose a game',
   continue: 'Continue game',
@@ -157,7 +157,7 @@ const en = {
 }
 
 const uk: typeof en = {
-  app: 'Party Games',
+  app: 'Word Games',
   tagline: 'Передавайте телефон по колу.',
   choose: 'Обери гру',
   continue: 'Продовжити гру',
