@@ -228,7 +228,7 @@
   .tight .cell { margin: calc(var(--bw) / -2); border-width: var(--bw); border-radius: 0; font-size: calc(var(--cell) * .46); }
   .tight .cursor { transform: none; box-shadow: inset 0 0 0 3px var(--line); }
   .ok { background: var(--green); color: var(--ink); }
-  .word { background: #FFE08A; color: var(--ink); }
+  .word { background: var(--hl); color: var(--ink); }
   .cursor { background: var(--orange); color: var(--ink); transform: scale(1.06); z-index: 1; }
   /* A finished word jumps as a wave and each tile sends out a ring. */
   .hop { z-index: 2; animation: hop .45s var(--bounce) var(--d) both; }

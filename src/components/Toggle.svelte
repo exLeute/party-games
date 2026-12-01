@@ -25,7 +25,7 @@
   .track.on { background: var(--green); }
   .knob {
     position: absolute; top: 3px; left: 3px; width: 21px; height: 21px;
-    border: var(--bw) solid var(--ink); border-radius: 50%; background: #fff;
+    border: var(--bw) solid var(--ink); border-radius: 50%; background: var(--paper);
     transition: transform .28s var(--bounce);
   }
   .on .knob { transform: translateX(24px); }

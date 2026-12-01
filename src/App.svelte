@@ -82,7 +82,7 @@
     root.lang = settings.lang
     const dark = settings.theme === 'dark' || (settings.theme === 'auto' && sysDark)
     // While a popup is open the status bar takes the backdrop's dimmed colour (bg under 55% black).
-    const color = paused || askQuit ? (dark ? '#0A0A0A' : '#736C5A') : dark ? '#161616' : '#FFF1C9'
+    const color = paused || askQuit ? (dark ? '#0D0C0B' : '#736C5A') : dark ? '#1C1B19' : '#FFF1C9'
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
   })
 

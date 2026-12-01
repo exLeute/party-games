@@ -17,6 +17,8 @@
   --muted: #4A4A4A;
   --line: #111111;
   --ink: #111111; /* text on bright fills, same in both themes */
+  --paper: #FFFFFF; /* white chips on coloured cards: tags, icon tiles */
+  --hl: #FFE08A; /* the crossword word being typed */
   --yellow: #FFB800;
   --blue: #8DB8FF;
   --red: #FF5A36;
@@ -38,12 +40,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #161616; --surface: #242424; --text: #F5F5F5; --muted: #C4C4C4; --line: #F5F5F5; --red-text: #FF7A5C; --absent: #5C574B; --shadow: rgba(0, 0, 0, .55);
+    /* Soft Ink: the light theme's black outlines and hard shadows on charcoal, with toned-down accents. */
+    --bg: #1C1B19; --surface: #2A2825; --text: #EEE9DF; --muted: #A8A296; --line: #0B0B0A; --paper: #EEE9DF; --hl: #B9944A;
+    --yellow: #E3A72A; --blue: #7D9FD9; --red: #DE5A3E; --green: #3DB875; --pink: #D97DBA; --purple: #9C88D9; --orange: #E08A40;
+    --red-text: #F0806A; --absent: #3E3B36; --shadow: rgba(0, 0, 0, .55);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #161616; --surface: #242424; --text: #F5F5F5; --muted: #C4C4C4; --line: #F5F5F5; --red-text: #FF7A5C; --absent: #5C574B; --shadow: rgba(0, 0, 0, .55);
+  /* Soft Ink: the light theme's black outlines and hard shadows on charcoal, with toned-down accents. */
+    --bg: #1C1B19; --surface: #2A2825; --text: #EEE9DF; --muted: #A8A296; --line: #0B0B0A; --paper: #EEE9DF; --hl: #B9944A;
+    --yellow: #E3A72A; --blue: #7D9FD9; --red: #DE5A3E; --green: #3DB875; --pink: #D97DBA; --purple: #9C88D9; --orange: #E08A40;
+    --red-text: #F0806A; --absent: #3E3B36; --shadow: rgba(0, 0, 0, .55);
   color-scheme: dark;
 }
 
@@ -78,7 +86,7 @@ button { cursor: pointer; }
 *::-webkit-scrollbar { display: none; }
 .thumb {
   position: fixed; z-index: 40; width: 5px; border-radius: 3px;
-  background: var(--line); opacity: 0; pointer-events: none;
+  background: var(--text); opacity: 0; pointer-events: none;
   transition: opacity .25s;
 }
 
@@ -147,7 +155,7 @@ h1, h2, h3, p { margin: 0; }
 .tag {
   display: inline-block; padding: 4px 10px;
   border: 2px solid var(--ink); border-radius: 8px;
-  background: #FFFFFF; color: var(--ink);
+  background: var(--paper); color: var(--ink);
   font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
 }
 

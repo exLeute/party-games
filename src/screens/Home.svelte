@@ -68,7 +68,7 @@
   .card .row { width: 100%; }
   .icon-tile {
     flex: none; width: 44px; height: 44px; display: grid; place-items: center;
-    background: #fff; border: var(--bw) solid var(--ink); border-radius: 10px;
+    background: var(--paper); border: var(--bw) solid var(--ink); border-radius: 10px;
     animation: float 2.4s ease-in-out infinite;
   }
   .card:nth-of-type(even) .icon-tile { animation-delay: -1.2s; }
