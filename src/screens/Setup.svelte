@@ -106,6 +106,7 @@
       {#if !o.unlimited}<Stepper label={t('roundTime')} bind:value={o.roundSeconds} min={15} max={180} step={15} unit={t('sec')} />{/if}
       <Toggle label={t('unlimited')} hint={t('unlimitedHint')} bind:checked={o.unlimited} />
       {#if !hat}<Stepper label={t('target')} bind:value={o.targetScore} min={5} max={150} step={5} />{/if}
+      {#if id === 'letter'}<Stepper label={t('perTurn')} bind:value={o.perTurn} min={3} max={10} />{/if}
     </section>
 
     {#if hat}<p class="hint rise" style="--i: 2"><b>{t('randomThemes')}.</b> {t('randomHint')}</p>{/if}
@@ -133,8 +134,8 @@
 
     <section class="box sec rise" style="--i: 4">
       <h2 class="label">{t('rules')}</h2>
-      <Toggle label={t('skipPenalty')} bind:checked={o.skipPenalty} />
-      {#if !hat}
+      {#if id !== 'letter'}<Toggle label={t('skipPenalty')} bind:checked={o.skipPenalty} />{/if}
+      {#if !hat && id !== 'letter'}
         <Toggle label={t('lastWord')} hint={t('lastWordHint')} bind:checked={o.lastWord} />
         <Toggle label={t('equalTurns')} hint={t('equalTurnsHint')} bind:checked={o.equalTurns} />
       {/if}

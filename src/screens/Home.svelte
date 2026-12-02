@@ -9,6 +9,7 @@
   const games = [
     { id: 'alias', icon: 'bubble', color: 'var(--yellow)' },
     { id: 'charades', icon: 'person', color: 'var(--blue)' },
+    { id: 'letter', icon: 'letter', color: 'var(--purple)' },
     { id: 'hat', icon: 'hat', color: 'var(--red)' },
     { id: 'five', icon: 'tiles', color: 'var(--green)' },
     { id: 'cross', icon: 'crossword', color: 'var(--purple)' },

@@ -1,6 +1,6 @@
 // Pure game rules: no DOM, no storage. Covered by game.test.ts.
 
-export type GameId = 'alias' | 'charades' | 'hat'
+export type GameId = 'alias' | 'charades' | 'letter' | 'hat'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type DifficultyMode = Difficulty | 'roulette'
 export type WordData = Record<string, Partial<Record<Difficulty, string[]>>>
@@ -12,6 +12,7 @@ export interface Options {
   players?: string[][] // optional names per team; the explainer rotates through them
   roundSeconds: number
   unlimited?: boolean // no clock: the explainer ends the turn
+  perTurn?: number // One Letter: words to explain each turn
   targetScore: number
   difficulty: DifficultyMode
   themes: string[] // may include ADULT_THEME, which is off unless picked
@@ -101,11 +102,12 @@ export function defaultOptions(id: GameId, teamNames: string[]): Options {
     teams: teamNames.slice(0, 2),
     players: [[], []],
     roundSeconds: id === 'charades' ? 90 : 60,
-    targetScore: id === 'charades' ? 20 : 30,
+    targetScore: id === 'charades' || id === 'letter' ? 20 : 30,
     difficulty: 'medium',
     themes: themesFor(id),
     skipPenalty: id === 'alias',
     unlimited: false,
+    perTurn: 5,
     lastWord: id === 'alias',
     equalTurns: true,
   }
@@ -121,6 +123,13 @@ export function pool(data: WordData, o: Pick<Options, 'difficulty' | 'themes'>):
       for (const w of data[theme]?.[d] ?? [])
         if (!seen.has(w)) { seen.add(w); out.push({ w, d, theme }) }
   return out
+}
+
+/** One Letter: starting letters with plenty of everyday words, so explaining stays possible. */
+export const LETTERS: Record<string, string> = { en: 'abcdfghlmnoprstw', uk: 'абвгдзклмнопрсту' }
+export function pickLetter(lang: string, prev: string | null, rnd = Math.random): string {
+  const ls = [...LETTERS[lang]].filter((l) => l !== prev)
+  return ls[Math.floor(rnd() * ls.length)]
 }
 
 export function shuffle<T>(a: T[], rnd = Math.random): T[] {

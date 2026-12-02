@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyTurn, buildDeck, defaultOptions, draw, drawHat, explainer, guessers, longestStreak, newGame, pool, roundPoints, winner, type Played, type WordData } from './game'
+import { applyTurn, buildDeck, defaultOptions, draw, drawHat, explainer, LETTERS, pickLetter, guessers, longestStreak, newGame, pool, roundPoints, winner, type Played, type WordData } from './game'
 
 const data: WordData = {
   animals: { easy: ['cat', 'dog'], medium: ['otter'], hard: ['axolotl'] },
@@ -113,5 +113,19 @@ describe('hat', () => {
     let g = start()
     g = applyTurn(g, [{ word: W('a'), got: true, ms: 1500 }, { word: W('b'), got: true, ms: 900 }, { word: W('c'), got: false }], null, null)
     expect(g.stats!.people!['0:A']).toEqual({ who: 'A', team: 0, got: 2, skip: 1, time: 2400, fast: 900 })
+  })
+})
+
+describe('one letter', () => {
+  it('never repeats the previous letter and stays in the list', () => {
+    for (const lang of ['en', 'uk']) {
+      let prev: string | null = null
+      for (let i = 0; i < 50; i++) {
+        const l = pickLetter(lang, prev)
+        expect(LETTERS[lang]).toContain(l)
+        expect(l).not.toBe(prev)
+        prev = l
+      }
+    }
   })
 })

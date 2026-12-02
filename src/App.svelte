@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
   import { registerSW } from 'virtual:pwa-register'
   import GameMenu from './components/GameMenu.svelte'
-  import { applyTurn, buildDeck, draw, drawHat, newGame, pool, shuffle, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
+  import { applyTurn, buildDeck, draw, drawHat, newGame, pickLetter, pool, shuffle, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
   import { t } from './lib/i18n'
   import { load, markSeen, save, seenWords, settings } from './lib/store.svelte'
   import { screenIn, scrollbars, TEAM_COLORS } from './lib/ui'
@@ -10,6 +10,7 @@
   import FiveLetters from './screens/FiveLetters.svelte'
   import Fill from './screens/Fill.svelte'
   import Home from './screens/Home.svelte'
+  import LetterRound from './screens/LetterRound.svelte'
   import WordSnake from './screens/WordSnake.svelte'
   import Review from './screens/Review.svelte'
   import Round from './screens/Round.svelte'
@@ -56,6 +57,14 @@
     const have = new Set(h.words.map((x) => key(x.w)))
     h.words.push(...shuffle(words.filter((x) => !have.has(key(x.w)))).slice(0, n))
   }
+  // One Letter: the words and the letter for the coming turn, dealt when the turn starts.
+  let deal = $state<{ words: Word[]; letter: string } | null>(null)
+  function startRound() {
+    if (game?.id === 'letter')
+      deal = { words: Array.from({ length: game.o.perTurn ?? 5 }, () => draw(game!, words)), letter: pickLetter(settings.lang, deal?.letter ?? null) }
+    screen = 'round'
+  }
+
   function startHat() {
     const h = game!.hat!
     h.left = shuffle(h.words)
@@ -176,7 +185,9 @@
     {:else if game?.hat && screen === 'fill'}
       <Fill count={game.hat.words.length} min={Math.max(4, game.o.teams.length * 2)} onAdd={addToHat} onRandom={randomToHat} onStart={startHat} onQuit={() => (askQuit = true)} />
     {:else if game && screen === 'turn'}
-      <Turn {game} onStart={() => (screen = 'round')} onQuit={() => (askQuit = true)} />
+      <Turn {game} onStart={startRound} onQuit={() => (askQuit = true)} />
+    {:else if game && deal && game.id === 'letter' && screen === 'round'}
+      <LetterRound {game} words={deal.words} letter={deal.letter} bind:paused onEnd={endRound} onQuit={quit} />
     {:else if game && screen === 'round'}
       <Round {game} drawWord={(p) => (game!.hat ? drawHat(game!, p) : draw(game!, words))} bind:paused onEnd={endRound} onQuit={quit} />
     {:else if game && screen === 'review'}
