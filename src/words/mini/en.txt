@@ -10,12 +10,12 @@ air: What we breathe
 all: Every single one
 and: Joins two words
 any: Even one
-ape: Big monkey
+ape: Gorilla or chimp
 arm: Limb with an elbow
 art: Paintings and sculpture
 ash: Left after a fire
 ask: Put a question
-ate: Had dinner, past tense
+ate: Had a meal
 awe: Wonder mixed with fear
 axe: Chops wood
 bad: Not good
@@ -23,7 +23,7 @@ bag: You carry things in it
 ban: Forbid
 bar: Place to get a drink
 bat: Flying mammal or cricket tool
-bay: Small part of the sea in a coast
+bay: Curved stretch of coast
 bed: You sleep in it
 bee: Makes honey
 beg: Ask very humbly
@@ -58,7 +58,7 @@ dam: Beavers build one
 day: Not night
 den: Animal's home
 dew: Morning drops on grass
-did: Made, done, past of do
+did: Past of do
 die: One of a pair of dice
 dig: Use a spade
 dim: Not bright
@@ -67,7 +67,7 @@ dog: Says woof
 dot: Small round mark
 dry: Not wet
 due: Owed or expected
-dug: Used a spade, past tense
+dug: Used a spade
 dye: Colours hair or cloth
 ear: You hear with it
 eat: Have a meal
@@ -108,14 +108,14 @@ gun: Fires bullets
 gut: Belly
 guy: Man, informally
 gym: Place to work out
-had: Owned, past tense
+had: Owned
 ham: Pig meat
 has: Owns
 hat: Worn on the head
 hay: Dried grass for horses
 hen: Female chicken
 her: Not his
-hid: Played hide and seek, past tense
+hid: Kept out of sight
 him: Not her
 hip: Joint above the leg
 his: Belongs to him
@@ -180,7 +180,7 @@ net: Catches fish
 new: Not old
 nod: Say yes with your head
 nor: Neither's partner
-not: Opposite of yes
+not: Word that makes a negative
 now: At this moment
 nun: Woman of the church
 nut: Squirrels love it
@@ -219,7 +219,7 @@ pup: Baby dog
 put: Place
 rag: Old cloth
 ram: Male sheep
-ran: Moved fast, past tense
+ran: Moved fast on foot
 rap: Spoken music style
 rat: Big rodent
 raw: Not cooked
@@ -791,7 +791,7 @@ seat: Chair
 seed: Grows into a plant
 seek: Look for
 seem: Appear
-self: You
+self: Who you are inside
 sell: Not buy
 send: Post
 ship: Big boat
@@ -816,7 +816,7 @@ sock: Foot warmer
 sofa: Couch
 soft: Not hard
 soil: Earth
-sold: Was bought
+sold: Traded for money
 song: Tune
 soon: In a moment
 sort: Kind
@@ -829,7 +829,7 @@ star: Twinkles at night
 stay: Remain
 stem: Flower stalk
 step: Stair
-stew: Slow cooked meal
+stew: Slow-cooked meal
 stop: Halt
 suit: Jacket and trousers
 swan: White water bird
@@ -860,7 +860,7 @@ tidy: Neat
 tile: Floor square
 time: Clock shows it
 tiny: Very small
-tire: Get sleepy
+tire: Grow weary
 toad: Warty frog
 toll: Road fee
 tone: Sound quality
@@ -883,7 +883,7 @@ ugly: Not pretty
 unit: One
 upon: On
 used: Not new
-user: Uses the app
+user: Person at the keyboard
 vase: Holds flowers
 vast: Huge
 verb: Action word
@@ -994,7 +994,7 @@ blend: Mix
 bless: Wish well
 blind: Can't see
 block: Cube of wood
-blond: Fair haired
+blond: Fair-haired
 blood: Red in your veins
 bloom: Flower
 board: Plank
@@ -1203,7 +1203,7 @@ jumbo: Huge
 kayak: One-person boat
 knife: Cuts food
 knock: Tap on a door
-koala: Australian tree bear
+koala: Sleepy eucalyptus eater
 label: Tag
 large: Big
 laser: Strong beam of light

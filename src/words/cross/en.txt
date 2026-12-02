@@ -67,7 +67,7 @@ snow: Cold white flakes
 rain: Water falling from clouds
 winter: Coldest season
 summer: Season of holidays and heat
-rainbow: Seven colors after the rain
+rainbow: Seven colours after the rain
 star: Twinkles in the night sky
 ocean: Huge salty water
 beach: Sand by the sea
@@ -720,7 +720,7 @@ ninja: Silent Japanese spy in black
 cathedral: Big church with a bishop
 monastery: Home of monks
 beacon: Warning light on a hill
-fortress: Strongly defended stronghold
+fortress: Heavily defended castle
 chimney: Smoke goes up it
 balcony: Platform outside an upstairs window
 corridor: Long hallway
