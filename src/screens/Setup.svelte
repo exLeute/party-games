@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from '../components/Icon.svelte'
+  import Modal from '../components/Modal.svelte'
   import Stepper from '../components/Stepper.svelte'
   import Toggle from '../components/Toggle.svelte'
   import { ADULT_THEME, defaultOptions, isAdult, pool, themesFor, type DifficultyMode, type GameId, type Options } from '../lib/game'
@@ -12,6 +13,7 @@
   let { id, onBack, onStart }: { id: GameId; onBack: () => void; onStart: (o: Options) => void } = $props()
 
   const allThemes = themesFor(id)
+  let help = $state(false)
   const saved = load<Options & { adult?: boolean }>(`opts2-${id}`, defaultOptions(id, teamNames()))
   let o = $state<Options>({
     ...saved,
@@ -64,7 +66,8 @@
 <main class="screen fixed">
   <header class="row">
     <button type="button" class="btn icon" aria-label={t('back')} onclick={onBack}><Icon name="back" /></button>
-    <h1 class="h1 grow ellipsis">{t(id)}</h1>
+    <h1 class="h1 grow ellipsis title">{t(id)}</h1>
+    <button type="button" class="btn icon" aria-label={t('howTo')} onclick={() => (help = true)}><Icon name="help" /></button>
   </header>
 
   <div class="scroll">
@@ -132,6 +135,8 @@
       </div>
     </section>
 
+    <!-- One Letter has no rule switches, so no empty box for it. -->
+    {#if id !== 'letter'}
     <section class="box sec rise" style="--i: 4">
       <h2 class="label">{t('rules')}</h2>
       {#if id !== 'letter'}<Toggle label={t('skipPenalty')} bind:checked={o.skipPenalty} />{/if}
@@ -140,6 +145,7 @@
         <Toggle label={t('equalTurns')} hint={t('equalTurnsHint')} bind:checked={o.equalTurns} />
       {/if}
     </section>
+    {/if}
   </div>
 
   <footer class="foot">
@@ -148,7 +154,24 @@
   </footer>
 </main>
 
+{#if help}
+  <Modal title={t('howTo')}>
+    <ol class="how">
+      {#each t(`how_${id}` as Key).split('\n') as step, i (i)}<li><span class="num">{i + 1}</span>{step}</li>{/each}
+    </ol>
+    <button type="button" class="btn big wide go" onclick={() => (help = false)}>{t('okay')}</button>
+  </Modal>
+{/if}
+
 <style>
+  .title { text-align: center; font-size: clamp(17px, 5.4vw, 24px); }
+  .how { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 15px; font-weight: 700; line-height: 1.35; }
+  .how li { display: flex; gap: 10px; align-items: flex-start; }
+  .num {
+    flex: none; width: 26px; height: 26px; display: grid; place-items: center; margin-top: -2px;
+    background: var(--yellow); color: var(--ink); border: 2px solid var(--line); border-radius: 8px;
+    font-family: var(--display); font-size: 13px; font-weight: 800;
+  }
   .sec { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   /* Deliberately quiet: a small text button, so it is there when needed but never in the way. */
   .reset {

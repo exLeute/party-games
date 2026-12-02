@@ -154,7 +154,7 @@ h1, h2, h3, p { margin: 0; }
 .btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--line); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn.icon { padding: 0; width: 44px; box-shadow: 3px 3px 0 var(--line); }
-.btn.icon:active { transform: translate(3px, 3px); }
+.btn.icon:active:not(:disabled) { transform: translate(3px, 3px); }
 .btn.big { min-height: 60px; font-size: clamp(15px, 4.6vw, 17px); border-radius: 14px; }
 .btn.huge { min-height: 68px; font-family: var(--display); font-size: clamp(15px, 5vw, 20px); border-radius: 16px; box-shadow: 6px 6px 0 var(--line); }
 .btn.huge:active:not(:disabled) { transform: translate(6px, 6px); }
@@ -168,10 +168,12 @@ h1, h2, h3, p { margin: 0; }
   border: var(--bw) solid var(--line); border-radius: 10px;
   background: var(--surface); color: var(--text);
   font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
-  transition: transform .15s var(--bounce), background-color .12s, box-shadow .12s;
+  transition: transform .08s, background-color .12s, box-shadow .08s;
 }
 .chip[aria-pressed='true'] { background: var(--yellow); color: var(--ink); box-shadow: 3px 3px 0 var(--line); transform: translate(-1px, -1px); }
-.chip:active { transform: scale(.92); }
+/* Same push as the buttons: the block sinks into its shadow while held. */
+.chip:active:not(:disabled) { transform: translate(1px, 1px); }
+.chip[aria-pressed='true']:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--line); }
 
 .tag {
   display: inline-block; padding: 4px 10px;
@@ -200,8 +202,9 @@ h1, h2, h3, p { margin: 0; }
 @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
 @keyframes pulse { 0% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
-.pop { animation: pop-in .32s var(--bounce) both; }
-.rise { animation: rise-in .34s var(--bounce) both; animation-delay: calc(var(--i, 0) * 55ms); }
+/* backwards, not both: a finished entrance must let go of transform, or the press effect below can't move the block. */
+.pop { animation: pop-in .32s var(--bounce) backwards; }
+.rise { animation: rise-in .34s var(--bounce) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
 .bump { display: inline-block; animation: bump .32s var(--bounce); }
 .wiggle:active { animation: wiggle .25s; }
 

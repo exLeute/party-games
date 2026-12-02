@@ -18,6 +18,6 @@
     position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
     padding: var(--pad); background: rgba(0, 0, 0, .55);
   }
-  .dialog { width: 100%; min-width: 0; max-width: 400px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .dialog { width: 100%; min-width: 0; max-width: 400px; max-height: calc(100dvh - 2 * var(--pad)); overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
   .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
 </style>
