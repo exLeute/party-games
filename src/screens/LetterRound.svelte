@@ -5,6 +5,7 @@
   import { explainer, wordPoints, type GameState, type Played, type Word } from '../lib/game'
   import { t } from '../lib/i18n'
   import { sfx } from '../lib/sound'
+  import { fade } from 'svelte/transition'
   import { popIn } from '../lib/ui'
 
   // One Letter: a set of words on screen at once, explained using only words that start with `letter`.
@@ -61,11 +62,37 @@
     return () => untrack(() => { cancelAnimationFrame(frame); elapsed = performance.now() - base })
   })
 
+  // A fresh hand-drawn scribble every time a word is crossed out: a wobbly stroke through each line of text,
+  // then a quick one back on the last line. Measured in pixels, so wrapped words get a pass per line.
+  // shortcut: drawn for the layout at the moment of the tap; a rotation mid-turn leaves it slightly off.
+  let scribbles = $state(words.map(() => ({ d: '', w: 0, h: 0 })))
+  const r = (a: number, b: number) => a + Math.random() * (b - a)
+  const f = (n: number) => n.toFixed(1)
+  function scribble(txt: Element) {
+    const box = txt.getBoundingClientRect()
+    const range = document.createRange()
+    range.selectNodeContents(txt)
+    const lines = [...range.getClientRects()].filter((l) => l.width > 1)
+    let d = ''
+    for (const [k, l] of lines.entries()) {
+      const x0 = l.left - box.left - r(2, 6), x1 = l.right - box.left + r(2, 6), y = l.top - box.top + l.height * r(.48, .58)
+      const a = l.height * .14, mid = r(.4, .6)
+      d += `M${f(x0)} ${f(y + r(-a, a))} Q${f(x0 + (x1 - x0) * mid / 2)} ${f(y + r(-a, a) * 1.6)} ${f(x0 + (x1 - x0) * mid)} ${f(y + r(-a, a))} T${f(x1)} ${f(y + r(-a, a))} `
+      if (k === lines.length - 1) d += `Q${f(x0 + (x1 - x0) * r(.55, .8))} ${f(y + r(-2.2 * a, 2.2 * a))} ${f(x0 + (x1 - x0) * r(.05, .35))} ${f(y + r(-1.5 * a, 1.5 * a))}`
+    }
+    return { d, w: box.width, h: box.height }
+  }
+
+  // Tap the letter to blur every word: the clock keeps going and the phone can go face down.
+  let veiled = $state(false)
+
   const played = (): Played[] => words.map((w, i) => ({ word: $state.snapshot(w), got: got[i], ms: got[i] ? Math.round(ms[i]) : undefined }))
 
-  function toggle(i: number) {
+  function toggle(i: number, row: HTMLElement) {
     if (phase !== 'play' || paused) return
+    if (veiled) { veiled = false; sfx.tap(); return } // the first tap on a hidden list just shows it again
     got[i] = !got[i]
+    if (got[i]) scribbles[i] = scribble(row.querySelector('.txt')!)
     if (got[i]) {
       ms[i] = elapsed - lastAt
       lastAt = elapsed
@@ -80,6 +107,7 @@
     if (phase !== 'play') return
     cancelAnimationFrame(frame)
     phase = 'done'
+    veiled = false
     if (why === 'all') sfx.fire()
     else { sfx.timeUp(); shake = why === 'time' }
     // Let the last strike-through and the buzzer land before leaving.
@@ -132,30 +160,38 @@
   {#if phase === 'count'}
     {#key count}<div class="count display" in:popIn>{count}</div>{/key}
   {:else}
-    <section class="box letterbox" class:done={guessed === words.length} in:popIn>
+    <button type="button" class="box letterbox" class:done={guessed === words.length} aria-pressed={veiled} disabled={phase !== 'play'}
+      onclick={() => { veiled = !veiled; sfx.tap() }} in:popIn>
       <span class="tile display">{letter}</span>
-      <div class="col">
+      <span class="col">
         <span class="rule">{t('onlyLetter')}</span>
-        {#key guessed}<span class="label progress bump">{guessed === words.length ? t('allGuessed') : t('guessedOf', { g: guessed, n: words.length })}</span>{/key}
-      </div>
-    </section>
+        {#key veiled ? -1 : guessed}<span class="label progress bump">{veiled ? t('wordsHidden') : guessed === words.length ? t('allGuessed') : t('guessedOf', { g: guessed, n: words.length })}</span>{/key}
+      </span>
+      {#if phase === 'play'}<span class="eye"><Icon name={veiled ? 'eye' : 'eyeOff'} size={20} stroke={2.6} /></span>{/if}
+    </button>
   {/if}
 
   <!-- Always present (empty during the countdown) so the screen's scroll styling finds it. -->
   <div class="scroll list" class:hidden={paused}>
     {#if phase !== 'count'}
       {#each words as w, i (i)}
-        <button type="button" class="box item rise" class:got={got[i]} style="--i: {i}" data-quiet aria-pressed={got[i]} disabled={phase !== 'play'} onclick={() => toggle(i)}>
+        <button type="button" class="box item rise" class:got={got[i]} class:veiled style="--i: {i}" data-quiet aria-pressed={got[i]} disabled={phase !== 'play'} onclick={(e) => toggle(i, e.currentTarget)}>
           <span class="mark">
             {#if got[i]}<span class="pop" style="display: grid"><Icon name="check" size={18} stroke={3.4} /></span>{:else}{i + 1}{/if}
           </span>
-          <span class="word display"><span class="w">{w.w}<span class="strike" aria-hidden="true"></span></span></span>
+          <span class="word display"><span class="w"><span class="txt">{w.w}</span>
+            {#if got[i]}
+              <svg class="strike" width={scribbles[i].w} height={scribbles[i].h} aria-hidden="true" out:fade={{ duration: 150 }}>
+                <path class="under" d={scribbles[i].d} pathLength="1" /><path class="ink" d={scribbles[i].d} pathLength="1" />
+              </svg>
+            {/if}
+          </span></span>
           {#if roulette}<span class="pts">+{wordPoints(w, game.o)}</span>{/if}
         </button>
       {/each}
     {/if}
   </div>
-  <p class="hint muted">{phase === 'count' ? '' : t('tapWhenGuessed')}</p>
+  <p class="hint muted">{phase === 'count' ? '' : veiled ? t('tapToShow') : guessed ? t('tapToHide') : t('tapWhenGuessed')}</p>
 </main>
 
 {#if paused}
@@ -187,13 +223,15 @@
   .count { flex: 1; display: grid; place-items: center; font-size: 120px; color: var(--text); text-shadow: 6px 6px 0 var(--yellow); }
 
   /* The letter: a big tile like a Five Letters square, with the rule next to it. */
-  .letterbox { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: var(--purple); color: var(--ink); box-shadow: 5px 5px 0 var(--line); }
+  .letterbox { width: 100%; text-align: left; font: inherit; display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: var(--purple); color: var(--ink); box-shadow: 5px 5px 0 var(--line); }
   .letterbox.done { background: var(--green); transition: background-color .3s; }
   .tile {
     flex: none; width: 64px; height: 64px; display: grid; place-items: center;
     background: var(--paper); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink);
     font-size: 38px; text-transform: uppercase; animation: wiggle .45s .3s ease-in-out 2;
   }
+  .eye { flex: none; margin-left: auto; display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); }
+  .letterbox:active:not(:disabled) { translate: 3px 3px; box-shadow: 2px 2px 0 var(--line); }
   .col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .rule { font-size: 15px; font-weight: 800; line-height: 1.25; }
   .progress { color: var(--ink); opacity: .75; }
@@ -215,17 +253,22 @@
   }
   .word { flex: 1; min-width: 0; font-size: clamp(17px, 5.2vw, 21px); line-height: 1.15; overflow-wrap: anywhere; transition: color .2s; }
   .w { position: relative; display: inline-block; max-width: 100%; }
-  /* A thick marker line drawn across the word (only as wide as the text) when it is guessed. */
-  .strike {
-    position: absolute; left: -4px; right: -4px; top: 50%; height: 4px; margin-top: -2px;
-    background: var(--line); border-radius: 2px; transform: scaleX(0) rotate(-2deg); transform-origin: left center;
-    transition: transform .28s cubic-bezier(.6, 0, .3, 1);
+  /* The scribble sits over the word (only as wide as the text) and draws itself in, outlined like the app's blocks. */
+  .strike { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .strike path {
+    fill: none; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw .42s cubic-bezier(.55, 0, .25, 1) forwards;
   }
+  .strike .under { stroke: var(--line); stroke-width: 8px; }
+  .strike .ink { stroke: var(--red); stroke-width: 4px; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  /* Hidden words: only the text blurs, the rows and their marks stay put. */
+  .txt { display: inline-block; transition: filter .2s; }
+  .veiled .txt { filter: blur(9px); }
   .pts { flex: none; font-size: 13px; font-weight: 800; color: var(--muted); }
   .got { background: var(--bg); box-shadow: 2px 2px 0 var(--line); translate: 2px 2px; }
   .got .mark { background: var(--green); }
   .got .word { color: var(--muted); }
-  .got .strike { transform: scaleX(1) rotate(-2deg); background: var(--muted); }
   .hint { min-height: 18px; text-align: center; font-size: 13px; font-weight: 800; }
   .shake { animation: shake .45s cubic-bezier(.36, .07, .19, .97); }
   @keyframes shake {

@@ -101,6 +101,7 @@
   })
 
   function next() {
+    veiled = false
     word = drawWord($state.snapshot(played))
     shownAt = elapsed
     n++
@@ -151,21 +152,29 @@
   let startX = 0
   let pointer = -1
   const SWIPE = 80
+  // A short tap on the card (no drag) blurs the word, so the clock runs but nobody can read it.
+  let veiled = $state(false)
+  let moved = false
   function down(e: PointerEvent) {
-    if (!settings.swipe || phase !== 'play' || paused) return
+    if ((phase !== 'play' && phase !== 'last') || paused) return
     pointer = e.pointerId
     startX = e.clientX
+    moved = false
     dragging = true
     snap = false
     ;(e.currentTarget as Element).setPointerCapture(pointer)
   }
   function move(e: PointerEvent) {
-    if (dragging && e.pointerId === pointer) dragX = e.clientX - startX
+    if (!dragging || e.pointerId !== pointer) return
+    const dx = e.clientX - startX
+    if (Math.abs(dx) > 8) moved = true
+    if (settings.swipe && phase === 'play') dragX = dx
   }
   function up(e: PointerEvent) {
     if (!dragging || e.pointerId !== pointer) return
     dragging = false
-    if (Math.abs(dragX) >= SWIPE) answer(dragX > 0, dragX)
+    if (e.type === 'pointerup' && !moved) veiled = !veiled
+    else if (Math.abs(dragX) >= SWIPE) answer(dragX > 0, dragX)
     else snap = true
     dragX = 0
   }
@@ -221,28 +230,30 @@
   <div class="stage" class:hidden={paused}>
     <!-- Dragging moves this whole layer, so the streak flames stay attached to the card. -->
     <div class="drag" class:snap style:transform={dragX ? `translateX(${dragX}px) rotate(${dragX / 18}deg)` : undefined}>
-    {#if fire && phase === 'play'}
-      <!-- Tips peek out from behind the card's top edge; the card paints over the rest. -->
-      <div class="flames" style="--heat: {heat}" in:rise out:sink aria-hidden="true">
-        {#each FLAMES as f, i}
-          <svg class="layer l{i}" viewBox="0 0 400 200" preserveAspectRatio="none"><path d={f.d} fill={f.fill} /></svg>
-        {/each}
-        {#each [20, 55, 82] as x, i}<span class="ember" style="left: {x}%; --i: {i}"></span>{/each}
-      </div>
-    {/if}
     {#if phase === 'count'}
       {#key count}<div class="count display" in:popIn>{count}</div>{/key}
     {:else if empty}
       <div class="box card empty" in:popIn><span class="hat-ico"><Icon name="hat" size={44} stroke={2.4} /></span><span class="display word">{t('hatEmpty')}</span></div>
     {:else if word}
       {#key n}
-        <!-- svelte-ignore a11y_no_static_element_interactions (swiping is an optional extra; the buttons below do the same) -->
+        <!-- One layer per card: the streak flames pop in, sit and fly off together with their card. -->
+        <div class="cardwrap" in:popIn out:toss={{ dir, x: flingX }}>
+        {#if fire && phase === 'play'}
+          <!-- Tips peek out from behind the card's top edge; the card paints over the rest. -->
+          <div class="flames" style="--heat: {heat}" in:rise out:sink aria-hidden="true">
+            {#each FLAMES as f, i}
+              <svg class="layer l{i}" viewBox="0 0 400 200" preserveAspectRatio="none"><path d={f.d} fill={f.fill} /></svg>
+            {/each}
+            {#each [20, 55, 82] as x, i}<span class="ember" style="left: {x}%; --i: {i}"></span>{/each}
+          </div>
+        {/if}
+        <!-- svelte-ignore a11y_no_static_element_interactions (tapping and swiping are extras; the buttons below do the same) -->
         <div
           class="box card" class:last={phase === 'last'} class:swipe={settings.swipe}
-          class:will-got={dragX >= SWIPE} class:will-skip={dragX <= -SWIPE}
+          class:will-got={dragX >= SWIPE} class:will-skip={dragX <= -SWIPE} class:veiled
           onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}
-          in:popIn out:toss={{ dir, x: flingX }}
         >
+          {#if veiled}<span class="veil pop"><Icon name="eyeOff" size={16} stroke={2.6} />{t('tapToShow')}</span>{/if}
           {#if phase === 'last'}
             <span class="tag pop">{t('lastWordTitle')}</span>
           {:else if fire}
@@ -252,6 +263,7 @@
           {/if}
           <span class="display word" class:long={word.w.length > 11}>{word.w}</span>
           <span class="muted hint">{phase === 'last' ? t('lastWordSub') : game.hat ? t(`rule${stage}` as Key) : t(game.id === 'alias' ? 'aliasDesc' : 'charadesDesc')}</span>
+        </div>
         </div>
       {/key}
       {#if delta}
@@ -301,7 +313,8 @@
   .bar { height: 18px; border: var(--bw) solid var(--line); border-radius: 9px; overflow: hidden; background: var(--surface); flex: none; }
   .fill { height: 100%; background: var(--red); border-right: var(--bw) solid var(--line); }
   .stage { flex: 1; min-height: 180px; display: grid; margin: 8px 6px 10px 0; }
-  .stage > :global(*), .drag > :global(*) { grid-area: 1 / 1; }
+  .stage > :global(*), .drag > :global(*), .cardwrap > :global(*) { grid-area: 1 / 1; }
+  .cardwrap { display: grid; min-width: 0; min-height: 0; }
   .drag { display: grid; min-width: 0; min-height: 0; }
   .drag.snap { transition: transform .25s var(--bounce); }
   /* Blur, not just dim, so nobody can peek at the word behind the pause dialog. */
@@ -312,7 +325,17 @@
     padding: 20px; text-align: center; box-shadow: 6px 6px 0 var(--line); min-width: 0;
   }
   .card { position: relative; z-index: 1; }
-  .card.swipe { touch-action: none; transition: box-shadow .15s; }
+  .card { touch-action: pan-y; transition: box-shadow .15s; }
+  .card.swipe { touch-action: none; }
+  /* Tapped away: only the word, its tag and the hint blur; the card itself stays put. */
+  .card .tag, .card .word, .card .hint { transition: filter .18s; }
+  .veiled .tag, .veiled .word, .veiled .hint { filter: blur(12px); }
+  .veil {
+    position: absolute; z-index: 2; top: 14px; left: 50%; translate: -50% 0;
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: 8px;
+    font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  }
   .card.will-got { box-shadow: 6px 6px 0 var(--green); }
   .card.will-skip { box-shadow: 6px 6px 0 var(--red); }
   .card.empty { background: var(--green); color: var(--ink); }
