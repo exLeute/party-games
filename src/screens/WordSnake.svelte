@@ -140,13 +140,14 @@
   <header class="row">
     <button type="button" class="btn icon" aria-label={t('back')} onclick={onBack}><Icon name="back" /></button>
     <h1 class="h1 title grow ellipsis">{t('snake')}</h1>
-    <button type="button" class="btn yellow hint" aria-label={t('hint')} disabled={done} onclick={hint}><Icon name="bulb" size={18} /><span class="hint-text">{t('hint')}</span></button>
+    <button type="button" class="btn icon" aria-label={t('howTo')} onclick={() => (help = true)}><Icon name="help" /></button>
   </header>
 
   <div class="row chips">
     {#key found.length}<span class="tag chipish" class:bump={found.length > 0}>{t('wordsOf', { n: found.length, total: s.words.length })}</span>{/key}
     <LevelPicker {level} onPick={(l) => { level = l; save('snake-level', l); fresh() }} />
-    <button type="button" class="tag chipish sq" aria-label={t('howTo')} onclick={() => (help = true)}><Icon name="help" size={18} /></button>
+    <!-- Flat on purpose: the hint is a small helper, How to play is the header button. -->
+    <button type="button" class="tag chipish sq bulb" aria-label={t('hint')} disabled={done} onclick={hint}><Icon name="bulb" size={18} /></button>
   </div>
 
   <div class="wrap">
@@ -212,11 +213,11 @@
 {/if}
 
 <style>
-  /* Narrow phones: the bulb alone, so the title is not cut off. */
-  @media (max-width: 359px) { .hint-text { display: none; } }
   .title { font-size: clamp(17px, 5.4vw, 24px); }
-  .hint { padding: 0 12px; gap: 6px; font-size: 13px; box-shadow: 3px 3px 0 var(--line); }
   .chips { gap: 8px; }
+  .bulb { background: var(--yellow); color: var(--ink); }
+  .bulb:disabled { opacity: .45; }
+  .bulb:active:not(:disabled) { transform: scale(.92); }
   .chipish { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; font-size: 13px; }
   .chips .chipish:first-child { margin-right: auto; }
   .sq { width: 34px; padding: 0; justify-content: center; font-family: inherit; cursor: pointer; }
