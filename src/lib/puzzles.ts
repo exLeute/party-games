@@ -1,4 +1,5 @@
 // Five Letters and Crossword: pure logic, no UI.
+import { SHAPES } from './shapes'
 import type { Lang } from './store.svelte'
 
 /** On-screen keyboard rows. Every letter used in the word files must be on here (tested). */
@@ -230,51 +231,116 @@ export function buildSnake(clues: Clue[], { rows = 7, cols = 6, rand = Math.rand
   }
 }
 
-// Mini crossword: a 5×5 tight grid where every row and every column is a word.
-// '#' is a black square: a staircase in two corners. Fuller grids need a far bigger word list to fill.
-const MINI = ['##...', '#....', '.....', '....#', '...##']
+// Mini crossword: a small, tightly packed grid in a different shape every game, 4 to 7 cells a side,
+// with black squares at the edges or in the middle. The shapes (shapes.ts) were picked offline from every
+// legal shape: only the ones both word lists fill quickly made the cut.
+// Every run of white cells is a 3–5 letter word, or a single cell that the other direction covers.
+type Slot = { r: number; c: number; down: boolean; len: number }
+const STAIRS = ['##...', '#....', '.....', '....#', '...##']
+
+/** The across and down words of a shape ('#' black, '.' white), or null if it breaks the rules above. */
+export function slotsOf(shape: string[]): Slot[] | null {
+  const R = shape.length, C = shape[0].length
+  const white = (r: number, c: number) => r >= 0 && c >= 0 && r < R && c < C && shape[r][c] === '.'
+  const slots: Slot[] = []
+  const inWord = new Set<string>()
+  let unchecked = 0
+  for (const down of [false, true])
+    for (let i = 0; i < (down ? C : R); i++)
+      for (let k = 0; k < (down ? R : C); ) {
+        const [r, c] = down ? [k, i] : [i, k]
+        if (!white(r, c)) { k++; continue }
+        let len = 0
+        while (down ? white(r + len, c) : white(r, c + len)) len++
+        if (len === 2 || len > 5) return null
+        if (len >= 3) {
+          slots.push({ r, c, down, len })
+          for (let j = 0; j < len; j++) inWord.add(down ? `${r + j},${c}` : `${r},${c + j}`)
+        } else unchecked++
+        k += len
+      }
+  let whites = 0
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (white(r, c)) whites++
+  // No row or column all black (the grid would really be smaller), and never all white: that's a
+  // word square, which a list of everyday words almost never fills.
+  if (whites === R * C || shape.some((row) => !row.includes('.')) || [...shape[0]].some((_, c) => shape.every((row) => row[c] === '#'))) return null
+  // Every white cell in a word, few cells checked only one way, and enough letters to be a puzzle.
+  if (inWord.size !== whites || unchecked > (R * C > 36 ? 4 : 2) || whites < Math.max(R * C * 0.62, Math.min(14, R * C - 4))) return null
+  // Every row and every column holds a word, so the grid reads as one tight block.
+  for (let r = 0; r < R; r++) if (!slots.some((s) => !s.down && s.r === r)) return null
+  for (let c = 0; c < C; c++) if (!slots.some((s) => s.down && s.c === c)) return null
+  // All in one piece.
+  const first = [...inWord][0], seen = new Set([first]), todo = [first]
+  while (todo.length) {
+    const [r, c] = todo.pop()!.split(',').map(Number)
+    for (const [a, b] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]])
+      if (white(a, b) && !seen.has(`${a},${b}`)) { seen.add(`${a},${b}`); todo.push(`${a},${b}`) }
+  }
+  return seen.size === whites ? slots : null
+}
+
+const memos = new WeakMap<Clue[], Map<string, { list: string[]; letters: Set<string>[] }>>()
 
 /** Fills a tight grid by backtracking: always the slot with the fewest fitting words first. */
-export function buildMini(clues: Clue[], { rand = Math.random, tries = 40, budget = 3000 } = {}): Puzzle {
+/** `avoid`: words to leave out this time (the last few games' answers), so grids don't repeat. */
+export function buildMini(clues: Clue[], { rand = Math.random, tries = 40, budget = 300, avoid = new Set<string>(), fixed = undefined as string[] | undefined } = {}): Puzzle {
   const pool = new Map<string, Clue>()
   for (const c of clues) if (c.w.length >= 3 && c.w.length <= 5 && !pool.has(c.w)) pool.set(c.w, c)
   const byLen = new Map<number, string[]>()
   for (const w of pool.keys()) byLen.set(w.length, [...(byLen.get(w.length) ?? []), w])
 
-  const memo = new Map<string, string[]>()
+  // Pattern lookups are kept between games for the same word list, so later builds start warm.
+  let memo = memos.get(clues)
+  if (!memo) memos.set(clues, (memo = new Map()))
   for (let t = 0; t < tries; t++) {
-    const rows = rand() < 0.5 ? MINI : MINI.map((r) => [...r].reverse().join('')) // mirrored corners
-    const n = rows.length
-    const slots: { r: number; c: number; down: boolean; len: number }[] = []
-    for (let i = 0; i < n; i++)
-      for (const down of [false, true]) {
-        const line = [...Array(n)].map((_, k) => (down ? rows[k][i] : rows[i][k]))
-        const a = line.indexOf('.'), len = line.lastIndexOf('.') - a + 1
-        slots.push(down ? { r: a, c: i, down, len } : { r: i, c: a, down, len })
-      }
+    const rows = fixed ?? SHAPES[Math.floor(rand() * SHAPES.length)].split('/')
+    const slots = slotsOf(rows)!
+    const R = rows.length, C = rows[0].length
     const g: string[][] = rows.map((r) => [...r].map(() => ''))
-    const at = (s: (typeof slots)[0], k: number) => (s.down ? [s.r + k, s.c] : [s.r, s.c + k]) as [number, number]
-    const fits = (s: (typeof slots)[0]) => {
+    const at = (s: Slot, k: number) => (s.down ? [s.r + k, s.c] : [s.r, s.c + k]) as [number, number]
+    // Where each letter of a slot is crossed: [other slot, its position], or null for a cell checked one way.
+    const cross = slots.map((s) => [...Array(s.len)].map((_, k) => {
+      const [r, c] = at(s, k)
+      const j = slots.findIndex((o) => o.down !== s.down && (o.down ? o.c === c && r >= o.r && r < o.r + o.len : o.r === r && c >= o.c && c < o.c + o.len))
+      return j < 0 ? null : ([j, slots[j].down ? r - slots[j].r : c - slots[j].c] as const)
+    }))
+    // Words matching a slot's current letters, and which letters each position can still take.
+    const fits = (s: Slot) => {
       const pat = [...Array(s.len)].map((_, k) => { const [r, c] = at(s, k); return g[r][c] || '.' }).join('')
-      let list = memo.get(pat)
-      if (!list) memo.set(pat, (list = (byLen.get(s.len) ?? []).filter((w) => [...w].every((ch, k) => pat[k] === '.' || pat[k] === ch))))
-      return list.filter((w) => !used.has(w))
+      let hit = memo.get(pat)
+      if (!hit) {
+        const list = (byLen.get(s.len) ?? []).filter((w) => [...w].every((ch, k) => pat[k] === '.' || pat[k] === ch))
+        hit = { list, letters: [...Array(s.len)].map((_, k) => new Set(list.map((w) => w[k]))) }
+        memo.set(pat, hit)
+      }
+      return hit
     }
-    const used = new Set<string>()
+    const used = new Set(avoid)
     const chosen = new Map<number, string>()
     let steps = 0
     const solve = (): boolean => {
       if (chosen.size === slots.length) return true
       if (++steps > budget) return false
-      let best = -1, cands: string[] = []
+      const open = slots.map((s, i) => (chosen.has(i) ? null : fits(s)))
+      let best = -1
       for (let i = 0; i < slots.length; i++) {
-        if (chosen.has(i)) continue
-        const f = fits(slots[i])
-        if (best < 0 || f.length < cands.length) [best, cands] = [i, f]
-        if (!f.length) return false
+        const f = open[i]
+        if (!f) continue
+        if (!f.list.length) return false
+        // A cell where the across and down words have no letter in common is a dead end already.
+        for (const [k, x] of cross[i].entries()) {
+          const o = x && open[x[0]]
+          if (o && ![...f.letters[k]].some((ch) => o.letters[x[1]].has(ch))) return false
+        }
+        if (best < 0 || f.list.length < open[best]!.list.length) best = i
       }
       const s = slots[best]
-      for (const w of shuffle(cands, rand).slice(0, 25)) {
+      const ok = (w: string) => !used.has(w) && cross[best].every((x, k) => !x || !open[x[0]] || open[x[0]]!.letters[x[1]].has(w[k]))
+      // A dozen random fitting candidates is plenty; checking a thousand-word list at every step is not.
+      const all = open[best]!.list
+      const some = all.length <= 60 ? shuffle(all.filter(ok), rand).slice(0, 12)
+        : [...new Set(Array.from({ length: 60 }, () => all[Math.floor(rand() * all.length)]))].filter(ok).slice(0, 12)
+      for (const w of some) {
         const before = [...w].map((_, k) => { const [r, c] = at(s, k); return g[r][c] })
         ;[...w].forEach((ch, k) => { const [r, c] = at(s, k); g[r][c] = ch })
         used.add(w); chosen.set(best, w)
@@ -287,11 +353,14 @@ export function buildMini(clues: Clue[], { rand = Math.random, tries = 40, budge
     if (!solve()) continue
 
     // Number cells the usual way: left to right, top to bottom; across words first, then down.
-    const starts = [...new Set(slots.map((s) => s.r * n + s.c))].sort((a, b) => a - b)
+    const starts = [...new Set(slots.map((s) => s.r * C + s.c))].sort((a, b) => a - b)
     const words = slots
-      .map((s, i) => ({ ...pool.get(chosen.get(i)!)!, r: s.r, c: s.c, down: s.down, n: starts.indexOf(s.r * n + s.c) + 1 }))
+      .map((s, i) => ({ ...pool.get(chosen.get(i)!)!, r: s.r, c: s.c, down: s.down, n: starts.indexOf(s.r * C + s.c) + 1 }))
       .sort((a, b) => +a.down - +b.down || a.n - b.n)
-    return { rows: n, cols: n, grid: g.map((row, r) => row.map((ch, c) => (rows[r][c] === '#' ? null : ch))), words }
+    return { rows: R, cols: C, grid: g.map((row, r) => row.map((ch, c) => (rows[r][c] === '#' ? null : ch))), words }
   }
+  // Out of luck: allow recent words again, and last of all the classic staircase, which always fills.
+  if (avoid.size) return buildMini(clues, { rand, tries: 30, budget })
+  if (!fixed) return buildMini(clues, { rand, tries: 40, budget: 3000, fixed: rand() < 0.5 ? STAIRS : STAIRS.map((r) => [...r].reverse().join('')) })
   throw new Error('no mini crossword fits these words')
 }

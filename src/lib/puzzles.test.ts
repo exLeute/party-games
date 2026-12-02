@@ -65,6 +65,10 @@ describe('puzzle words', () => {
       expect(CLUES[lang].filter((c) => !c.clue || c.w.length < 3 || c.w.length > 9 || !typeable(c.w))).toEqual([])
       expect(ws.filter((w, i) => ws.indexOf(w) !== i)).toEqual([])
     })
+    it(`${lang}: no clue gives its answer away`, () => {
+      const words = (clue: string) => clue.toLowerCase().split(/[^\p{L}]+/u)
+      expect([...CLUES[lang], ...MINI[lang]].filter((c) => words(c.clue).includes(c.w)).map((c) => `${c.w}: ${c.clue}`)).toEqual([])
+    })
   }
 })
 
@@ -102,23 +106,50 @@ describe('word snake', async () => {
 })
 
 describe('mini crossword', () => {
+  it('accepts only tight shapes', async () => {
+    const { slotsOf } = await import('./puzzles')
+    expect(slotsOf(['##...', '#....', '.....', '....#', '...##'])).toHaveLength(10)
+    expect(slotsOf(['.....', '.....', '.....', '.....', '.....'])).toBeNull() // a word square
+    expect(slotsOf(['#####', '.....', '.....', '.....', '.....', '.....'])).toBeNull() // really 5 × 5
+    expect(slotsOf(['...#...', '...#...', '.......', '...#...', '...#...'])).toBeNull() // seven across
+    expect(slotsOf(['..#..', '.....', '.....', '.....', '.....'])).toBeNull() // two-letter runs
+    expect(slotsOf(['......', '......', '......', '......', '......'])).toBeNull() // six letters across
+    expect(slotsOf(['...#.', '...#.', '...#.', '#####', '.....'])).toBeNull() // two pieces
+  })
+  it('ships only legal shapes, in many sizes, some with gaps inside', async () => {
+    const { SHAPES } = await import('./shapes')
+    const { slotsOf } = await import('./puzzles')
+    expect(SHAPES.filter((s) => !slotsOf(s.split('/')))).toEqual([])
+    expect(new Set(SHAPES).size).toBe(SHAPES.length)
+    expect(new Set(SHAPES.map((s) => `${s.split('/').length}x${s.indexOf('/')}`)).size).toBeGreaterThanOrEqual(8)
+    const inner = (s: string) => { const g = s.split('/'); return g.some((row, r) => [...row].some((ch, c) => ch === '#' && g[r - 1]?.[c] === '.' && g[r + 1]?.[c] === '.' && row[c - 1] === '.' && row[c + 1] === '.')) }
+    expect(SHAPES.filter(inner).length).toBeGreaterThan(5)
+  })
   for (const lang of ['en', 'uk'] as const)
-    it(`${lang}: every row and column is a different clued word`, () => {
+    it(`${lang}: varied shapes filled with different clued words`, () => {
       const keys = new Set(KEYS[lang].join(''))
-      for (let i = 0; i < 15; i++) {
+      const shapes = new Set<string>()
+      const t0 = performance.now()
+      for (let i = 0; i < 40; i++) {
         const p = buildMini(MINI[lang])
-        expect(p.words).toHaveLength(10)
-        expect(new Set(p.words.map((w) => w.w)).size).toBe(10)
+        shapes.add(p.grid.map((row) => row.map((ch) => (ch === null ? '#' : '.')).join('')).join('/'))
+        expect(new Set(p.words.map((w) => w.w)).size).toBe(p.words.length)
         for (const w of p.words) {
           expect(w.clue.length).toBeGreaterThan(0)
+          expect(w.w.length).toBeGreaterThanOrEqual(3)
           expect(cellsOf(w).map(([r, c]) => p.grid[r][c]).join('')).toBe(w.w)
           expect([...w.w].every((ch) => keys.has(ch))).toBe(true)
         }
-        // Each open cell is crossed by exactly one across and one down word.
-        for (let r = 0; r < 5; r++)
-          for (let c = 0; c < 5; c++)
-            if (p.grid[r][c] !== null)
-              for (const down of [false, true]) expect(p.words.filter((w) => w.down === down && cellsOf(w).some(([y, x]) => y === r && x === c))).toHaveLength(1)
+        // Every open cell is in a word, and in at most one word each way.
+        for (let r = 0; r < p.rows; r++)
+          for (let c = 0; c < p.cols; c++) {
+            if (p.grid[r][c] === null) continue
+            const hits = p.words.filter((w) => cellsOf(w).some(([y, x]) => y === r && x === c))
+            expect(hits.length, `${r},${c}`).toBeGreaterThan(0)
+            for (const down of [false, true]) expect(hits.filter((w) => w.down === down).length).toBeLessThanOrEqual(1)
+          }
       }
+      console.log(lang, 'mini: avg ms', ((performance.now() - t0) / 40).toFixed(1), 'distinct shapes', shapes.size, [...shapes].slice(0, 6))
+      expect(shapes.size).toBeGreaterThan(25)
     })
 })

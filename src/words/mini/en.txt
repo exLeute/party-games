@@ -283,7 +283,7 @@ try: Attempt
 tub: Bath
 tug: Pull hard
 two: Pair
-use: Make use of
+use: Put to work
 van: Delivery vehicle
 vet: Animal doctor
 war: Opposite of peace

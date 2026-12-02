@@ -152,6 +152,211 @@ tooth: Brush it twice a day
 hair: Grows on your head
 foot: Has five toes
 bird: Has feathers and wings
+kitten: Baby cat
+puppy: Baby dog
+lamb: Baby sheep
+calf: Baby cow
+foal: Baby horse
+chick: Fluffy yellow baby bird
+duckling: The ugly one in a famous fairy tale
+goat: Farm animal with a beard that eats almost anything
+sheep: Woolly farm animal
+donkey: Long-eared cousin of the horse
+hen: Farm bird that lays eggs
+rooster: Bird that crows at dawn
+turkey: Big bird often roasted for a feast
+goose: Big honking water bird
+swan: Graceful white bird with a long neck
+pigeon: Grey bird found in city squares
+crow: Big black bird that caws
+robin: Small bird with a red breast
+bat: Flying mammal that hangs upside down
+hamster: Small pet that stores food in its cheeks
+goldfish: Orange pet that swims in a bowl
+pony: Small horse
+bunny: Child's word for a rabbit
+elephant: Huge animal with a trunk
+panda: Black-and-white bear that eats bamboo
+moose: Largest member of the deer family
+skunk: Black-and-white animal with a terrible smell
+raccoon: Masked animal that raids rubbish bins
+worm: Wriggles through the soil
+ladybird: Red beetle with black spots
+fly: Buzzing insect, or what birds do
+beetle: Insect with hard wing cases
+seal: Sea mammal that barks and balances balls
+squid: Sea creature with ten arms
+starfish: Five-armed sea creature
+shell: Hard home of a snail or crab
+pear: Fruit shaped like a light bulb
+plum: Small purple fruit with a stone
+melon: Big juicy fruit full of seeds
+kiwi: Brown fuzzy fruit, green inside
+mango: Sweet tropical fruit with a big stone
+lime: Small green citrus fruit
+raspberry: Red berry that grows on canes
+blueberry: Small dark berry, great in muffins
+pea: Small green ball in a pod
+bean: Grows in a pod; baked ones go on toast
+corn: Yellow kernels on a cob
+lettuce: Green leaves in a salad
+cabbage: Round leafy vegetable
+beetroot: Dark red root vegetable used in borscht
+rice: Tiny grains, often eaten with curry
+pasta: Italian food like spaghetti
+burger: Meat patty in a bun
+salad: Bowl of mixed raw vegetables
+cookie: Sweet baked biscuit
+candy: Sweets
+jam: Fruit spread for toast
+juice: Squeezed fruit drink
+water: Clear drink from the tap
+toast: Bread browned by heat
+sausage: Meat in a tube-shaped skin
+muffin: Small cake baked in a paper cup
+popcorn: Snack that pops in the pan
+chocolate: Sweet brown treat made from cocoa
+plate: Flat dish you eat from
+bowl: Deep dish for soup or cereal
+glass: Drink from it, or see through it
+kettle: Boils water for tea
+fridge: Keeps food cold
+oven: Hot box for baking
+sofa: Long soft seat for several people
+bath: Tub to wash in
+shower: Spray of water to wash under
+towel: Dries you after a bath
+soap: Makes bubbles when you wash
+comb: Tidies your hair
+carpet: Soft floor covering
+curtain: Hangs at the window
+shelf: Board on the wall for books
+roof: Top of a house
+wall: Side of a room
+floor: You walk on it indoors
+garage: Where the car sleeps
+fence: Line of posts around a garden
+gate: Door in a fence
+stairs: Steps between floors
+bell: Rings to call people
+toy: Something to play with
+teddy: Cuddly toy bear
+puppet: Doll moved by strings or a hand
+balloon: Filled with air, it can float away
+whistle: Blow it to make a shrill sound
+crayon: Coloured wax stick for drawing
+paint: Colour spread with a brush
+brush: Used to paint or sweep
+paper: You write on a sheet of it
+eraser: Rubs out pencil marks
+ruler: Draws straight lines
+glue: Sticks things together
+bag: Carry things in it
+shirt: Has buttons and a collar
+dress: One-piece outfit with a skirt
+skirt: Hangs from the waist
+jeans: Blue denim trousers
+boots: Tall shoes for rain or snow
+pyjamas: Clothes for sleeping
+mitten: Glove without separate fingers
+cap: Hat with a peak
+belt: Holds up your trousers
+button: Small disc that fastens a shirt
+pocket: Small pouch sewn into clothes
+ring: Jewellery for a finger
+watch: Small clock on your wrist
+glasses: Help you see better
+bike: Short for bicycle
+truck: Big vehicle that carries loads
+taxi: Car you pay to ride in
+tractor: Farm vehicle with big wheels
+van: Small delivery vehicle
+tram: Electric car that runs on rails through a city
+wheel: Round part that turns
+park: Green place with swings and trees
+shop: Place where you buy things
+farm: Place with fields and animals
+zoo: Place to see wild animals
+street: Road with houses on both sides
+town: Smaller than a city
+pond: Small lake, home to ducks
+grass: Green carpet of the lawn
+rose: Red flower with thorns
+tulip: Spring flower from a bulb, loved in Holland
+daisy: Small white flower with a yellow centre
+sunflower: Tall yellow flower whose seeds are a snack
+seed: Plant it and something grows
+root: Part of a plant under the soil
+branch: Arm of a tree
+rock: Big piece of stone
+wave: Rolls onto the beach
+shore: Edge of the sea
+puddle: Small pool of rain on the ground
+fog: Thick cloud near the ground
+frost: White ice crystals on a cold morning
+morning: Early part of the day
+night: Time to sleep
+week: Seven days
+month: About four weeks
+year: Twelve months
+red: Colour of a tomato
+blue: Colour of a clear sky
+green: Colour of grass
+yellow: Colour of a banana
+pink: Colour of candyfloss
+brown: Colour of chocolate
+black: Colour of night
+white: Colour of snow
+grey: Colour of a rainy sky
+mother: Mum
+father: Dad
+sister: Girl who shares your parents
+brother: Boy who shares your parents
+uncle: Your parent's brother
+aunt: Your parent's sister
+cousin: Child of your aunt or uncle
+grandma: Your mum's or dad's mum
+family: Parents and children together
+sad: Feeling down
+tired: Ready for bed
+hungry: Wants food
+funny: Makes you laugh
+big: Large
+small: Little
+fast: Quick
+slow: Not quick
+hot: Very warm
+cold: Very chilly
+run: Move faster than walking
+jump: Spring into the air
+swim: Move through water
+sing: Use your voice to make music
+read: Look at words and understand them
+sleep: Rest at night with eyes shut
+laugh: Sound of something funny
+cry: Shed tears
+play: Have fun with toys or games
+draw: Make a picture with a pencil
+cook: Make a meal
+head: Top part of your body
+leg: You stand on two of them
+finger: One of five on a hand
+knee: Joint in the middle of your leg
+neck: Holds up your head
+back: Behind you, from neck to waist
+teeth: Bite and chew with them
+tongue: Tastes your food
+bone: Hard part inside your body
+clown: Circus funny man with a red nose
+game: Something you play to win
+swing: Playground seat that goes back and forth
+slide: Playground chute
+song: Music with words
+story: Tale told or read aloud
+card: Sent on birthdays
+present: Birthday gift
+snowman: Winter figure with a carrot nose
+sledge: Slides down snowy hills
 
 [medium]
 anchor: Keeps a ship in place
@@ -285,13 +490,193 @@ clever: Quick to learn
 honest: Never lies
 secret: Something you do not tell
 promise: Words you must keep
-question: Ends with a question mark
+question: Sentence that ends with ?
 answer: Reply to a question
 history: Study of the past
 science: Experiments and discoveries
 language: English or Ukrainian, for example
 breakfast: First meal of the day
 dinner: Evening meal
+archive: Collection of old records
+hurricane: Huge tropical storm with spinning winds
+tornado: Spinning funnel of wind
+drought: Long time without rain
+flood: Water where it shouldn't be
+climate: Weather over many years
+harvest: Gathering the crops
+orchard: Field of fruit trees
+vineyard: Where grapes are grown for wine
+meadow: Grassy field full of wildflowers
+valley: Low land between hills
+cliff: Steep rock face by the sea
+cave: Hollow in a hillside
+swamp: Wet, muddy land
+reef: Ridge of coral near the surface
+coral: Sea animal that builds reefs
+current: Flow of water or electricity
+atlas: Book of maps
+equator: Imaginary line around Earth's middle
+continent: Africa or Asia, for example
+capital: Main city of a country
+border: Line between two countries
+canal: Man-made waterway
+tunnel: Passage under a hill or river
+palace: Grand home of a king
+tower: Tall narrow building
+temple: Building for worship
+mosque: Muslim place of worship
+church: Christian place of worship
+theatre: Where plays are performed
+stadium: Big arena for sports
+factory: Building where goods are made
+bakery: Shop that sells fresh bread
+pharmacy: Shop that sells medicine
+market: Place with stalls selling food
+bank: Keeps your money safe, or edge of a river
+hotel: You stay there on holiday
+prison: Where criminals are locked up
+court: Where a judge hears cases
+election: Vote to choose leaders
+president: Head of a republic
+minister: Member of a government
+citizen: Member of a country
+army: A country's soldiers
+navy: A country's warships and sailors
+weapon: Sword, bow or gun
+shield: Protects a knight from blows
+sword: Knight's long blade
+arrow: Shot from a bow
+bow: Shoots arrows, or bend at the waist
+armour: Metal suit for a knight
+battle: Fight between armies
+victory: Win
+defeat: Loss
+treaty: Agreement between countries
+empire: Group of lands under one ruler
+colony: Land ruled by a distant country
+explorer: Travels to unknown places
+inventor: Creates new machines
+scientist: Works in a laboratory
+engineer: Designs bridges and machines
+mechanic: Fixes cars
+butcher: Sells meat
+fisherman: Casts a net for a living
+waiter: Brings food to your table
+cashier: Takes payment at the till
+tailor: Makes and mends clothes
+barber: Cuts men's hair
+banker: Works with money
+actor: Plays a role on stage or screen
+director: In charge of making a film
+author: Writes books
+poet: Writes verses
+composer: Writes music
+conductor: Leads an orchestra with a baton
+audience: People watching a show
+stage: Platform in a theatre
+costume: Clothes worn to play a character
+script: Written words of a play or film
+chapter: Part of a book
+fairytale: Story with witches, princes and magic
+fable: Short story with a moral
+comic: Story told in drawn pictures
+magazine: Glossy weekly or monthly read
+newspaper: Read it over breakfast for the latest headlines
+headline: Big title of a news story
+interview: Questions and answers with a guest
+podcast: Talk show you listen to online
+website: Pages you visit online
+browser: Program for surfing the web
+download: Copy a file from the internet
+printer: Puts your document on paper
+screen: Shows pictures on a computer or phone
+charger: Fills your phone's battery
+cable: Wire with a plug
+signal: Bars on your phone show its strength
+satellite: Orbits Earth and sends TV signals
+engine: Makes a car go
+brake: Pedal that stops a car
+tyre: Rubber ring on a wheel
+petrol: Fuel for most cars
+diesel: Fuel for lorries
+motorway: Fast road with many lanes
+traffic: Cars on the road
+station: Where trains stop
+platform: Where you wait for a train
+ferry: Boat that carries cars across water
+yacht: Sailing boat for pleasure
+canoe: Light boat paddled by hand
+submarine: Boat that travels underwater
+parachute: Slows your fall from a plane
+glider: Plane without an engine
+runway: Strip where planes take off
+captain: In charge of a ship
+crew: People who work on a ship or plane
+cargo: Goods carried by ship or plane
+tourist: Visitor on holiday
+guide: Shows tourists around
+hostel: Cheap shared place to stay
+camping: Holidays in a tent
+backpack: Bag worn on your shoulders
+gallery: Room where paintings are shown
+clay: Soft earth for making pots
+pottery: Pots made of baked clay
+weaving: Making cloth on a loom
+knitting: Making a scarf with two needles
+origami: Japanese art of folding paper
+draughts: Board game with round pieces that jump
+domino: Tile with dots in a matching game
+jigsaw: Picture cut into interlocking pieces
+lottery: Game where you hope your number comes up
+sprint: Short, very fast race
+relay: Team race passing a baton
+hurdles: Race over barriers
+javelin: Spear thrown in athletics
+boxing: Sport with gloves in a ring
+karate: Japanese martial art with kicks and chops
+judo: Japanese wrestling sport with throws
+fencing: Sport with thin swords
+archery: Sport of shooting arrows at a target
+rowing: Racing boats with oars
+surfing: Riding waves on a board
+diving: Jumping into water head first
+skiing: Gliding down snowy slopes
+hockey: Game with sticks and a puck or ball
+rugby: Game with an oval ball and scrums
+cricket: Bat-and-ball game, or a chirping insect
+golf: Hit a small ball into holes
+referee: Blows the whistle in a match
+trophy: Cup for the winner
+champion: Winner of the title
+coach: Trains a team, or a long-distance bus
+penalty: Free shot after a foul
+vitamin: Found in fruit, keeps you healthy
+protein: Builds muscle; found in eggs and meat
+calorie: Unit of energy in food
+allergy: Body's reaction to pollen or peanuts
+fever: High body temperature
+cough: Sound of a sore chest
+sneeze: Atchoo!
+bandage: Wraps a wound
+plaster: Sticks over a small cut
+medicine: Taken to get better
+pill: Small tablet of medicine
+vaccine: Jab that protects from disease
+brain: Thinks inside your head
+stomach: Where food goes after you swallow
+liver: Organ that cleans the blood
+kidney: Bean-shaped organ that filters blood
+blood: Red liquid in your veins
+skin: Covers your whole body
+elbow: Joint in the middle of your arm
+ankle: Joint between foot and leg
+wrist: Joint between hand and arm
+shoulder: Where your arm joins your body
+eyebrow: Line of hair above the eye
+forehead: Between eyebrows and hair
+chin: Bottom of your face
+cheek: Side of your face, or rude talk
+lip: Upper or lower edge of the mouth
 
 [hard]
 labyrinth: Maze from the myth of the Minotaur
@@ -432,3 +817,236 @@ silence: No sound at all
 whisper: Very quiet voice
 echo: Your voice comes back
 paradox: Contradiction that might be true
+abyss: Bottomless pit
+alchemy: Medieval quest to turn lead into gold
+alibi: Proof you were elsewhere
+allegory: Story with a hidden meaning
+ambush: Surprise attack from hiding
+anagram: Word made by rearranging letters
+antidote: Cure for a poison
+aqueduct: Bridge that carries water
+arsenal: Store of weapons
+asteroid: Rocky body orbiting the Sun
+atom: Tiniest part of an element
+molecule: Group of atoms bonded together
+electron: Negative particle around a nucleus
+nucleus: Centre of an atom or a cell
+neutron: Particle with no charge
+photon: Particle of light
+quantum: Smallest possible amount, in physics
+velocity: Speed in a given direction
+friction: Force that slows sliding things
+momentum: Mass times velocity
+vacuum: Space with no air
+prism: Glass that splits light into a rainbow
+lens: Curved glass in spectacles or a camera
+spectrum: Range of colours in light
+algebra: Maths with letters for numbers
+geometry: Maths of shapes and angles
+fraction: Part of a whole, like a half
+decimal: Number with a point
+equation: Maths statement like 2 + 2 = 4
+theorem: Proven statement in maths
+diameter: Line across a circle through its middle
+radius: Half the diameter
+angle: Space between two lines that meet
+hexagon: Six-sided shape
+pentagon: Five-sided shape
+octagon: Eight-sided shape, like a stop sign
+cylinder: Shape of a tin can
+sphere: Perfectly round ball shape
+cube: Shape of a dice
+infinity: Endless; written as a sideways eight
+zero: Nothing, as a number
+census: Official count of the population
+democracy: Rule by the people
+monarchy: Rule by a king or queen
+republic: State with an elected head, not a king
+anarchy: Absence of government
+tyrant: Cruel ruler
+dynasty: Line of rulers from one family
+heir: Next in line to inherit
+throne: King's seat
+sceptre: Royal staff held by a monarch
+serf: Medieval peasant bound to the land
+crusade: Medieval holy war
+siege: Surrounding a city to force surrender
+catapult: Hurls stones at castle walls
+moat: Water-filled ditch round a castle
+dungeon: Dark prison under a castle
+turret: Small tower on a castle
+gargoyle: Stone monster spouting rainwater
+fresco: Painting on wet plaster
+sonnet: Poem of fourteen lines
+haiku: Japanese poem of three short lines
+epic: Long poem about heroes
+satire: Mockery of folly
+irony: Saying the opposite of what you mean
+metaphor: Figure of speech: "time is money"
+rhyme: Cat and hat share one
+verse: Line or stanza of a poem
+prose: Ordinary written language, not poetry
+plot: Storyline
+hero: Main good character
+villain: The bad guy
+epilogue: Final section after the story ends
+prologue: Opening section before the story
+synonym: Word with the same meaning
+antonym: Word with the opposite meaning
+grammar: Rules of a language
+dialect: Local form of a language
+accent: Way of pronouncing words
+alphabet: All the letters from A to Z
+vowel: A, E, I, O or U
+syllable: Beat in a word
+comma: Punctuation mark for a short pause
+quotation: Words repeated from someone else
+glossary: List of hard words with meanings
+index: Alphabetical list at the back of a book
+scroll: Rolled-up ancient document
+papyrus: Egyptian writing material made from reeds
+parchment: Writing material made from animal skin
+quill: Feather pen
+ink: Liquid in a pen
+easel: Stand for a painter's canvas
+canvas: Cloth that painters paint on
+palette: Board for mixing paints
+sketch: Quick rough drawing
+etching: Print made from an acid-cut plate
+sculpture: Art carved or modelled in three dimensions
+baroque: Ornate style of 17th-century art
+gothic: Style of pointed arches and spires
+aria: Solo song in an opera
+tenor: High male singing voice
+soprano: Highest female singing voice
+bass: Lowest male singing voice
+choir: Group of singers
+tempo: Speed of the music
+chord: Notes played together
+octave: Eight notes from one C to the next
+cello: Large string instrument played sitting
+oboe: Woodwind with a double reed
+clarinet: Black woodwind with a single reed
+bassoon: Low woodwind with a long tube
+tuba: Biggest, lowest brass instrument
+banjo: Twangy string instrument with a round body
+ukulele: Small four-string guitar from Hawaii
+xylophone: Hit its wooden bars with mallets
+metronome: Ticks to keep musicians in time
+ballad: Song that tells a story
+lullaby: Song to send a baby to sleep
+anthem: National song
+encore: Extra song after the show
+debut: First public appearance
+premiere: First showing of a film
+critic: Reviews films or books
+genre: Category, like horror or comedy
+thriller: Suspense story
+parody: Funny imitation
+cameo: Brief appearance by a famous person
+sequel: Next film in a series
+trilogy: Set of three books or films
+saga: Long family story
+oracle: Ancient seer who gave prophecies
+prophecy: Prediction of the future
+omen: Sign of what is to come
+talisman: Lucky charm
+rune: Ancient Norse letter
+sphinx: Lion with a human head in Egypt
+minotaur: Half bull, half man in a labyrinth
+cyclops: One-eyed giant
+hydra: Many-headed serpent
+pegasus: Winged horse
+kraken: Sea monster from Norse tales
+golem: Clay giant brought to life
+banshee: Wailing spirit from Irish legend
+nymph: Nature spirit of Greek myth
+titan: Giant god before Zeus
+olympus: Mountain home of the Greek gods
+odyssey: Long adventurous journey
+utopia: Imaginary perfect society
+nostalgia: Longing for the past
+empathy: Feeling what others feel
+dilemma: Choice between two bad options
+enigma: Puzzling mystery
+theory: Idea that explains something
+evidence: Facts that prove a case
+verdict: Jury's decision
+witness: Saw it happen and tells the court
+suspect: Person thought to be guilty
+motive: Reason for a crime
+ransom: Money demanded for a hostage
+fraud: Cheating for money
+bribe: Money paid to get favours
+smuggler: Sneaks goods across a border
+forgery: Fake copy of a painting or signature
+heist: Daring robbery
+outlaw: Person on the run from the law
+sheriff: Lawman of a Wild West town
+saloon: Wild West bar
+prairie: Wide grassy plain in North America
+savanna: Grassland with scattered trees in Africa
+steppe: Vast treeless grassland
+taiga: Northern pine forest
+fjord: Narrow sea inlet between cliffs
+delta: Where a river splits before the sea
+estuary: Wide mouth of a river
+iceberg: Floating mountain of ice
+monsoon: Season of heavy rain in Asia
+typhoon: Pacific hurricane
+tsunami: Giant wave after an earthquake
+erosion: Wearing away of rock by wind and water
+mineral: Natural substance like quartz
+quartz: Common crystal used in watches
+magma: Molten rock underground
+lava: Molten rock from a volcano
+crater: Bowl-shaped hole from an impact
+ozone: Layer that shields Earth from UV
+solstice: Longest or shortest day of the year
+equinox: Day and night of equal length
+zodiac: Circle of twelve star signs
+aurora: Northern lights
+pulsar: Spinning neutron star that flashes like a lighthouse
+quasar: Very bright core of a distant galaxy
+cosmos: The universe
+astronomy: Science of stars and planets
+botany: Science of plants
+zoology: Science of animals
+geology: Science of rocks
+ecology: Study of living things and their surroundings
+genetics: Science of heredity
+species: Group of similar living things
+mammal: Warm-blooded animal that feeds its young milk
+reptile: Cold-blooded scaly animal
+amphibian: Frog or newt, at home on land and in water
+predator: Hunts other animals
+habitat: Natural home of an animal
+migration: Seasonal journey of birds
+hibernate: Sleep through the winter
+pollen: Yellow dust on flowers
+nectar: Sweet liquid bees collect
+fungus: Mushroom or mould
+algae: Simple plants that grow in water
+plankton: Tiny drifting sea life
+armadillo: Armoured mammal that rolls into a ball
+porcupine: Rodent covered in sharp quills
+platypus: Egg-laying mammal with a duck's bill
+sloth: Very slow tree-hanging mammal
+lemur: Ring-tailed primate from Madagascar
+hyena: African scavenger that seems to laugh
+jackal: Wild dog of Africa and Asia
+bison: American buffalo
+yak: Hairy ox of the Himalayas
+llama: Woolly South American pack animal
+alpaca: Fluffy cousin of the llama
+iguana: Large tropical lizard
+python: Big snake that squeezes its prey
+cobra: Snake with a hood
+vulture: Bird that feeds on carrion
+pelican: Bird with a big throat pouch
+toucan: Bird with a huge colourful beak
+albatross: Seabird with the longest wingspan
+narwhal: Whale with a long tusk
+manatee: Gentle sea cow
+barracuda: Fierce fish with sharp teeth
+stingray: Flat fish with a whip-like tail

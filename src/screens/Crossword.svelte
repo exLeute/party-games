@@ -10,7 +10,7 @@
   import { load, save, settings } from '../lib/store.svelte'
   import { CLUES, MINI } from '../words'
 
-  // mini: a 5×5 tight grid where every row and column is a word, built from short words.
+  // mini: a small, tightly packed grid of short words in a different shape every game.
   let { onBack, mini = false }: { onBack: () => void; mini?: boolean } = $props()
   const key = mini ? 'mini' : 'cross'
 
@@ -21,7 +21,21 @@
   const saved = load<{ lang: string; p: Puzzle; fill: string[][] } | null>(key, null)
   const resume = saved?.lang === lang && saved.p?.words?.length > 0
   let level = $state(load<Level | 'roulette'>('cross-level', 'easy'))
-  const build = () => (mini ? buildMini(MINI[lang]) : buildCrossword(byLevel(CLUES[lang], level)))
+  // The last games' answers sit out for a while, so a new puzzle doesn't bring back the same words.
+  const RECENT = mini ? 160 : 120
+  function build() {
+    const recent = load<string[]>(`recent-${key}-${lang}`, [])
+    const avoid = new Set(recent)
+    let out: Puzzle
+    if (mini) out = buildMini(MINI[lang], { avoid })
+    else {
+      const all = byLevel(CLUES[lang], level)
+      const fresh = all.filter((c) => !avoid.has(c.w))
+      out = buildCrossword(fresh.length >= 40 ? fresh : all)
+    }
+    save(`recent-${key}-${lang}`, [...out.words.map((w) => w.w), ...recent].slice(0, RECENT))
+    return out
+  }
   let p = $state<Puzzle>(resume ? saved!.p : build())
   let fill = $state<string[][]>(resume ? saved!.fill : blank(p))
   let sel = $state({ r: p.words[0].r, c: p.words[0].c })
