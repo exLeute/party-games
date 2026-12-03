@@ -220,6 +220,7 @@
       </div>
 
     {:else if phase === 'boom'}
+      <div class="scroll">
       <section class="box card boom pop">
         <span class="display bang">{t('boomTitle')}</span>
         <h1 class="display p-big">{players[holder]}</h1>
@@ -229,6 +230,7 @@
         <span class="label">{prompt.chunk ? t('wordWith') : t('nameA')}</span>
         <span class="display">{prompt.chunk ? prompt.text.toLocaleUpperCase() : prompt.text}</span>
       </section>
+      </div>
       <div class="p-foot">
         <button type="button" class="btn huge wide go" disabled={settle} onclick={nextBomb}>{alive <= 1 ? t('seeWinner') : t('nextBomb')}</button>
       </div>

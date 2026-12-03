@@ -263,6 +263,7 @@
       </div>
 
     {:else if phase === 'guess' && accused !== null}
+      <div class="scroll">
       <section class="box card pop" style="background: var(--orange)">
         <span class="label ink">{t('caught')}</span>
         <h1 class="display p-big">{players[accused]}</h1>
@@ -274,6 +275,7 @@
           <span class="display p-big">{word.w}</span>
         </section>
       {/if}
+      </div>
       <div class="p-foot">
         {#if !shown}
           <button type="button" class="btn huge wide yellow" onclick={() => (shown = true)}>{t('showWord')}</button>

@@ -9,7 +9,20 @@ export const TEAM_COLORS = ['var(--yellow)', 'var(--blue)', 'var(--green)', 'var
 const KNOB = 7 // thumb width, as in app.css
 
 export function scrollbars(page: HTMLElement) {
-  const cleanups = [...page.querySelectorAll<HTMLElement>('.scroll')].map((node) => {
+  // Screens that switch phases in place (the player games) add and drop scroll areas later, so keep in sync.
+  const attached = new Map<HTMLElement, () => void>()
+  const sync = () => {
+    for (const [node, off] of attached) if (!page.contains(node)) { off(); attached.delete(node) }
+    for (const node of page.querySelectorAll<HTMLElement>('.scroll')) if (!attached.has(node)) attached.set(node, attach(node))
+  }
+  sync()
+  const mo = new MutationObserver(sync)
+  mo.observe(page, { childList: true, subtree: true })
+  return { destroy: () => { mo.disconnect(); attached.forEach((off) => off()) } }
+}
+
+function attach(node: HTMLElement) {
+  {
     const el = (tag: string, cls: string) => {
       const e = document.createElement(tag)
       e.className = cls
@@ -75,8 +88,7 @@ export function scrollbars(page: HTMLElement) {
       removeEventListener('resize', place)
       for (const e of [top, bottom, knob, more]) e.remove()
     }
-  })
-  return { destroy: () => cleanups.forEach((c) => c()) }
+  }
 }
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
