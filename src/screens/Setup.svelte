@@ -139,9 +139,9 @@
     {#if id !== 'letter'}
     <section class="box sec rise" style="--i: 4">
       <h2 class="label">{t('rules')}</h2>
-      {#if id !== 'letter'}<Toggle label={t('skipPenalty')} bind:checked={o.skipPenalty} />{/if}
-      {#if !hat && id !== 'letter'}
-        <Toggle label={t('lastWord')} hint={t('lastWordHint')} bind:checked={o.lastWord} />
+      <Toggle label={t('skipPenalty')} bind:checked={o.skipPenalty} />
+      {#if !hat}
+        {#if id !== 'forehead'}<Toggle label={t('lastWord')} hint={t('lastWordHint')} bind:checked={o.lastWord} />{/if}
         <Toggle label={t('equalTurns')} hint={t('equalTurnsHint')} bind:checked={o.equalTurns} />
       {/if}
     </section>

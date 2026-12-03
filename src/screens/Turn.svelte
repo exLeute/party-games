@@ -10,8 +10,9 @@
   const rest = $derived(guessers(game))
   const hat = $derived(game.hat)
   const acting = $derived(hat ? hat.stage === 1 : game.id === 'charades')
-  const pass = $derived(who ? t('passTo', { name: who }) : t(acting ? 'passCharades' : 'passAlias'))
-  const role = $derived(hat?.stage === 2 ? t('saysOne') : t(acting ? 'acts' : 'explains'))
+  const head = game.id === 'forehead'
+  const pass = $derived(who ? t('passTo', { name: who }) : t(head ? 'passForehead' : acting ? 'passCharades' : 'passAlias'))
+  const role = $derived(head ? t('wears') : hat?.stage === 2 ? t('saysOne') : t(acting ? 'acts' : 'explains'))
 </script>
 
 <main class="screen fixed">
@@ -36,7 +37,7 @@
     {#if who}
       <h1 class="display big">{who}</h1>
       <p class="role">{role}</p>
-      {#if rest.length}<p class="guess">{t('guess', { names: rest.join(', ') })}</p>{/if}
+      {#if rest.length}<p class="guess">{t(head ? 'giveClues' : 'guess', { names: rest.join(', ') })}</p>{/if}
     {:else}
       <h1 class="display big">{game.o.teams[game.team]}</h1>
     {/if}

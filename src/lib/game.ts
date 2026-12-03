@@ -1,6 +1,6 @@
 // Pure game rules: no DOM, no storage. Covered by game.test.ts.
 
-export type GameId = 'alias' | 'charades' | 'letter' | 'hat'
+export type GameId = 'alias' | 'charades' | 'letter' | 'hat' | 'forehead'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type DifficultyMode = Difficulty | 'roulette'
 export type WordData = Record<string, Partial<Record<Difficulty, string[]>>>
@@ -102,7 +102,7 @@ export function defaultOptions(id: GameId, teamNames: string[]): Options {
     teams: teamNames.slice(0, 2),
     players: [[], []],
     roundSeconds: id === 'charades' ? 90 : 60,
-    targetScore: id === 'charades' || id === 'letter' ? 20 : 30,
+    targetScore: id === 'alias' || id === 'hat' ? 30 : 20,
     difficulty: 'medium',
     themes: themesFor(id),
     skipPenalty: id === 'alias',

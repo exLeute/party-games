@@ -4,13 +4,18 @@
   import { t, type Key } from '../lib/i18n'
   import { settings } from '../lib/store.svelte'
 
-  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId | 'five' | 'cross' | 'mini' | 'snake') => void; onSettings: () => void; onContinue?: () => void } = $props()
+  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId | 'impostor' | 'bomb' | 'meld' | 'three' | 'five' | 'cross' | 'mini' | 'snake') => void; onSettings: () => void; onContinue?: () => void } = $props()
 
   const games = [
     { id: 'alias', icon: 'bubble', color: 'var(--yellow)' },
     { id: 'charades', icon: 'person', color: 'var(--blue)' },
     { id: 'letter', icon: 'letter', color: 'var(--purple)' },
     { id: 'hat', icon: 'hat', color: 'var(--red)' },
+    { id: 'forehead', icon: 'forehead', color: 'var(--blue)' },
+    { id: 'impostor', icon: 'mask', color: 'var(--pink)' },
+    { id: 'bomb', icon: 'bomb', color: 'var(--orange)' },
+    { id: 'meld', icon: 'meld', color: 'var(--purple)' },
+    { id: 'three', icon: 'timer', color: 'var(--yellow)' },
     { id: 'five', icon: 'tiles', color: 'var(--green)' },
     { id: 'cross', icon: 'crossword', color: 'var(--purple)' },
     { id: 'mini', icon: 'mini', color: 'var(--pink)' },

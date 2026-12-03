@@ -1,4 +1,5 @@
 import { parseWords, type WordData } from '../lib/game'
+import { parseTopics, type Topics } from '../lib/party'
 import { KEYS, parseClues, parseList, type Clue } from '../lib/puzzles'
 import type { Lang } from '../lib/store.svelte'
 
@@ -26,3 +27,6 @@ export const CLUES: Record<Lang, Clue[]> = { en: parseClues(cross['./cross/en.tx
 // Mini crossword: its own short words plus every short crossword word (src/words/mini/<lang>.txt).
 const short = (lang: Lang) => [...parseClues(mini[`./mini/${lang}.txt`]), ...CLUES[lang]]
 export const MINI: Record<Lang, Clue[]> = { en: short('en'), uk: short('uk') }
+// Topics for Word Bomb and Three in Five: src/words/topics/<lang>.txt
+const topics = import.meta.glob<string>('./topics/*.txt', { query: '?raw', import: 'default', eager: true })
+export const TOPICS: Record<Lang, Topics> = { en: parseTopics(topics['./topics/en.txt']), uk: parseTopics(topics['./topics/uk.txt']) }

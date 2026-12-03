@@ -211,3 +211,12 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+/* Player games (Impostor, Word Bomb, Mind Meld, Three in Five): shared setup pieces. */
+.p-sec { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.p-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.p-hint { font-size: 13px; font-weight: 600; color: var(--muted); }
+.p-chip-adult[aria-pressed='true'] { background: var(--red); }
+.p-head { display: flex; flex-direction: column; gap: 6px; }
+.p-big { font-size: clamp(28px, 10vw, 44px); line-height: 1.05; overflow-wrap: anywhere; }
+.p-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }

@@ -12,6 +12,12 @@
   import Home from './screens/Home.svelte'
   import LetterRound from './screens/LetterRound.svelte'
   import WordSnake from './screens/WordSnake.svelte'
+  import ForeheadRound from './screens/ForeheadRound.svelte'
+  import Impostor from './screens/Impostor.svelte'
+  import MindMeld from './screens/MindMeld.svelte'
+  import ThreeInFive from './screens/ThreeInFive.svelte'
+  import WordBomb from './screens/WordBomb.svelte'
+  import { nav } from './lib/nav'
   import Review from './screens/Review.svelte'
   import Round from './screens/Round.svelte'
   import Settings from './screens/Settings.svelte'
@@ -20,7 +26,10 @@
   import Winner from './screens/Winner.svelte'
   import { WORDS } from './words'
 
-  type Screen = 'home' | 'settings' | 'setup' | 'fill' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'mini' | 'snake'
+  type Party = 'impostor' | 'bomb' | 'meld' | 'three'
+  type Screen = 'home' | 'settings' | 'setup' | 'fill' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'mini' | 'snake' | Party
+  const PARTY: string[] = ['impostor', 'bomb', 'meld', 'three']
+  const SOLO: string[] = ['five', 'cross', 'mini', 'snake', ...PARTY]
 
   let screen = $state<Screen>('home')
   let setupId = $state<GameId>('alias')
@@ -34,7 +43,7 @@
   let win = $state(0)
 
   const words = $derived(game ? pool(WORDS[settings.lang], game.o) : [])
-  const inGame = $derived(screen === 'fill' || screen === 'turn' || screen === 'round' || screen === 'review')
+  const inGame = $derived(screen === 'fill' || screen === 'turn' || screen === 'round' || screen === 'review' || PARTY.includes(screen))
 
   function startGame(id: GameId, o: Options) {
     const all = pool(WORDS[settings.lang], o)
@@ -60,6 +69,8 @@
   // One Letter: the words and the letter for the coming turn, dealt when the turn starts.
   let deal = $state<{ words: Word[]; letter: string } | null>(null)
   function startRound() {
+    // iPhone asks once for the motion sensor, and only from a tap like this one.
+    if (game?.id === 'forehead') (DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> }).requestPermission?.().catch(() => {})
     if (game?.id === 'letter')
       deal = { words: Array.from({ length: game.o.perTurn ?? 5 }, () => draw(game!, words)), letter: pickLetter(settings.lang, deal?.letter ?? null) }
     screen = 'round'
@@ -133,7 +144,8 @@
     if (screen !== 'home' && !history.state?.pg) history.pushState({ pg: 1 }, '')
   })
   function onBack() {
-    if (screen === 'round') paused = true
+    if (PARTY.includes(screen) && nav.back) nav.back()
+    else if (screen === 'round') paused = true
     else if (screen === 'fill' || screen === 'turn' || screen === 'review') askQuit = true
     else if (askQuit) askQuit = false
     else screen = 'home'
@@ -166,7 +178,7 @@
   <div class="page" in:screenIn use:scrollbars>
     {#if screen === 'home'}
       <Home
-        onPlay={(id) => { if (id === 'five' || id === 'cross' || id === 'mini' || id === 'snake') screen = id; else { setupId = id; screen = 'setup' } }}
+        onPlay={(id) => { if (SOLO.includes(id)) screen = id as Screen; else { setupId = id as GameId; screen = 'setup' } }}
         onSettings={() => (screen = 'settings')}
         onContinue={game ? resume : undefined}
       />
@@ -180,6 +192,14 @@
       <Crossword mini onBack={() => (screen = 'home')} />
     {:else if screen === 'snake'}
       <WordSnake onBack={() => (screen = 'home')} />
+    {:else if screen === 'impostor'}
+      <Impostor onBack={() => (screen = 'home')} />
+    {:else if screen === 'bomb'}
+      <WordBomb onBack={() => (screen = 'home')} />
+    {:else if screen === 'meld'}
+      <MindMeld onBack={() => (screen = 'home')} />
+    {:else if screen === 'three'}
+      <ThreeInFive onBack={() => (screen = 'home')} />
     {:else if screen === 'setup'}
       <Setup id={setupId} onBack={() => (screen = 'home')} onStart={(o) => startGame(setupId, o)} />
     {:else if game?.hat && screen === 'fill'}
@@ -188,6 +208,8 @@
       <Turn {game} onStart={startRound} onQuit={() => (askQuit = true)} />
     {:else if game && deal && game.id === 'letter' && screen === 'round'}
       <LetterRound {game} words={deal.words} letter={deal.letter} bind:paused onEnd={endRound} onQuit={quit} />
+    {:else if game && game.id === 'forehead' && screen === 'round'}
+      <ForeheadRound {game} drawWord={() => draw(game!, words)} bind:paused onEnd={endRound} onQuit={quit} />
     {:else if game && screen === 'round'}
       <Round {game} drawWord={(p) => (game!.hat ? drawHat(game!, p) : draw(game!, words))} bind:paused onEnd={endRound} onQuit={quit} />
     {:else if game && screen === 'review'}

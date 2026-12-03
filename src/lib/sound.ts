@@ -136,6 +136,14 @@ export const sfx = {
     play([[220, 0, 0.18, 'sawtooth', 0.07], [165, 0.16, 0.3, 'sawtooth', 0.07], [82, 0, 0.45, 'sine', 0.12]])
     buzz([200, 80, 120, 80, 300])
   },
+  /** The bomb's clock: alternating tick and tock, so it sounds mechanical rather than like the round timer. */
+  bomb: (tock: boolean) => play([[tock ? 1400 : 1900, 0, 0.022, 'square', 0.045], [tock ? 700 : 950, 0, 0.03, 'triangle', 0.08]]),
+  boom: () => {
+    noise(0, 1.3, 1800, 50, 0.3)
+    noise(0.02, 0.5, 300, 60, 0.25)
+    play([[110, 0, 0.6, 'sawtooth', 0.12], [55, 0, 1.1, 'sine', 0.3], [80, 0.05, 0.8, 'square', 0.06]])
+    buzz([500, 80, 250])
+  },
   win: () => {
     noise(0, 0.4, 500, 5000, 0.05)
     play([[523, 0, 0.12], [659, 0.1, 0.12], [784, 0.2, 0.12], [1047, 0.3, 0.3], [1319, 0.3, 0.3, 'triangle', 0.04]])
