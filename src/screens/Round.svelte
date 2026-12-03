@@ -256,10 +256,11 @@
           {#if veiled}<span class="veil pop"><Icon name="eyeOff" size={16} stroke={2.6} />{t('tapToShow')}</span>{/if}
           {#if phase === 'last'}
             <span class="tag pop">{t('lastWordTitle')}</span>
-          {:else if fire}
-            <span class="tag streak"><Icon name="flame" stroke={2.5} />×{streak}</span>
           {:else}
-            <span class="tag" style="background: var(--yellow)">{game.hat ? t(`stage${stage}` as Key) : `${t(word.d as Key)} · ${t(`t_${word.theme}` as Key)}`}</span>
+            <span class="tags">
+              {#if fire}<span class="tag streak"><Icon name="flame" stroke={2.5} />×{streak}</span>{/if}
+              <span class="tag" style="background: var(--yellow)">{game.hat ? t(`stage${stage}` as Key) : `${t(word.d as Key)} · ${t(`t_${word.theme}` as Key)}`}</span>
+            </span>
           {/if}
           <span class="display word" class:long={word.w.length > 11}>{word.w}</span>
           <span class="muted hint">{phase === 'last' ? t('lastWordSub') : game.hat ? t(`rule${stage}` as Key) : t(game.id === 'alias' ? 'aliasDesc' : 'charadesDesc')}</span>
@@ -364,6 +365,7 @@
     from { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
     to { transform: translateY(-34px) rotate(200deg) scale(.4); opacity: 0; }
   }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .streak { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; background: var(--red); color: var(--ink); animation: wiggle .5s ease-in-out infinite; }
   .streak :global(svg) { width: 18px; height: 18px; }
   .delta {
