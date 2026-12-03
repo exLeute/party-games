@@ -259,7 +259,7 @@
           {:else}
             {#if fire}
               <!-- Re-keyed on every word so the number stamps in again. -->
-              <span class="combo" style="--heat: {heat}" aria-label="×{streak}">
+              <span class="combo" aria-label="×{streak}">
                 <span class="spark"><Icon name="flame" stroke={2.2} /></span>
                 {#key streak}<span class="display n">×{streak}</span>{/key}
               </span>
@@ -332,7 +332,7 @@
   .card { position: relative; z-index: 1; }
   .card { touch-action: pan-y; transition: box-shadow .15s; }
   .card.swipe { touch-action: none; }
-  .card.fire { padding-top: 64px; }
+  .card.fire { padding-top: 48px; }
   /* Tapped away: only the word, its tag and the hint blur; the card itself stays put. */
   .card .tag, .card .word, .card .hint { transition: filter .18s; }
   .veiled .tag, .veiled .word, .veiled .hint { filter: blur(12px); }
@@ -370,27 +370,20 @@
     from { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
     to { transform: translateY(-34px) rotate(200deg) scale(.4); opacity: 0; }
   }
-  /* Streak counter: no chip, just an outlined flame and a stamped number hanging at the top of the card. */
+  /* Streak counter: a quiet tinted pill at the top of the card; the flame flickers and the number bumps on each word. */
   .combo {
-    position: absolute; top: 10px; left: 50%; translate: -50% 0; rotate: -7deg; z-index: 1;
-    display: flex; align-items: center; pointer-events: none;
-    animation: combo-in .5s var(--bounce) backwards, sway 1.4s ease-in-out .5s infinite alternate;
+    position: absolute; top: 14px; left: 50%; translate: -50% 0; z-index: 1;
+    display: flex; align-items: center; gap: 3px; padding: 3px 10px 3px 6px; pointer-events: none;
+    border-radius: 999px; background: color-mix(in srgb, var(--red) 16%, transparent);
+    animation: combo-in .4s var(--bounce) backwards;
   }
   .veiled .combo { filter: blur(12px); }
-  .spark { display: grid; transform-origin: 50% 90%; animation: flicker .3s ease-in-out infinite alternate; }
-  .spark :global(svg) {
-    width: calc(40px + var(--heat) * 2px); height: calc(40px + var(--heat) * 2px);
-    fill: var(--red); color: var(--line); filter: drop-shadow(2px 2px 0 var(--line));
-  }
-  .n {
-    margin-left: -3px; font-size: calc(30px + var(--heat) * 1.5px); line-height: 1; letter-spacing: -.02em;
-    color: var(--yellow); -webkit-text-stroke: 2.5px var(--line); paint-order: stroke fill;
-    text-shadow: 3px 3px 0 var(--line); animation: stamp .38s var(--bounce) backwards;
-  }
-  @keyframes combo-in { from { transform: translateY(-14px) scale(.4); opacity: 0; } }
-  @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(4deg) translateY(-2px); } }
+  .spark { display: grid; transform-origin: 50% 90%; animation: flicker .35s ease-in-out infinite alternate; }
+  .spark :global(svg) { width: 18px; height: 18px; fill: var(--red); color: var(--line); }
+  .n { font-size: 15px; line-height: 1; color: var(--text); animation: bump-n .3s var(--bounce) backwards; }
+  @keyframes combo-in { from { transform: translateY(-8px) scale(.6); opacity: 0; } }
   @keyframes flicker { from { transform: scale(.94, 1.04) skewX(-4deg); } to { transform: scale(1.04, .96) skewX(4deg); } }
-  @keyframes stamp { from { transform: scale(1.9) rotate(10deg); opacity: 0; } 60% { opacity: 1; } }
+  @keyframes bump-n { from { transform: scale(1.4); opacity: 0; } }
   .delta {
     place-self: start end; z-index: 2; margin: -10px -4px 0 0; padding: 2px 10px; font-size: 22px;
     background: var(--green); color: var(--ink); border: var(--bw) solid var(--line); border-radius: 12px;
