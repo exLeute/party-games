@@ -127,7 +127,7 @@
         <span class="icon-tile"><Icon name={g.icon} /></span>
         <span class="desc">{t(`${g.id}Desc` as Key)}</span>
       </div>
-      <button type="button" class="btn big wide playbtn" onclick={() => play(g)}><Icon name="play" size={18} />{t('playGame')}</button>
+      <button type="button" class="btn go playbtn" onclick={() => play(g)}><Icon name="play" size={14} stroke={3} />{t('playGame')}</button>
     </div>
     <RuleList id={g.id} />
   </Modal>
@@ -163,10 +163,11 @@
   /* An oversized icon fills the right of the tile, cut off by its edge, behind the name. */
   .mark { position: absolute; right: -10px; top: -8px; opacity: .25; pointer-events: none; }
   .about { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); border: var(--bw) solid var(--line); border-radius: 12px; }
-  .top { gap: 12px; align-items: center; }
+  .top { gap: 12px; align-items: flex-start; }
   .about .icon-tile { width: 44px; height: 44px; border-radius: 11px; }
-  .desc { min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.3; }
-  .playbtn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .desc { min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.35; }
+  .playbtn { align-self: flex-end; min-height: 40px; padding: 0 18px; gap: 6px; font-family: var(--display); font-size: 13px; border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .playbtn:active { transform: translate(3px, 3px); box-shadow: none; }
   .spin :global(svg) { transition: transform .35s var(--bounce); }
   .spin:active :global(svg) { transform: rotate(90deg); }
 </style>

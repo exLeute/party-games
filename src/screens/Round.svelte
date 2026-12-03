@@ -267,7 +267,7 @@
             <span class="tag" style="background: var(--yellow)">{game.hat ? t(`stage${stage}` as Key) : `${t(word.d as Key)} · ${t(`t_${word.theme}` as Key)}`}</span>
           {/if}
           <span class="display word" class:long={word.w.length > 11}>{word.w}</span>
-          <span class="muted hint">{phase === 'last' ? t('lastWordSub') : game.hat ? t(`rule${stage}` as Key) : t(game.id === 'alias' ? 'aliasDesc' : 'charadesDesc')}</span>
+          <span class="muted hint">{phase === 'last' ? t('lastWordSub') : game.hat ? t(`rule${stage}` as Key) : t(game.id === 'alias' ? 'aliasHint' : 'charadesHint')}</span>
         </div>
         </div>
       {/key}

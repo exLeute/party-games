@@ -26,7 +26,8 @@
   .dialog { width: 100%; min-width: 0; max-width: 400px; max-height: calc(100dvh - 2 * var(--pad)); overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   /* Sized so the longest single-word title (Самозванець) stays whole next to the close button on a 360px phone. */
-  .head .h1 { min-width: 0; overflow-wrap: normal; font-size: clamp(18px, 5.8vw, 28px); }
-  .x { flex: none; width: 36px; min-height: 36px; height: 36px; border-radius: 10px; }
+  .head .h1 { min-width: 0; overflow-wrap: normal; font-size: clamp(18px, 5.8vw, 28px); margin-top: 5px; }
+  /* The margin lowers the capitals 2.5px to the middle of the close button plus its 3px shadow. */
+  .x { flex: none; width: 40px; height: 40px; min-width: 40px; min-height: 40px; border-radius: 10px; }
   .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
 </style>
