@@ -1,26 +1,77 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte'
   import Icon from '../components/Icon.svelte'
+  import Modal from '../components/Modal.svelte'
+  import RuleList from '../components/RuleList.svelte'
   import type { GameId } from '../lib/game'
   import { t, type Key } from '../lib/i18n'
+  import { buzz } from '../lib/sound'
   import { settings } from '../lib/store.svelte'
 
-  let { onPlay, onSettings, onContinue }: { onPlay: (id: GameId | 'impostor' | 'bomb' | 'meld' | 'three' | 'five' | 'cross' | 'mini' | 'snake') => void; onSettings: () => void; onContinue?: () => void } = $props()
+  type Id = GameId | 'impostor' | 'bomb' | 'meld' | 'three' | 'five' | 'cross' | 'mini' | 'snake'
+  let { onPlay, onSettings, onContinue }: { onPlay: (id: Id) => void; onSettings: () => void; onContinue?: () => void } = $props()
 
-  const games = [
-    { id: 'alias', icon: 'bubble', color: 'var(--yellow)' },
-    { id: 'charades', icon: 'person', color: 'var(--blue)' },
-    { id: 'letter', icon: 'letter', color: 'var(--purple)' },
-    { id: 'hat', icon: 'hat', color: 'var(--red)' },
-    { id: 'forehead', icon: 'forehead', color: 'var(--blue)' },
-    { id: 'impostor', icon: 'mask', color: 'var(--pink)' },
-    { id: 'bomb', icon: 'bomb', color: 'var(--orange)' },
-    { id: 'meld', icon: 'meld', color: 'var(--purple)' },
-    { id: 'three', icon: 'timer', color: 'var(--yellow)' },
-    { id: 'five', icon: 'tiles', color: 'var(--green)' },
-    { id: 'cross', icon: 'crossword', color: 'var(--purple)' },
-    { id: 'mini', icon: 'mini', color: 'var(--pink)' },
-    { id: 'snake', icon: 'snake', color: 'var(--orange)' },
-  ] as const
+  type Game = { id: Id; icon: ComponentProps<typeof Icon>['name']; color: string }
+  const groups: { title: Key; games: Game[] }[] = [
+    { title: 'g_teams', games: [
+      { id: 'alias', icon: 'bubble', color: 'var(--yellow)' },
+      { id: 'charades', icon: 'person', color: 'var(--blue)' },
+      { id: 'letter', icon: 'letter', color: 'var(--purple)' },
+      { id: 'hat', icon: 'hat', color: 'var(--red)' },
+      { id: 'forehead', icon: 'forehead', color: 'var(--green)' },
+    ] },
+    { title: 'g_party', games: [
+      { id: 'impostor', icon: 'mask', color: 'var(--pink)' },
+      { id: 'bomb', icon: 'bomb', color: 'var(--orange)' },
+      { id: 'meld', icon: 'meld', color: 'var(--purple)' },
+      { id: 'three', icon: 'timer', color: 'var(--yellow)' },
+    ] },
+    { title: 'g_puzzles', games: [
+      { id: 'five', icon: 'tiles', color: 'var(--green)' },
+      { id: 'cross', icon: 'crossword', color: 'var(--blue)' },
+      { id: 'mini', icon: 'mini', color: 'var(--pink)' },
+      { id: 'snake', icon: 'snake', color: 'var(--orange)' },
+    ] },
+  ]
+
+  // Tap plays; holding a tile opens its description and rules instead.
+  const HOLD = 450
+  let info = $state<Game | null>(null)
+  let pressing = $state<Id | null>(null)
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let held = false
+  let x0 = 0
+  let y0 = 0
+  function down(e: PointerEvent, g: Game) {
+    held = false
+    x0 = e.clientX
+    y0 = e.clientY
+    pressing = g.id
+    clearTimeout(timer)
+    timer = setTimeout(() => open(g), HOLD)
+  }
+  function move(e: PointerEvent) {
+    // A finger that moves is scrolling, not holding.
+    if (pressing && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) cancel()
+  }
+  function cancel() {
+    clearTimeout(timer)
+    pressing = null
+  }
+  function open(g: Game) {
+    cancel()
+    held = true
+    buzz(15)
+    info = g
+  }
+  function tap(g: Game) {
+    if (held) { held = false; return } // the click that ends a hold
+    onPlay(g.id)
+  }
+  function play(g: Game) {
+    info = null
+    onPlay(g.id)
+  }
 </script>
 
 <main class="screen fixed">
@@ -36,7 +87,7 @@
 
   <div class="title rise">
     <h1 class="h1">{t('choose')}</h1>
-    <p class="muted">{t('tagline')}</p>
+    <p class="muted">{t('holdHint')}</p>
   </div>
 
   {#if onContinue}
@@ -44,47 +95,76 @@
   {/if}
 
   <div class="scroll">
-  {#each games as g, i (g.id)}
-    <button type="button" class="box card rise" style="--i: {i + 2}; background: {g.color}" onclick={() => onPlay(g.id)}>
-      <span class="row">
-        <span class="icon-tile"><Icon name={g.icon} /></span>
-        <span class="display name grow ellipsis">{t(g.id)}</span>
-        <span class="go-arrow"><Icon name="arrow" size={24} stroke={3} /></span>
-      </span>
-      <span class="desc">{t(`${g.id}Desc` as Key)}</span>
-      <span class="tag">{t(`${g.id}Meta` as Key)}</span>
-    </button>
-  {/each}
-
-  <div class="more rise" style="--i: {games.length + 2}"><Icon name="plus" size={20} stroke={3} />{t('more')}</div>
+    {#each groups as gr, k (gr.title)}
+      <section class="group">
+        <h2 class="label rise" style="--i: {k * 5 + 2}">{t(gr.title)}</h2>
+        <div class="grid">
+          {#each gr.games as g, i (g.id)}
+            <button
+              type="button" class="box tile rise" class:pressing={pressing === g.id}
+              style="--i: {k * 5 + i + 3}; background: {g.color}"
+              aria-label="{t(g.id)}. {t(`${g.id}Desc` as Key)}"
+              onpointerdown={(e) => down(e, g)} onpointermove={move} onpointerup={cancel} onpointercancel={cancel} onpointerleave={cancel}
+              oncontextmenu={(e) => { e.preventDefault(); if (!info) open(g) }}
+              onclick={() => tap(g)}
+            >
+              <span class="icon-tile"><Icon name={g.icon} size={18} /></span>
+              <span class="display name">{t(g.id)}</span>
+            </button>
+          {/each}
+        </div>
+      </section>
+    {/each}
   </div>
 </main>
+
+{#if info}
+  {@const g = info}
+  <Modal title={t(g.id)}>
+    <div class="about" style="background: {g.color}">
+      <span class="icon-tile"><Icon name={g.icon} /></span>
+      <div class="col">
+        <span class="desc">{t(`${g.id}Desc` as Key)}</span>
+        <span class="tag">{t(`${g.id}Meta` as Key)}</span>
+      </div>
+    </div>
+    <RuleList id={g.id} />
+    <button type="button" class="btn big wide go" onclick={() => play(g)}><Icon name="play" size={18} />{t('playGame')}</button>
+    <button type="button" class="btn wide" onclick={() => (info = null)}>{t('close')}</button>
+  </Modal>
+{/if}
 
 <style>
   .app { font-size: 15px; }
   .title { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: 15px; }
-  .card {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%;
-    padding: 16px 18px; text-align: left; color: var(--ink);
+  .group { display: flex; flex-direction: column; gap: 10px; }
+  .group + .group { margin-top: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tile {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    gap: 8px; min-height: 84px; padding: 10px 12px 12px;
+    text-align: left; color: var(--ink); box-shadow: 4px 4px 0 var(--line);
     transition: transform .1s, box-shadow .1s;
+    -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
   }
-  .card:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--line); }
-  .card .row { width: 100%; }
+  .tile:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--line); }
+  /* While held, a bar fills along the bottom: let go early to play, keep holding for the rules. */
+  .tile::after {
+    content: ''; position: absolute; left: 0; bottom: 0; height: 5px; width: 0;
+    background: var(--ink); opacity: .35;
+  }
+  .tile.pressing::after { animation: charge .45s linear .1s forwards; }
+  @keyframes charge { from { width: 0; } to { width: 100%; } }
   .icon-tile {
-    flex: none; width: 44px; height: 44px; display: grid; place-items: center;
-    background: var(--paper); border: var(--bw) solid var(--ink); border-radius: 10px;
-    animation: float 2.4s ease-in-out infinite;
+    flex: none; width: 32px; height: 32px; display: grid; place-items: center;
+    background: var(--paper); border: var(--bw) solid var(--ink); border-radius: 9px;
   }
-  .card:nth-of-type(even) .icon-tile { animation-delay: -1.2s; }
-  .name { font-size: clamp(18px, 5.5vw, 22px); }
-  .go-arrow { transition: transform .2s var(--bounce); }
-  .card:active .go-arrow { transform: translateX(6px); }
-  .desc { font-size: 15px; font-weight: 800; }
-  .more {
-    display: flex; align-items: center; gap: 10px; padding: 14px 18px;
-    border: var(--bw) dashed var(--muted); border-radius: var(--r);
-    color: var(--muted); font-size: 15px; font-weight: 800;
-  }
+  /* Sized so the longest single word (Самозванець) still fits a 360px phone: names wrap only between words. */
+  .name { max-width: 100%; font-size: clamp(12px, 3.7vw, 15px); line-height: 1.15; }
+  .about { display: flex; gap: 12px; align-items: flex-start; padding: 12px; color: var(--ink); border: var(--bw) solid var(--line); border-radius: 12px; }
+  .about .icon-tile { width: 44px; height: 44px; border-radius: 11px; }
+  .col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+  .desc { font-size: 15px; font-weight: 800; line-height: 1.3; }
   .spin :global(svg) { transition: transform .35s var(--bounce); }
   .spin:active :global(svg) { transform: rotate(90deg); }
 </style>

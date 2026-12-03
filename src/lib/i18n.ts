@@ -2,10 +2,14 @@ import { settings } from './store.svelte'
 
 const en = {
   app: 'Word Games',
-  tagline: 'Pass the phone, take turns.',
+  holdHint: 'Tap to play, hold for the rules',
+  g_teams: 'Team games',
+  g_party: 'One phone, everyone',
+  g_puzzles: 'Puzzles',
+  playGame: 'Play',
+  close: 'Close',
   choose: 'Choose a game',
   continue: 'Continue game',
-  more: 'More games coming soon',
   settings: 'Settings',
   back: 'Back',
   alias: 'Alias',
@@ -356,10 +360,14 @@ const en = {
 
 const uk: typeof en = {
   app: 'Word Games',
-  tagline: 'Передавайте телефон по колу.',
+  holdHint: 'Торкнись, щоб грати, утримуй, щоб побачити правила',
+  g_teams: 'Командні ігри',
+  g_party: 'Один телефон на всіх',
+  g_puzzles: 'Головоломки',
+  playGame: 'Грати',
+  close: 'Закрити',
   choose: 'Обери гру',
   continue: 'Продовжити гру',
-  more: 'Скоро нові ігри',
   settings: 'Налаштування',
   back: 'Назад',
   alias: 'Аліас',
