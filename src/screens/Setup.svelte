@@ -29,6 +29,7 @@
   const allOn = $derived(allThemes.every((x) => o.themes.includes(x)))
   const adult = $derived(isAdult(o))
   const hat = id === 'hat'
+  const laugh = id === 'laugh' // plays its own prompts: no word themes or difficulty
 
   function toggleTheme(th: string) {
     o.themes = o.themes.includes(th) ? o.themes.filter((x) => x !== th) : [...o.themes, th]
@@ -107,12 +108,14 @@
 
     <section class="box sec rise" style="--i: 1">
       {#if !o.unlimited}<Stepper label={t('roundTime')} bind:value={o.roundSeconds} min={15} max={180} step={15} unit={t('sec')} />{/if}
-      <Toggle label={t('unlimited')} hint={t('unlimitedHint')} bind:checked={o.unlimited} />
-      {#if !hat}<Stepper label={t('target')} bind:value={o.targetScore} min={5} max={150} step={5} />{/if}
+      {#if !laugh}<Toggle label={t('unlimited')} hint={t('unlimitedHint')} bind:checked={o.unlimited} />{/if}
+      {#if laugh}<Stepper label={t('roundsEach')} bind:value={o.rounds} min={1} max={10} />
+      {:else if !hat}<Stepper label={t('target')} bind:value={o.targetScore} min={5} max={150} step={5} />{/if}
       {#if id === 'letter'}<Stepper label={t('perTurn')} bind:value={o.perTurn} min={3} max={10} />{/if}
     </section>
 
     {#if hat}<p class="hint rise" style="--i: 2"><b>{t('randomThemes')}.</b> {t('randomHint')}</p>{/if}
+    {#if !laugh}
     <section class="box sec rise" style="--i: 2">
       <h2 class="label">{t('difficulty')}</h2>
       <div class="chips">
@@ -134,13 +137,19 @@
         <button type="button" class="chip adult" aria-pressed={adult} onclick={() => toggleTheme(ADULT_THEME)}>{t('t_adult')}</button>
       </div>
     </section>
+    {/if}
 
     <!-- One Letter has no rule switches, so no empty box for it. -->
     {#if id !== 'letter'}
     <section class="box sec rise" style="--i: 4">
       <h2 class="label">{t('rules')}</h2>
-      <Toggle label={t('skipPenalty')} bind:checked={o.skipPenalty} />
-      {#if !hat}
+      {#if laugh}
+        <Toggle label={t('corpseRule')} hint={t('corpseRuleHint')} bind:checked={o.skipPenalty} />
+        <Toggle label={t('t_adult')} hint={t('adultPrompts')} bind:checked={() => adult, () => toggleTheme(ADULT_THEME)} />
+      {:else}
+        <Toggle label={t('skipPenalty')} bind:checked={o.skipPenalty} />
+      {/if}
+      {#if !hat && !laugh}
         {#if id !== 'forehead'}<Toggle label={t('lastWord')} hint={t('lastWordHint')} bind:checked={o.lastWord} />{/if}
         <Toggle label={t('equalTurns')} hint={t('equalTurnsHint')} bind:checked={o.equalTurns} />
       {/if}
@@ -149,8 +158,8 @@
   </div>
 
   <footer class="foot">
-    {#if !hat}{#key count}<p class="count bump" class:low={count < 30}>{count < 30 ? t('poolLow') : t('poolCount', { n: count })}</p>{/key}{/if}
-    <button type="button" class="btn huge wide go" disabled={!hat && count === 0} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
+    {#if !hat && !laugh}{#key count}<p class="count bump" class:low={count < 30}>{count < 30 ? t('poolLow') : t('poolCount', { n: count })}</p>{/key}{/if}
+    <button type="button" class="btn huge wide go" disabled={!hat && !laugh && count === 0} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
   </footer>
 </main>
 

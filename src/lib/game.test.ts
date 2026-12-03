@@ -53,6 +53,12 @@ describe('winner', () => {
     expect(winner(g([12, 12], [2, 2]))).toBeNull()
     expect(winner(g([9, 3], [2, 2]))).toBeNull()
   })
+  it("ends Don't Laugh after the set rounds, whatever the scores", () => {
+    const l = (scores: number[], turns: number[]) => ({ ...newGame('laugh', opts({ rounds: 2 }), []), scores, turns })
+    expect(winner(l([9, 3], [2, 1]))).toBeNull()
+    expect(winner(l([3, 9], [2, 2]))).toBe(1)
+    expect(winner(l([0, 0], [2, 2]))).toBe(0) // a draw: the winner screen shows the tie
+  })
 })
 
 describe('players and records', () => {

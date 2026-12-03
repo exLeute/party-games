@@ -1,0 +1,184 @@
+# Don't Laugh prompts, one per line. Each should invite a quick string of different funny answers.
+# [wide]: everyday prompts (mild dark humour is fine). [adult]: 18+ only.
+
+[wide]
+Things you don't want to hear from your surgeon
+Things you don't want to hear from your pilot
+Things you don't want to hear at the dentist
+Things you don't want to hear from your hairdresser
+Things you don't want to hear from a taxi driver
+Things you don't want to hear from your mechanic
+Things you don't want to hear at a job interview
+Things you don't want to hear from your new neighbour
+Things you don't want to hear from a vet
+Things you don't want to hear from a magician
+Things you don't want to hear from your sat nav
+Things you don't want to hear from a lifeguard
+Things you don't want to hear from a tattoo artist
+Things you don't want to hear from a waiter
+Things you don't want to hear from a babysitter
+Things you don't want to hear at a funeral
+Things you don't want to hear in a hospital
+Things you don't want to hear on a rollercoaster
+Things you don't want to hear from your landlord
+Things you don't want to hear from a fortune teller
+Things you don't want to hear from a restaurant kitchen
+Things you don't want to hear from your skydiving instructor
+Things you don't want to hear from a zookeeper
+Things you don't want to hear from your bank
+Things you don't want to hear from a smart speaker
+Things you don't want to hear from a plumber
+Things you don't want to hear in a lift
+Things you don't want to hear from your future self
+Things you don't want to hear at a wedding
+Things you don't want to hear from a ghost
+Things you don't want to hear from a bus driver
+Things you don't want to hear from your mother-in-law
+Things a robot would say on its first day at work
+Things you shouldn't say at a job interview
+Things you shouldn't say to a police officer
+Things you shouldn't say on a first date
+Things you shouldn't say when you meet the parents
+Things you shouldn't say at a birthday party
+Things you shouldn't shout in a library
+Things you shouldn't say to a bride
+Things you shouldn't say during a haircut
+Things you shouldn't say in a museum
+Things you shouldn't say on a plane
+Things you shouldn't say to your boss
+Things you shouldn't write in a birthday card
+Things you shouldn't say in a farewell speech
+Bad names for a pet shop
+Bad names for a hospital
+Bad names for a nursery
+Bad names for an airline
+Bad names for a dental clinic
+Bad names for a restaurant
+Bad names for a perfume
+Bad names for a superhero
+Bad names for a boat
+Bad names for a band
+Bad names for a racehorse
+Bad names for a dating app
+Bad names for a medicine
+Rejected slogans for a funeral home
+Rejected slogans for an airline
+Rejected slogans for a gym
+Rejected slogans for a toothpaste
+Rejected slogans for a bank
+Rejected slogans for a burger chain
+Rejected slogans for a car
+Rejected slogans for a school
+Ice cream flavours nobody asked for
+Rejected names for a new planet
+Olympic sports that didn't make the cut
+Fairy tales no publisher wanted
+Superpowers you'd rather not have
+Christmas songs nobody will sing
+The worst things to find in your soup
+The worst things to put on a CV
+The worst things to bring to a picnic
+The worst things to say during a power cut
+The worst gifts for a teacher
+The worst places to fall asleep
+The worst moments to get a phone call
+The worst excuses for being late
+The worst things to say when you win an award
+The worst things to whisper to a stranger
+The worst names for a baby
+The worst things to hear on a baby monitor
+The worst things to say in a team meeting
+The worst opening lines for a novel
+The worst last words
+The worst theme park rides
+The worst ideas for a reality show
+The worst things to be famous for
+The worst wishes to ask a genie for
+The worst things to say into a mic you thought was off
+The worst ways to start a speech
+The worst things to find in your new flat
+The worst fortune cookie messages
+The worst texts to send to the wrong person
+The worst wedding toasts
+The worst things to post in the family group chat
+Signs your house is haunted
+Signs you're too old for this party
+Signs your cat is planning something
+Signs your date is a vampire
+Signs your teacher is an alien
+Signs you're in a horror film
+Signs your phone is smarter than you
+Signs your neighbour is a spy
+Signs your granny is a secret agent
+Signs this flight won't be fun
+What your dog thinks when you leave the house
+What a cat would write in its diary
+What a fridge would say if it could talk
+What a sat nav says when it loses its temper
+What a superhero does on a day off
+What a pirate says at a job interview
+What a vampire says at the dentist
+What ghosts complain about
+What a sleepwalker might get up to
+What you'd hear at a zombie's birthday party
+What grandparents say about the internet
+What you overhear in a doctor's waiting room
+What you overhear at a family dinner
+What a toddler would do as president
+New laws if a cat ran the country
+Odd things to do in a lift
+Ways to get out of doing the dishes
+Ways to tell someone they have food in their teeth
+Ways to ruin a wedding photo
+Ways to scare off a burglar
+Ways to make a meeting more exciting
+Ways to annoy a mime
+What the Mona Lisa is really thinking
+What your pet gets up to when you're out
+What aliens think of humans
+How the neighbour explains drilling on Sunday morning
+
+[adult]
+Things you don't want to hear in bed
+Things you don't want to hear from a one-night stand
+Things you don't want to hear in a sex shop
+Things you don't want to hear from a proctologist
+Things you don't want to hear from your partner's ex
+Things you don't want to hear the morning after
+Things you don't want to hear at a stag or hen party
+Things you don't want to hear on a nudist beach
+Things you shouldn't say during sex
+Things you shouldn't say in a strip club
+Things you shouldn't moan in bed
+Things you shouldn't text your ex at 3 am
+Things you shouldn't say to your mother-in-law after a few drinks
+Bad names for a condom brand
+Bad names for a sex toy
+Bad names for a strip club
+Bad names for a cocktail
+Bad names for an erotic novel
+Rejected slogans for a condom brand
+Rejected slogans for a dating app
+Rejected slogans for a hangover cure
+The worst pickup lines
+The worst things to say after sex
+The worst things to say during a break-up
+The worst things to find in your partner's browser history
+The worst places to have sex
+The worst things to shout when drunk
+The worst tattoos to get on your bum
+The worst things to hear through a hotel wall
+The worst things to send your boss by accident
+The worst things to say at your ex's funeral
+The worst things to say to a nun
+Signs you drank too much last night
+Signs your date is going badly
+Signs your partner is cheating
+Signs you're getting old in bed
+What "Netflix and chill" really means
+What your hangover would say to you
+What you overhear in a nightclub toilet
+What your private parts would say if they could talk
+Ways to sneak out after a one-night stand
+Excuses for a disappointing night in bed
+Innocent things that sound dirty

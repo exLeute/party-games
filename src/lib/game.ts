@@ -1,6 +1,6 @@
 // Pure game rules: no DOM, no storage. Covered by game.test.ts.
 
-export type GameId = 'alias' | 'charades' | 'letter' | 'hat' | 'forehead'
+export type GameId = 'alias' | 'charades' | 'letter' | 'hat' | 'forehead' | 'laugh'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type DifficultyMode = Difficulty | 'roulette'
 export type WordData = Record<string, Partial<Record<Difficulty, string[]>>>
@@ -14,6 +14,7 @@ export interface Options {
   unlimited?: boolean // no clock: the explainer ends the turn
   perTurn?: number // One Letter: words to explain each turn
   targetScore: number
+  rounds?: number // Don't Laugh: turns per team, then the most points wins
   difficulty: DifficultyMode
   themes: string[] // may include ADULT_THEME, which is off unless picked
   skipPenalty: boolean
@@ -94,6 +95,7 @@ export const isAdult = (o: Pick<Options, 'themes'>) => o.themes.includes(ADULT_T
 export const POINTS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 }
 
 export function themesFor(id: GameId): string[] {
+  if (id === 'laugh') return [] // plays its own prompts, not the word themes
   return THEMES.filter((t) => id !== 'charades' || t.charades).map((t) => t.id)
 }
 
@@ -102,6 +104,7 @@ export function defaultOptions(id: GameId, teamNames: string[]): Options {
     teams: teamNames.slice(0, 2),
     players: [[], []],
     roundSeconds: id === 'charades' ? 90 : 60,
+    rounds: 3,
     targetScore: id === 'alias' || id === 'hat' ? 30 : 20,
     difficulty: 'medium',
     themes: themesFor(id),
@@ -246,6 +249,8 @@ export function winner(g: GameState): number | null {
   const top = Math.max(...g.scores)
   // The hat ends after its last stage, whatever the scores (a tie is shown as a draw).
   if (g.hat) return g.hat.stage >= HAT_STAGES ? g.scores.indexOf(top) : null
+  // Don't Laugh ends after a set number of turns each, so every team performs equally often (a tie is a draw).
+  if (g.id === 'laugh') return Math.min(...g.turns) >= (g.o.rounds ?? 3) ? g.scores.indexOf(top) : null
   if (top < g.o.targetScore) return null
   if (g.o.equalTurns && g.turns.some((t) => t !== g.turns[0])) return null
   const leaders = g.scores.filter((s) => s === top).length

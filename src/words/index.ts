@@ -30,3 +30,6 @@ export const MINI: Record<Lang, Clue[]> = { en: short('en'), uk: short('uk') }
 // Topics for Word Bomb and Three in Five: src/words/topics/<lang>.txt
 const topics = import.meta.glob<string>('./topics/*.txt', { query: '?raw', import: 'default', eager: true })
 export const TOPICS: Record<Lang, Topics> = { en: parseTopics(topics['./topics/en.txt']), uk: parseTopics(topics['./topics/uk.txt']) }
+// Don't Laugh prompts: src/words/laugh/<lang>.txt ([wide] = everyday, [adult] = 18+)
+const laugh = import.meta.glob<string>('./laugh/*.txt', { query: '?raw', import: 'default', eager: true })
+export const PROMPTS: Record<Lang, Topics> = { en: parseTopics(laugh['./laugh/en.txt']), uk: parseTopics(laugh['./laugh/uk.txt']) }

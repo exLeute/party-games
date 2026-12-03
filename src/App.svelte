@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
   import { registerSW } from 'virtual:pwa-register'
   import GameMenu from './components/GameMenu.svelte'
-  import { applyTurn, buildDeck, draw, drawHat, newGame, pickLetter, pool, shuffle, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
+  import { applyTurn, buildDeck, draw, drawHat, isAdult, newGame, pickLetter, pool, shuffle, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
   import { t } from './lib/i18n'
   import { load, markSeen, save, seenWords, settings } from './lib/store.svelte'
   import { screenIn, scrollbars, TEAM_COLORS } from './lib/ui'
@@ -13,6 +13,7 @@
   import LetterRound from './screens/LetterRound.svelte'
   import WordSnake from './screens/WordSnake.svelte'
   import ForeheadRound from './screens/ForeheadRound.svelte'
+  import LaughRound from './screens/LaughRound.svelte'
   import Impostor from './screens/Impostor.svelte'
   import MindMeld from './screens/MindMeld.svelte'
   import ThreeInFive from './screens/ThreeInFive.svelte'
@@ -24,7 +25,7 @@
   import Setup from './screens/Setup.svelte'
   import Turn from './screens/Turn.svelte'
   import Winner from './screens/Winner.svelte'
-  import { WORDS } from './words'
+  import { PROMPTS, WORDS } from './words'
 
   type Party = 'impostor' | 'bomb' | 'meld' | 'three'
   type Screen = 'home' | 'settings' | 'setup' | 'fill' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'mini' | 'snake' | Party
@@ -42,11 +43,17 @@
   let askQuit = $state(false)
   let win = $state(0)
 
-  const words = $derived(game ? pool(WORDS[settings.lang], game.o) : [])
+  // Don't Laugh deals its prompts like words, so the deck, refills and fresh-first order all work the same.
+  const source = (id: GameId, o: Options): Word[] => {
+    if (id !== 'laugh') return pool(WORDS[settings.lang], o)
+    const p = PROMPTS[settings.lang]
+    return [...p.wide, ...(isAdult(o) ? p.adult : [])].map((w) => ({ w, d: 'easy', theme: 'laugh' }))
+  }
+  const words = $derived(game ? source(game.id, game.o) : [])
   const inGame = $derived(screen === 'fill' || screen === 'turn' || screen === 'round' || screen === 'review' || PARTY.includes(screen))
 
   function startGame(id: GameId, o: Options) {
-    const all = pool(WORDS[settings.lang], o)
+    const all = source(id, o)
     game = { ...newGame(id, o, buildDeck(all, seenWords(settings.lang))), lang: settings.lang }
     screen = id === 'hat' ? 'fill' : 'turn'
   }
@@ -94,6 +101,12 @@
     last = l
     markSeen(settings.lang, [...p, ...(l ? [l] : [])].map((x) => x.word).filter((w) => w.theme !== 'hat').map((w) => w.w))
     screen = 'review'
+  }
+  // Don't Laugh fixes mis-taps on its own end screen, so it skips the word review.
+  function laughEnd(p: Played[]) {
+    markSeen(settings.lang, [...new Set(p.map((x) => x.word.w))])
+    last = null
+    nextTurn(p, null)
   }
   function nextTurn(p: Played[], lastTeam: number | null) {
     if (!game) return
@@ -208,6 +221,8 @@
       <Turn {game} onStart={startRound} onQuit={() => (askQuit = true)} />
     {:else if game && deal && game.id === 'letter' && screen === 'round'}
       <LetterRound {game} words={deal.words} letter={deal.letter} bind:paused onEnd={endRound} onQuit={quit} />
+    {:else if game && game.id === 'laugh' && screen === 'round'}
+      <LaughRound {game} drawWord={() => draw(game!, words)} bind:paused onEnd={laughEnd} onQuit={quit} />
     {:else if game && game.id === 'forehead' && screen === 'round'}
       <ForeheadRound {game} drawWord={() => draw(game!, words)} bind:paused onEnd={endRound} onQuit={quit} />
     {:else if game && screen === 'round'}

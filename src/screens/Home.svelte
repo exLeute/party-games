@@ -19,6 +19,7 @@
       { id: 'letter', icon: 'letter', color: 'var(--purple)' },
       { id: 'hat', icon: 'hat', color: 'var(--red)' },
       { id: 'forehead', icon: 'forehead', color: 'var(--green)' },
+      { id: 'laugh', icon: 'laugh', color: 'var(--pink)' },
     ] },
     { title: 'g_party', games: [
       { id: 'impostor', icon: 'mask', color: 'var(--pink)' },

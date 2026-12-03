@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { addPoints, chunks, fresh, fuseMs, impostorRound, maxImpostors, nextAlive, pairs, parseTopics, pickImpostors, ranking, roundWinner, tickGap } from './party'
-import { TOPICS, WORDS } from '../words'
+import { PROMPTS, TOPICS, WORDS } from '../words'
 
 const seq = (...xs: number[]) => { let i = 0; return () => xs[i++ % xs.length] }
 
@@ -56,6 +56,12 @@ describe('topics', () => {
       expect(TOPICS[lang].wide.length).toBeGreaterThanOrEqual(120)
       expect(TOPICS[lang].narrow.length).toBeGreaterThanOrEqual(80)
       expect(TOPICS[lang].adult.length).toBeGreaterThanOrEqual(25)
+    }
+  })
+  it("has plenty of Don't Laugh prompts in both languages", () => {
+    for (const lang of ['en', 'uk'] as const) {
+      expect(PROMPTS[lang].wide.length).toBeGreaterThanOrEqual(120)
+      expect(PROMPTS[lang].adult.length).toBeGreaterThanOrEqual(35)
     }
   })
   it('fresh picks unused items first', () => {

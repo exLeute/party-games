@@ -21,7 +21,8 @@
     w: 8 + Math.random() * 8,
   }))
   // Picked once, so titles don't change on re-render.
-  const list = awards(game.stats, isAdult(game.o), settings.lang)
+  // The awards talk about guessed words, which Don't Laugh has none of.
+  const list = game.id === 'laugh' ? [] : awards(game.stats, isAdult(game.o), settings.lang)
   const LOOK: Record<AwardId, { icon: 'medal' | 'flame' | 'bolt' | 'skipicon' | 'snail' | 'help'; color: string }> = {
     mvp: { icon: 'medal', color: 'var(--yellow)' },
     streak: { icon: 'flame', color: 'var(--orange)' },

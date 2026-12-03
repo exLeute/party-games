@@ -11,15 +11,16 @@
   const hat = $derived(game.hat)
   const acting = $derived(hat ? hat.stage === 1 : game.id === 'charades')
   const head = game.id === 'forehead'
-  const pass = $derived(who ? t('passTo', { name: who }) : t(head ? 'passForehead' : acting ? 'passCharades' : 'passAlias'))
-  const role = $derived(head ? t('wears') : hat?.stage === 2 ? t('saysOne') : t(acting ? 'acts' : 'explains'))
+  const laugh = game.id === 'laugh'
+  const pass = $derived(who ? t('passTo', { name: who }) : t(laugh ? 'passLaugh' : head ? 'passForehead' : acting ? 'passCharades' : 'passAlias'))
+  const role = $derived(laugh ? t('laughHolds') : head ? t('wears') : hat?.stage === 2 ? t('saysOne') : t(acting ? 'acts' : 'explains'))
 </script>
 
 <main class="screen fixed">
   <header class="row between">
     <button type="button" class="btn icon" aria-label={t('quit')} onclick={onQuit}><Icon name="close" stroke={3} /></button>
     <span class="label">{hat ? t('hatStage', { n: hat.stage + 1 }) : t('round', { n: round })}</span>
-    <span class="tag">{hat ? t('leftInHat', { n: hat.left.length }) : t('toWin', { n: game.o.targetScore })}</span>
+    <span class="tag">{hat ? t('leftInHat', { n: hat.left.length }) : laugh ? t('roundsTotal', { n: game.o.rounds ?? 3 }) : t('toWin', { n: game.o.targetScore })}</span>
   </header>
 
   <div class="scroll">
@@ -37,9 +38,10 @@
     {#if who}
       <h1 class="display big">{who}</h1>
       <p class="role">{role}</p>
-      {#if rest.length}<p class="guess">{t(head ? 'giveClues' : 'guess', { names: rest.join(', ') })}</p>{/if}
+      {#if laugh}<p class="guess">{t('laughRole')}</p>{:else if rest.length}<p class="guess">{t(head ? 'giveClues' : 'guess', { names: rest.join(', ') })}</p>{/if}
     {:else}
       <h1 class="display big">{game.o.teams[game.team]}</h1>
+      {#if laugh}<p class="guess">{t('laughRole')}</p>{/if}
     {/if}
     <div class="pass rise" style="--i: 2"><span class="phone"><Icon name="phone" size={22} stroke={2.6} /></span>{pass}</div>
   </section>
@@ -52,7 +54,7 @@
           <span class="grow ellipsis">{name}</span>
           <span class="display">{game.scores[i]}</span>
         </div>
- {#if !hat}<div class="bar"><div class="fill" style="width: {Math.max(0, Math.min(100, (game.scores[i] / game.o.targetScore) * 100))}%; background: {TEAM_COLORS[i]}"></div></div>{/if}
+ {#if !hat && !laugh}<div class="bar"><div class="fill" style="width: {Math.max(0, Math.min(100, (game.scores[i] / game.o.targetScore) * 100))}%; background: {TEAM_COLORS[i]}"></div></div>{/if}
       </div>
     {/each}
   </section>
