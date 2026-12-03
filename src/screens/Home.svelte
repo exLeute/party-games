@@ -109,7 +109,7 @@
               oncontextmenu={(e) => { e.preventDefault(); if (!info) open(g) }}
               onclick={() => tap(g)}
             >
-              <span class="icon-tile"><Icon name={g.icon} size={18} /></span>
+              <span class="mark" aria-hidden="true"><Icon name={g.icon} size={64} stroke={2} /></span>
               <span class="display name">{t(g.id)}</span>
             </button>
           {/each}
@@ -121,17 +121,15 @@
 
 {#if info}
   {@const g = info}
-  <Modal title={t(g.id)}>
+  <Modal title={t(g.id)} onClose={() => (info = null)}>
     <div class="about" style="background: {g.color}">
-      <span class="icon-tile"><Icon name={g.icon} /></span>
-      <div class="col">
+      <div class="row top">
+        <span class="icon-tile"><Icon name={g.icon} /></span>
         <span class="desc">{t(`${g.id}Desc` as Key)}</span>
-        <span class="tag">{t(`${g.id}Meta` as Key)}</span>
       </div>
+      <button type="button" class="btn big wide playbtn" onclick={() => play(g)}><Icon name="play" size={18} />{t('playGame')}</button>
     </div>
     <RuleList id={g.id} />
-    <button type="button" class="btn big wide go" onclick={() => play(g)}><Icon name="play" size={18} />{t('playGame')}</button>
-    <button type="button" class="btn wide" onclick={() => (info = null)}>{t('close')}</button>
   </Modal>
 {/if}
 
@@ -143,7 +141,7 @@
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .tile {
     position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
-    gap: 8px; min-height: 84px; padding: 10px 12px 12px;
+    min-height: 64px; padding: 10px 12px 12px; justify-content: flex-end;
     text-align: left; color: var(--ink); box-shadow: 4px 4px 0 var(--line);
     transition: transform .1s, box-shadow .1s;
     -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
@@ -161,11 +159,14 @@
     background: var(--paper); border: var(--bw) solid var(--ink); border-radius: 9px;
   }
   /* Sized so the longest single word (Самозванець) still fits a 360px phone: names wrap only between words. */
-  .name { max-width: 100%; font-size: clamp(12px, 3.7vw, 15px); line-height: 1.15; }
-  .about { display: flex; gap: 12px; align-items: flex-start; padding: 12px; color: var(--ink); border: var(--bw) solid var(--line); border-radius: 12px; }
+  .name { position: relative; max-width: 100%; font-size: clamp(12px, 3.7vw, 15px); line-height: 1.15; }
+  /* An oversized icon fills the right of the tile, cut off by its edge, behind the name. */
+  .mark { position: absolute; right: -10px; top: -8px; opacity: .25; pointer-events: none; }
+  .about { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); border: var(--bw) solid var(--line); border-radius: 12px; }
+  .top { gap: 12px; align-items: center; }
   .about .icon-tile { width: 44px; height: 44px; border-radius: 11px; }
-  .col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
-  .desc { font-size: 15px; font-weight: 800; line-height: 1.3; }
+  .desc { min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.3; }
+  .playbtn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .spin :global(svg) { transition: transform .35s var(--bounce); }
   .spin:active :global(svg) { transform: rotate(90deg); }
 </style>

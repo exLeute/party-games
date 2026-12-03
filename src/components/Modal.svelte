@@ -1,13 +1,18 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { fade } from 'svelte/transition'
+  import { t } from '../lib/i18n'
   import { popIn } from '../lib/ui'
-  let { title, hint = '', children }: { title: string; hint?: string; children: Snippet } = $props()
+  import Icon from './Icon.svelte'
+  let { title, hint = '', onClose, children }: { title: string; hint?: string; onClose?: () => void; children: Snippet } = $props()
 </script>
 
 <div class="backdrop" transition:fade={{ duration: 120 }}>
   <div class="box dialog" role="dialog" aria-modal="true" aria-label={title} in:popIn>
-    <h2 class="h1">{title}</h2>
+    <div class="head">
+      <h2 class="h1">{title}</h2>
+      {#if onClose}<button type="button" class="btn icon x" aria-label={t('close')} onclick={onClose}><Icon name="close" size={18} stroke={3} /></button>{/if}
+    </div>
     {#if hint}<p class="muted">{hint}</p>{/if}
     <div class="actions">{@render children()}</div>
   </div>
@@ -19,5 +24,9 @@
     padding: var(--pad); background: rgba(0, 0, 0, .55);
   }
   .dialog { width: 100%; min-width: 0; max-width: 400px; max-height: calc(100dvh - 2 * var(--pad)); overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  /* Sized so the longest single-word title (Самозванець) stays whole next to the close button on a 360px phone. */
+  .head .h1 { min-width: 0; overflow-wrap: normal; font-size: clamp(18px, 5.8vw, 28px); }
+  .x { flex: none; width: 36px; min-height: 36px; height: 36px; border-radius: 10px; }
   .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
 </style>
