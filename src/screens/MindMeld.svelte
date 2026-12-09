@@ -10,26 +10,32 @@
   import { nav } from '../lib/nav'
   import { fresh, pairs, seat } from '../lib/party'
   import { sfx } from '../lib/sound'
-  import { load, save, settings } from '../lib/store.svelte'
+  import { keepParty, load, resumeParty, save, settings } from '../lib/store.svelte'
   import { popIn } from '../lib/ui'
   import { WORDS } from '../words'
 
-  let { onBack }: { onBack: () => void } = $props()
+  let { onBack, resume = false }: { onBack: () => void; resume?: boolean } = $props()
 
-  let players = $state(load<string[]>('players', []))
+  type Phase = 'setup' | 'pair' | 'count' | 'judge' | 'won' | 'end'
+  type Result = { name: string; tries: number | null }
+  // Continue on Home: the game kept below (a countdown that was running starts again).
+  type Snap = { players: string[]; phase: Phase; order: [number, number][]; pi: number; tries: number; starters: string[]; results: Result[]; used: string[] }
+  const was = resume ? resumeParty<Snap>('meld') : null
+
+  let players = $state(was?.players ?? load<string[]>('players', []))
   let draft = $state('')
   const GIVE_UP = 8 // tries before "give up" is offered
 
-  type Phase = 'setup' | 'pair' | 'count' | 'judge' | 'won' | 'end'
-  let phase = $state<Phase>('setup')
-  let order = $state<[number, number][]>([])
-  let pi = $state(0)
-  let tries = $state(1)
-  let starters = $state<string[]>([])
+  let phase = $state<Phase>(was ? (was.phase === 'count' ? 'pair' : was.phase) : 'setup')
+  let order = $state<[number, number][]>(was?.order ?? [])
+  let pi = $state(was?.pi ?? 0)
+  let tries = $state(was?.tries ?? 1)
+  let starters = $state<string[]>(was?.starters ?? [])
   let count = $state(3)
-  let results = $state<{ name: string; tries: number | null }[]>([])
+  let results = $state<Result[]>(was?.results ?? [])
   let askQuit = $state(false)
-  let used: string[] = []
+  let used: string[] = was?.used ?? []
+  keepParty('meld', () => (phase === 'setup' || phase === 'end' ? null : { players, phase, order, pi, tries, starters, results, used }))
 
   const pair = $derived(order[pi] ? `${players[order[pi][0]]} & ${players[order[pi][1]]}` : '')
 

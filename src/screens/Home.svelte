@@ -9,7 +9,7 @@
   import { settings } from '../lib/store.svelte'
 
   type Id = GameId | 'impostor' | 'bomb' | 'meld' | 'three' | 'truth' | 'five' | 'cross' | 'mini' | 'snake'
-  let { onPlay, onSettings, onContinue }: { onPlay: (id: Id) => void; onSettings: () => void; onContinue?: () => void } = $props()
+  let { onPlay, onSettings, continues = [] }: { onPlay: (id: Id) => void; onSettings: () => void; continues?: { id: string; go: () => void }[] } = $props()
 
   type Game = { id: Id; icon: ComponentProps<typeof Icon>['name']; color: string }
   const groups: { title: Key; games: Game[] }[] = [
@@ -92,9 +92,9 @@
     <p class="muted">{t('holdHint')}</p>
   </div>
 
-  {#if onContinue}
-    <button type="button" class="btn big wide go rise" style="--i: 1" onclick={onContinue}><Icon name="play" size={18} />{t('continue')}</button>
-  {/if}
+  {#each continues as c, i (c.id)}
+    <button type="button" class="btn big wide go rise cont" style="--i: {i + 1}" aria-label="{t('continue')}: {t(c.id as Key)}" onclick={c.go}><Icon name="play" size={18} /><span class="what">{t('continue')} <small>{t(c.id as Key)}</small></span></button>
+  {/each}
 
   <div class="scroll">
     {#each groups as gr, k (gr.title)}
@@ -135,6 +135,9 @@
 {/if}
 
 <style>
+  /* Which game Continue picks up, under the label: long names would wrap the label itself. */
+  .cont .what { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+  .cont small { font-size: 12px; font-weight: 700; text-transform: none; letter-spacing: 0; }
   .app { font-size: 15px; }
   .title { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: 15px; }
   .group { display: flex; flex-direction: column; gap: 10px; }

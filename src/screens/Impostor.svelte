@@ -12,16 +12,22 @@
   import { nav } from '../lib/nav'
   import { CREW_POINTS, IMPOSTOR_POINTS, impostorRound, maxImpostors, pickImpostors, ranking, seat, type Scores } from '../lib/party'
   import { buzz, sfx } from '../lib/sound'
-  import { load, markSeen, save, seenWords, settings } from '../lib/store.svelte'
+  import { keepParty, load, markSeen, resumeParty, save, seenWords, settings } from '../lib/store.svelte'
   import { WORDS } from '../words'
 
-  let { onBack }: { onBack: () => void } = $props()
+  let { onBack, resume = false }: { onBack: () => void; resume?: boolean } = $props()
+
+  type Phase = 'setup' | 'pass' | 'peek' | 'clues' | 'talk' | 'vote' | 'guess' | 'result' | 'end'
+  type Opts = { impostors: number; hint: boolean; rounds: number; talk: number; difficulty: DifficultyMode; themes: string[] }
+  // Continue on Home: the game kept below. Roles stay; a card being peeked at or a running discussion clock starts that step again.
+  type Snap = { o: Opts; players: string[]; phase: Phase; scores: Scores; round: number; word: Word; bad: number[]; who: number; starter: number; accused: number | null; shown: boolean; crewWon: boolean; why: string }
+  const was = resume ? resumeParty<Snap>('impostor') : null
 
   // Concrete themes by default: abstract words are too hard to hint at in one word.
   const allThemes = themesFor('alias')
   const CONCRETE = ['animals', 'food', 'home', 'places', 'professions', 'nature', 'sport', 'clothes', 'transport', 'tools', 'fantasy', 'holidays']
-  let o = $state(load('opts-impostor', { impostors: 1, hint: true, rounds: 2, talk: 120, difficulty: 'easy' as DifficultyMode, themes: CONCRETE }))
-  let players = $state(load<string[]>('players', []))
+  let o = $state<Opts>(was?.o ?? load('opts-impostor', { impostors: 1, hint: true, rounds: 2, talk: 120, difficulty: 'easy' as DifficultyMode, themes: CONCRETE }))
+  let players = $state(was?.players ?? load<string[]>('players', []))
   let draft = $state('')
   const levels: DifficultyMode[] = ['easy', 'medium', 'hard', 'roulette']
   const count = $derived(pool(WORDS[settings.lang], o).length)
@@ -31,24 +37,24 @@
   // Fewer players than before: keep the impostor count legal.
   $effect(() => { if (o.impostors > maxImpostors(Math.max(3, players.length))) o.impostors = maxImpostors(Math.max(3, players.length)) })
 
-  type Phase = 'setup' | 'pass' | 'peek' | 'clues' | 'talk' | 'vote' | 'guess' | 'result' | 'end'
-  let phase = $state<Phase>('setup')
-  let scores = $state<Scores>({})
-  let round = $state(0)
-  let deck: Word[] = []
-  let word = $state<Word>({ w: '', d: 'easy', theme: '' })
+  let phase = $state<Phase>(was ? (was.phase === 'peek' ? 'pass' : was.phase === 'talk' ? 'clues' : was.phase) : 'setup')
+  let scores = $state<Scores>(was?.scores ?? {})
+  let round = $state(was?.round ?? 0)
+  let deck: Word[] = was ? buildDeck(pool(WORDS[settings.lang], was.o), seenWords(settings.lang)) : []
+  let word = $state<Word>(was?.word ?? { w: '', d: 'easy', theme: '' })
   // The adult chip's label reads like a setting, so the hint just says 18+.
   const theme = $derived(word.theme === ADULT_THEME ? '18+' : t(`t_${word.theme}` as Key))
-  let bad = $state<number[]>([])
-  let who = $state(0) // whose card is being shown
+  let bad = $state<number[]>(was?.bad ?? [])
+  let who = $state(was?.who ?? 0) // whose card is being shown
   let holding = $state(false)
   let looked = $state(false)
-  let starter = $state(0)
-  let accused = $state<number | null>(null)
-  let shown = $state(false) // the word, after the caught impostor's last guess
-  let crewWon = $state(false)
-  let why = $state('')
+  let starter = $state(was?.starter ?? 0)
+  let accused = $state<number | null>(was?.accused ?? null)
+  let shown = $state(was?.shown ?? false) // the word, after the caught impostor's last guess
+  let crewWon = $state(was?.crewWon ?? false)
+  let why = $state(was?.why ?? '')
   let askQuit = $state(false)
+  keepParty('impostor', () => (phase === 'setup' || phase === 'end' ? null : { o, players, phase, scores, round, word, bad, who, starter, accused, shown, crewWon, why }))
 
   function start() {
     players = seat(players, draft, 12)

@@ -11,24 +11,33 @@
   import { nav } from '../lib/nav'
   import { chunks, fresh, fuseMs, nextAlive, pick, seat, tickGap, type Fuse } from '../lib/party'
   import { buzz, sfx } from '../lib/sound'
-  import { load, save, settings } from '../lib/store.svelte'
+  import { keepParty, load, resumeParty, save, settings } from '../lib/store.svelte'
   import { TOPICS, WORDS } from '../words'
 
-  let { onBack }: { onBack: () => void } = $props()
+  let { onBack, resume = false }: { onBack: () => void; resume?: boolean } = $props()
 
   type Mode = 'mix' | 'topics' | 'letters'
-  let o = $state(load('opts-bomb', { lives: 2, fuse: 'normal' as Fuse, mode: 'mix' as Mode, adult: false }))
-  let players = $state(load<string[]>('players', []))
+  type Opts = { lives: number; fuse: Fuse; mode: Mode; adult: boolean }
+  type Phase = 'setup' | 'ready' | 'live' | 'boom' | 'end'
+  type Out = { name: string; bomb: number }
+  // Continue on Home: the game kept below. A bomb that was burning is kept as the moment before it was lit.
+  type Prompt = { chunk: boolean; text: string }
+  type Snap = { o: Opts; players: string[]; phase: Phase; lives: number[]; holder: number; bombs: number; out: Out[]; prompt: Prompt; used: string[] }
+  const was = resume ? resumeParty<Snap>('bomb') : null
+
+  let o = $state<Opts>(was?.o ?? load('opts-bomb', { lives: 2, fuse: 'normal' as Fuse, mode: 'mix' as Mode, adult: false }))
+  let players = $state(was?.players ?? load<string[]>('players', []))
   let draft = $state('')
 
-  type Phase = 'setup' | 'ready' | 'live' | 'boom' | 'end'
-  let phase = $state<Phase>('setup')
-  let lives = $state<number[]>([])
-  let holder = $state(0)
-  let bombs = $state(0)
-  let out = $state<{ name: string; bomb: number }[]>([]) // in the order they were knocked out
-  let prompt = $state<{ chunk: boolean; text: string }>({ chunk: false, text: '' })
-  let used: string[] = []
+  let phase = $state<Phase>(was?.phase ?? 'setup')
+  let lives = $state<number[]>(was?.lives ?? [])
+  let holder = $state(was?.holder ?? 0)
+  let bombs = $state(was?.bombs ?? 0)
+  let out = $state<Out[]>(was?.out ?? []) // in the order they were knocked out
+  let prompt = $state<Prompt>(was?.prompt ?? { chunk: false, text: '' }) // still shown after the boom
+  let used: string[] = was?.used ?? []
+  keepParty('bomb', () => phase === 'setup' || phase === 'end' ? null
+    : { o, players, lives, holder, out, prompt, used, phase: phase === 'live' ? 'ready' : phase, bombs: phase === 'live' ? bombs - 1 : bombs })
   let paused = $state(false)
   let askQuit = $state(false)
   let cooling = $state(false) // a short lock after each pass, so one tap never passes twice

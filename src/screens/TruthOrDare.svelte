@@ -11,24 +11,30 @@
   import { nav } from '../lib/nav'
   import { addPoints, fresh, ranking, roundWinner, seat, withSomeone, type Scores } from '../lib/party'
   import { sfx } from '../lib/sound'
-  import { load, save, settings } from '../lib/store.svelte'
+  import { keepParty, load, resumeParty, save, settings } from '../lib/store.svelte'
   import { DARES, TRUTHS } from '../words'
 
-  let { onBack }: { onBack: () => void } = $props()
-
-  let o = $state(load('opts-truth', { target: 5, adult: false }))
-  let players = $state(load<string[]>('players', []))
-  let draft = $state('')
+  let { onBack, resume = false }: { onBack: () => void; resume?: boolean } = $props()
 
   type Kind = 'truth' | 'dare'
-  let phase = $state<'setup' | 'turn' | 'card' | 'end'>('setup')
-  let turns = $state(0)
-  let scores = $state<Scores>({})
-  let kind = $state<Kind>('truth')
-  let card = $state('')
-  let swapped = $state(false) // one free new card per turn, for a dare that can't be done here
-  const used: Record<Kind, string[]> = { truth: [], dare: [] }
+  type Phase = 'setup' | 'turn' | 'card' | 'end'
+  // Continue on Home: the game kept below, as it was.
+  type Snap = { o: { target: number; adult: boolean }; players: string[]; phase: Phase; turns: number; scores: Scores; kind: Kind; card: string; swapped: boolean; used: Record<Kind, string[]> }
+  const was = resume ? resumeParty<Snap>('truth') : null
+
+  let o = $state(was?.o ?? load('opts-truth', { target: 5, adult: false }))
+  let players = $state(was?.players ?? load<string[]>('players', []))
+  let draft = $state('')
+
+  let phase = $state<Phase>(was?.phase ?? 'setup')
+  let turns = $state(was?.turns ?? 0)
+  let scores = $state<Scores>(was?.scores ?? {})
+  let kind = $state<Kind>(was?.kind ?? 'truth')
+  let card = $state(was?.card ?? '')
+  let swapped = $state(was?.swapped ?? false) // one free new card per turn, for a dare that can't be done here
+  const used: Record<Kind, string[]> = was?.used ?? { truth: [], dare: [] }
   let askQuit = $state(false)
+  keepParty('truth', () => (phase === 'setup' || phase === 'end' ? null : { o, players, phase, turns, scores, kind, card, swapped, used }))
 
   const who = $derived(players[turns % players.length] ?? '')
   const board = $derived(ranking(players, scores))

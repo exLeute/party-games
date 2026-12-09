@@ -11,25 +11,30 @@
   import { nav } from '../lib/nav'
   import { addPoints, fresh, ranking, roundWinner, seat, type Scores } from '../lib/party'
   import { sfx } from '../lib/sound'
-  import { load, save, settings } from '../lib/store.svelte'
+  import { keepParty, load, resumeParty, save, settings } from '../lib/store.svelte'
   import { popIn } from '../lib/ui'
   import { TOPICS } from '../words'
 
-  let { onBack }: { onBack: () => void } = $props()
+  let { onBack, resume = false }: { onBack: () => void; resume?: boolean } = $props()
 
-  let o = $state(load('opts-three', { seconds: 5, target: 5, adult: false }))
-  let players = $state(load<string[]>('players', []))
+  // Continue on Home: the game kept below, back at the start of the turn (a running clock can't be resumed).
+  type Snap = { o: { seconds: number; target: number; adult: boolean }; players: string[]; turns: number; scores: Scores; used: string[]; last: boolean | null }
+  const was = resume ? resumeParty<Snap>('three') : null
+
+  let o = $state(was?.o ?? load('opts-three', { seconds: 5, target: 5, adult: false }))
+  let players = $state(was?.players ?? load<string[]>('players', []))
   let draft = $state('')
 
   type Phase = 'setup' | 'turn' | 'topic' | 'timer' | 'judge' | 'end'
-  let phase = $state<Phase>('setup')
-  let turns = $state(0)
-  let scores = $state<Scores>({})
+  let phase = $state<Phase>(was ? 'turn' : 'setup')
+  let turns = $state(was?.turns ?? 0)
+  let scores = $state<Scores>(was?.scores ?? {})
   let topic = $state('')
-  let used: string[] = []
+  let used: string[] = was?.used ?? []
   let left = $state(0) // ms
-  let last = $state<boolean | null>(null) // the previous answer, for a quick flash on the next turn card
+  let last = $state<boolean | null>(was?.last ?? null) // the previous answer, for a quick flash on the next turn card
   let askQuit = $state(false)
+  keepParty('three', () => (phase === 'setup' || phase === 'end' ? null : { o, players, turns, scores, used, last }))
 
   const who = $derived(players[turns % players.length] ?? '')
   const board = $derived(ranking(players, scores))

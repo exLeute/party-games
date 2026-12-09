@@ -22,6 +22,23 @@ export function save(key: string, value: unknown) {
 
 export type Lang = 'en' | 'uk'
 
+// The party game in play (one at a time), saved as it changes so Continue on Home can pick it up after the app was closed.
+export const savedParty = () => load<{ id: string } | null>('party', null)?.id ?? null
+export function resumeParty<T>(id: string): T | null {
+  const p = load<{ id: string; s: T } | null>('party', null)
+  return p?.id === id ? p.s : null
+}
+/** Call while the screen sets up. `snap` is the game to keep, or null outside play (setup, end), which drops it once this screen has played. */
+export function keepParty(id: string, snap: () => object | null) {
+  let mine = false // opening a setup must not drop another game's save
+  $effect(() => {
+    const s = snap()
+    if (s) mine = true
+    if (mine) save('party', s && { id, s })
+    if (!s) mine = false
+  })
+}
+
 export const settings = $state(
   load('settings', {
     lang: (navigator.language?.toLowerCase().startsWith('uk') ? 'uk' : 'en') as Lang,

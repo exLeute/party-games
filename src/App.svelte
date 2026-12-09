@@ -4,7 +4,7 @@
   import GameMenu from './components/GameMenu.svelte'
   import { applyTurn, buildDeck, draw, drawHat, isAdult, newGame, pickLetter, pool, shuffle, winner, type GameId, type GameState, type Options, type Played, type Word } from './lib/game'
   import { t } from './lib/i18n'
-  import { load, markSeen, save, seenWords, settings } from './lib/store.svelte'
+  import { load, markSeen, save, savedParty, seenWords, settings } from './lib/store.svelte'
   import { screenIn, scrollbars, TEAM_COLORS } from './lib/ui'
   import Crossword from './screens/Crossword.svelte'
   import FiveLetters from './screens/FiveLetters.svelte'
@@ -43,6 +43,15 @@
   let paused = $state(false)
   let askQuit = $state(false)
   let win = $state(0)
+  let resuming = $state(false) // a party game opened from Continue picks up its saved state
+  // One Continue per unfinished game: the team game and the party game are saved apart.
+  function continues() {
+    const id = savedParty()
+    return [
+      ...(game ? [{ id: game.id, go: resume }] : []),
+      ...(id && PARTY.includes(id) ? [{ id, go: () => { resuming = true; screen = id as Party } }] : []),
+    ]
+  }
 
   // Don't Laugh deals its prompts like words, so the deck, refills and fresh-first order all work the same.
   const source = (id: GameId, o: Options): Word[] => {
@@ -195,9 +204,9 @@
   <div class="page" in:screenIn use:scrollbars>
     {#if screen === 'home'}
       <Home
-        onPlay={(id) => { if (SOLO.includes(id)) screen = id as Screen; else { setupId = id as GameId; screen = 'setup' } }}
+        onPlay={(id) => { resuming = false; if (SOLO.includes(id)) screen = id as Screen; else { setupId = id as GameId; screen = 'setup' } }}
         onSettings={() => (screen = 'settings')}
-        onContinue={game ? resume : undefined}
+        continues={continues()}
       />
     {:else if screen === 'settings'}
       <Settings onBack={() => (screen = 'home')} />
@@ -210,15 +219,15 @@
     {:else if screen === 'snake'}
       <WordSnake onBack={() => (screen = 'home')} />
     {:else if screen === 'impostor'}
-      <Impostor onBack={() => (screen = 'home')} />
+      <Impostor resume={resuming} onBack={() => (screen = 'home')} />
     {:else if screen === 'bomb'}
-      <WordBomb onBack={() => (screen = 'home')} />
+      <WordBomb resume={resuming} onBack={() => (screen = 'home')} />
     {:else if screen === 'meld'}
-      <MindMeld onBack={() => (screen = 'home')} />
+      <MindMeld resume={resuming} onBack={() => (screen = 'home')} />
     {:else if screen === 'three'}
-      <ThreeInFive onBack={() => (screen = 'home')} />
+      <ThreeInFive resume={resuming} onBack={() => (screen = 'home')} />
     {:else if screen === 'truth'}
-      <TruthOrDare onBack={() => (screen = 'home')} />
+      <TruthOrDare resume={resuming} onBack={() => (screen = 'home')} />
     {:else if screen === 'setup'}
       <Setup id={setupId} onBack={() => (screen = 'home')} onStart={(o) => startGame(setupId, o)} />
     {:else if game?.hat && screen === 'fill'}
