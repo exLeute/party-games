@@ -17,6 +17,7 @@
   import Impostor from './screens/Impostor.svelte'
   import MindMeld from './screens/MindMeld.svelte'
   import ThreeInFive from './screens/ThreeInFive.svelte'
+  import TruthOrDare from './screens/TruthOrDare.svelte'
   import WordBomb from './screens/WordBomb.svelte'
   import { nav } from './lib/nav'
   import Review from './screens/Review.svelte'
@@ -27,9 +28,9 @@
   import Winner from './screens/Winner.svelte'
   import { PROMPTS, WORDS } from './words'
 
-  type Party = 'impostor' | 'bomb' | 'meld' | 'three'
+  type Party = 'impostor' | 'bomb' | 'meld' | 'three' | 'truth'
   type Screen = 'home' | 'settings' | 'setup' | 'fill' | 'turn' | 'round' | 'review' | 'winner' | 'five' | 'cross' | 'mini' | 'snake' | Party
-  const PARTY: string[] = ['impostor', 'bomb', 'meld', 'three']
+  const PARTY: string[] = ['impostor', 'bomb', 'meld', 'three', 'truth']
   const SOLO: string[] = ['five', 'cross', 'mini', 'snake', ...PARTY]
 
   let screen = $state<Screen>('home')
@@ -213,6 +214,8 @@
       <MindMeld onBack={() => (screen = 'home')} />
     {:else if screen === 'three'}
       <ThreeInFive onBack={() => (screen = 'home')} />
+    {:else if screen === 'truth'}
+      <TruthOrDare onBack={() => (screen = 'home')} />
     {:else if screen === 'setup'}
       <Setup id={setupId} onBack={() => (screen = 'home')} onStart={(o) => startGame(setupId, o)} />
     {:else if game?.hat && screen === 'fill'}

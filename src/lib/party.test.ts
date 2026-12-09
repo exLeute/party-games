@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { addPoints, chunks, fresh, fuseMs, impostorRound, maxImpostors, nextAlive, pairs, parseTopics, pickImpostors, ranking, roundWinner, tickGap } from './party'
-import { PROMPTS, TOPICS, WORDS } from '../words'
+import { addPoints, chunks, fresh, fuseMs, impostorRound, maxImpostors, nextAlive, pairs, parseTopics, pickImpostors, ranking, roundWinner, tickGap, withSomeone } from './party'
+import { DARES, PROMPTS, TOPICS, TRUTHS, WORDS } from '../words'
 
 const seq = (...xs: number[]) => { let i = 0; return () => xs[i++ % xs.length] }
 
@@ -91,5 +91,23 @@ describe('three in five', () => {
     expect(roundWinner(ps, { a: 5 }, 3, 5)).toBe('a')
     expect(roundWinner(ps, { a: 5, c: 5 }, 3, 5)).toBe(null)
     expect(roundWinner(ps, { a: 4 }, 3, 5)).toBe(null)
+  })
+})
+
+describe('truth or dare', () => {
+  it('has enough cards and no placeholder but {someone}', () => {
+    for (const lang of ['en', 'uk'] as const) {
+      for (const deck of [TRUTHS[lang], DARES[lang]]) {
+        expect(deck.wide.length).toBeGreaterThanOrEqual(85)
+        expect(deck.adult.length).toBeGreaterThanOrEqual(30)
+        for (const c of [...deck.wide, ...deck.adult]) expect(c.replaceAll('{someone}', '')).not.toMatch(/[{}]/)
+      }
+    }
+  })
+  it('names another player, never the one whose turn it is', () => {
+    const ps = ['Ann', 'Bo', 'Cy']
+    for (const r of [0, 0.5, 0.99]) expect(withSomeone('Kiss {someone}', ps, 'Bo', () => r)).not.toContain('Bo')
+    expect(withSomeone('Hug {someone}', ['Ann', 'Bo'], 'Ann')).toBe('Hug Bo')
+    expect(withSomeone('No name here', ps, 'Ann')).toBe('No name here')
   })
 })

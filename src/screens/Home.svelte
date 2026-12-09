@@ -8,7 +8,7 @@
   import { buzz } from '../lib/sound'
   import { settings } from '../lib/store.svelte'
 
-  type Id = GameId | 'impostor' | 'bomb' | 'meld' | 'three' | 'five' | 'cross' | 'mini' | 'snake'
+  type Id = GameId | 'impostor' | 'bomb' | 'meld' | 'three' | 'truth' | 'five' | 'cross' | 'mini' | 'snake'
   let { onPlay, onSettings, onContinue }: { onPlay: (id: Id) => void; onSettings: () => void; onContinue?: () => void } = $props()
 
   type Game = { id: Id; icon: ComponentProps<typeof Icon>['name']; color: string }
@@ -26,6 +26,7 @@
       { id: 'bomb', icon: 'bomb', color: 'var(--orange)' },
       { id: 'meld', icon: 'meld', color: 'var(--purple)' },
       { id: 'three', icon: 'timer', color: 'var(--yellow)' },
+      { id: 'truth', icon: 'truth', color: 'var(--red)' },
     ] },
     { title: 'g_puzzles', games: [
       { id: 'five', icon: 'tiles', color: 'var(--green)' },

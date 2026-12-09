@@ -33,3 +33,8 @@ export const TOPICS: Record<Lang, Topics> = { en: parseTopics(topics['./topics/e
 // Don't Laugh prompts: src/words/laugh/<lang>.txt ([wide] = everyday, [adult] = 18+)
 const laugh = import.meta.glob<string>('./laugh/*.txt', { query: '?raw', import: 'default', eager: true })
 export const PROMPTS: Record<Lang, Topics> = { en: parseTopics(laugh['./laugh/en.txt']), uk: parseTopics(laugh['./laugh/uk.txt']) }
+// Truth or Dare cards: src/words/{truth,dare}/<lang>.txt ([wide] = everyday, [adult] = 18+)
+const truth = import.meta.glob<string>('./truth/*.txt', { query: '?raw', import: 'default', eager: true })
+const dare = import.meta.glob<string>('./dare/*.txt', { query: '?raw', import: 'default', eager: true })
+export const TRUTHS: Record<Lang, Topics> = { en: parseTopics(truth['./truth/en.txt']), uk: parseTopics(truth['./truth/uk.txt']) }
+export const DARES: Record<Lang, Topics> = { en: parseTopics(dare['./dare/en.txt']), uk: parseTopics(dare['./dare/uk.txt']) }

@@ -1,0 +1,134 @@
+# Truth or Dare: truths, one per line. {someone} becomes another player's name.
+# [wide]: everyday. [adult]: 18+ only.
+
+[wide]
+What's the most embarrassing thing you've ever done in public?
+What's a secret nobody in this room knows?
+Who in this room would you call first in an emergency?
+What's the biggest lie you've ever told?
+What's the weirdest thing you've ever eaten?
+What's your most useless talent?
+What's the last thing you searched for online?
+What's the most childish thing you still do?
+Which app do you spend way too much time on?
+What's your worst habit?
+What's the strangest dream you remember?
+Which film made you cry?
+What's the worst gift you've ever received?
+What's the worst gift you've ever given?
+What would you do if you were invisible for a day?
+What do you pretend to like but secretly hate?
+What's your guilty pleasure song?
+Who was your first celebrity crush?
+What's the most trouble you got into at school?
+Have you ever blamed someone else for something you did?
+What's the longest you've gone without a shower?
+What's your most irrational fear?
+What's the most money you've wasted on something silly?
+What's one thing you would change about yourself?
+What's the worst date you've ever been on?
+Have you ever read someone else's messages without asking?
+What's the most awkward thing that's happened to you at work or school?
+What's the silliest rumour you ever believed?
+What have you never told your parents?
+Who in this room do you know the least about?
+What's the meanest thing you've ever said to someone?
+What's your biggest regret so far?
+What's the most spontaneous thing you've ever done?
+Who here would you swap lives with for a day?
+What's the silliest reason you've ever cried?
+What's the last lie you told?
+Have you ever pretended to be ill to get out of something?
+What's the weirdest thing you do when you're alone?
+What are you secretly proud of?
+What do people usually get wrong about you?
+What's the most embarrassing photo on your phone?
+Who here would you trust with your unlocked phone?
+What's the worst haircut you've ever had?
+Which habit of someone in this room annoys you the most?
+Which food will you never eat?
+Have you ever stalked an ex online?
+What's the most embarrassing nickname you've had?
+What's your biggest pet peeve?
+What compliment do you still remember?
+What's the dumbest way you've ever hurt yourself?
+What have you exaggerated on a CV or a form?
+If you could keep only three apps, which would they be?
+What's the worst thing you've done while angry?
+What's the strangest thing in your bag or pockets right now?
+What would you do if you knew nobody would ever find out?
+What's the most embarrassing thing your parents caught you doing?
+What's a deal-breaker for you in a friend?
+What's the funniest thing that's happened to you this year?
+Which song do you know every word of but would never admit it?
+Who in this room makes you laugh the most?
+What was the last thing that made you really angry?
+What's the most childish argument you've ever had?
+Have you ever regifted a present?
+What strange job would you secretly like to try?
+What's the last thing you nicked, even something tiny?
+Which of your habits would you never want caught on video?
+Who here would survive longest on a desert island?
+What's the most embarrassing thing you've said to a teacher or a boss?
+What would your search history say about you?
+What skill do you pretend to have?
+What's the most you've ever eaten in one sitting?
+Have you ever laughed at a completely wrong moment?
+What's the meanest thought you've had today?
+Who here would you want on your team in a zombie apocalypse?
+What's the oddest thing you've ever been scared of?
+Which fashion trend do you regret following?
+What's your worst cooking disaster?
+What promise did you fail to keep?
+Which of your friends gives the worst advice?
+What's your most embarrassing moment on a video call?
+What did you do recently that you hope nobody saw?
+What's the worst thing you've said about someone behind their back?
+Have you ever been caught singing or dancing alone?
+What's the craziest rumour you've heard about yourself?
+What's the most rebellious thing you've ever done?
+What do you do when nobody's watching that you'd never do in front of others?
+What's an opinion of yours most people would disagree with?
+What's the longest you've stayed in bed in one go?
+{someone} asks: what do you really think of me?
+{someone} asks: what do you honestly think of my style?
+{someone} asks: what do I do that secretly annoys you?
+{someone} asks: what do you like most about me?
+
+[adult]
+What's your biggest turn-on?
+What's your biggest turn-off in bed?
+Who in this room would you most like to kiss?
+What's the riskiest place you've had sex?
+What's a fantasy you've never told anyone?
+What's the most embarrassing thing that's happened to you in bed?
+How old were you at your first kiss, and how did it go?
+Have you ever had a crush on a friend's partner?
+What's the worst pickup line that actually worked on you?
+What's the wildest thing you've done on a night out?
+Have you ever sent a nude?
+What's the most you've ever drunk in one night?
+Which part of your body is the most underrated?
+Have you ever faked it?
+What would you like to try in bed but feel too shy to ask for?
+Have you ever been caught in the act?
+What's your most awkward one-night-stand story?
+Have you ever kissed someone in this room?
+What's the longest you've gone without sex?
+Who gave you your most awkward kiss?
+What's the sexiest thing someone can wear?
+What's the naughtiest message you've ever sent?
+Is there a night you regret?
+What's the best way anyone has ever seduced you?
+Have you ever dated two people at the same time?
+When were you the most jealous?
+Have you ever woken up with no idea where you were?
+Rate your own kissing from 1 to 10. Honestly.
+What's the riskiest photo on your phone?
+What's a lie you've told to get someone into bed?
+Have you ever dreamt about someone in this room?
+What's the first thing you notice in someone attractive?
+What's the most embarrassing thing in your browser history?
+Have you ever been in love with two people at once?
+{someone} asks: what's the most attractive thing about me?
+{someone} asks: would you go on a date with me?

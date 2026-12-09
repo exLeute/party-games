@@ -127,3 +127,12 @@ export function roundWinner(players: string[], scores: Scores, turns: number, ta
   const [a, b] = ranking(players, scores)
   return a.score >= target && a.score > (b?.score ?? -1) ? a.name : null
 }
+
+// Truth or Dare
+
+/** Puts another player's name where a card says {someone}; never the player whose turn it is. */
+export function withSomeone(text: string, players: string[], who: string, rnd = Math.random): string {
+  if (!text.includes('{someone}')) return text
+  const others = players.filter((p) => p !== who)
+  return text.replaceAll('{someone}', pick(others.length ? others : players, rnd))
+}

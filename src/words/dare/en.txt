@@ -1,0 +1,133 @@
+# Truth or Dare: dares, one per line. {someone} becomes another player's name.
+# Keep them doable on the spot, safe and harmless to anyone outside the room.
+# [wide]: everyday. [adult]: 18+ only.
+
+[wide]
+Talk in an accent the group picks until your next turn.
+Impersonate someone in this room until they realise it's them.
+Sing the chorus of a song {someone} picks.
+Dance with no music for 30 seconds.
+Let {someone} pick a word you must use in every sentence until your next turn.
+Do 15 squats while saying the alphabet.
+Speak only in questions until your next turn.
+Hold a plank for 30 seconds while everyone heckles you.
+Narrate what {someone} is doing like a nature documentary.
+Show everyone the last photo in your gallery.
+Read your last sent message out loud.
+Say the alphabet backwards as fast as you can.
+Act out a famous film scene until someone guesses it.
+Do your best catwalk across the room.
+Make up a short rap about {someone}.
+Be a waiter and take everyone's order.
+The group gives you a new name you must answer to until your next turn.
+Give a dramatic speech about your favourite snack.
+Try to lick your elbow.
+Balance a spoon on your nose for 10 seconds.
+Do your best evil laugh.
+Act like an animal the group picks until someone laughs.
+Tell a joke. If nobody laughs, tell another one.
+Let {someone} draw something on your hand with a pen.
+Do 10 push-ups. Knees are allowed.
+Talk like a robot until your next turn.
+Look {someone} in the eye and give them a heartfelt compliment.
+Be a news anchor reporting live from this party.
+Act like a cat until your next turn.
+Do 30 seconds of stand-up comedy.
+Make {someone} laugh within 30 seconds without touching them.
+Sing everything you say until your next turn.
+Impersonate a famous person until someone guesses who.
+Mime brushing your teeth, getting dressed and making breakfast.
+Walk across the room like a crab.
+Hum a song and let the group guess it.
+Wear a sock on one hand until your next turn.
+Whisper everything until your next turn.
+Do a dramatic slow-motion fall.
+Tell your most embarrassing moment as if it were a heroic legend.
+Hold a pose the group picks for 20 seconds.
+Say "red lorry, yellow lorry" ten times fast.
+Act out your whole morning routine in 30 seconds.
+Say something nice about every person in the room.
+Sing like an opera star for 15 seconds.
+Swap a hat, sock or jumper with {someone} until your next turn.
+Let {someone} style your hair however they like.
+Be a tour guide and present this room.
+Name ten things in the room in under ten seconds.
+Keep a straight face for 30 seconds while everyone tries to make you laugh.
+Do the worm, or your best attempt at it.
+Report the weather as if it were the most exciting news ever.
+Break up with an object in the room, dramatically.
+Make a toast to {someone}.
+Write a four-line poem about the player on your left and read it out.
+Make an advert for something in your pocket or bag.
+Be a statue for the next minute.
+Show everyone your best dance move.
+Be {someone}'s personal cheerleader for the next two turns.
+Spell your full name backwards out loud.
+Beatbox for 20 seconds.
+Give a one-minute talk on a topic the group picks.
+The floor is lava until your next turn.
+Do your best superhero landing.
+Repeat everything {someone} says for the next minute.
+With your eyes closed, recognise three players by their hands alone.
+Give your Oscar acceptance speech.
+Propose to {someone}, down on one knee.
+Do 20 star jumps.
+Speak only in rhymes until your next turn.
+Draw a portrait of {someone} in 30 seconds and show it.
+Try to yodel.
+Act out how {someone} wakes up in the morning.
+Teach everyone a dance move.
+Narrate everything you do in the third person for a minute.
+Make the sounds of five different animals in a row.
+Stand on one leg for a minute.
+Answer three yes-or-no questions from the group, honestly.
+Sell any object in the room to {someone} in 30 seconds.
+Act like a baby until someone laughs.
+Show your best caught-red-handed face.
+Let {someone} ban a word until your next turn. Every slip is a squat.
+Re-enact your last argument, playing both sides.
+Impersonate one of your old teachers.
+Dance out how your day went.
+Lip-sync to a song {someone} puts on.
+Sing a lullaby with actions as if putting the group to sleep.
+Hug the player on your right for 10 seconds.
+Give {someone} a 30-second pep talk.
+Walk around the room backwards.
+
+[adult]
+Give {someone} a 10-second shoulder massage.
+Whisper something flirty in {someone}'s ear.
+Do your sexiest dance for 20 seconds.
+Give {someone} your most seductive look for 10 seconds.
+Take off one item of clothing. Accessories count.
+Describe your perfect date night in detail.
+Moan dramatically like you're in a perfume advert.
+Give a chair a lap dance.
+Let {someone} write something cheeky on your arm.
+Kiss {someone} on the cheek.
+Show your best kissing technique on your own hand.
+Use a pickup line on {someone} with a straight face.
+Slowly and seductively take off your jacket or jumper.
+The group picks who you compliment in your sexiest voice.
+Describe {someone}'s best feature in a breathy voice.
+Act out a scene from a romantic film with {someone}.
+Eat something as seductively as you can.
+Sit on {someone}'s lap until your next turn.
+Be a late-night adult hotline operator for 30 seconds.
+Tell {someone} what your first date together would be like.
+Walk across the room as sexily as you can.
+Swap one item of clothing with {someone}.
+Slow-dance with {someone} for 20 seconds.
+Twerk for 15 seconds.
+Close your eyes and let {someone} feed you something.
+Show everyone your best bedroom eyes.
+Bite your lip and wink at every player.
+Let {someone} give you a nickname, then say it in a sultry voice.
+Tell everyone about your most romantic moment.
+Hold eye contact with {someone} for 30 seconds without laughing.
+Give {someone} a 20-second foot massage.
+Make out with your own hand for 10 seconds.
+Show your signature dance-floor move with a pillow as your partner.
+Let {someone} pick a song, then take off one item of clothing to it.
+Wink at every player, one by one, as flirtily as you can.
+Draw a heart on {someone}'s arm with your finger.
