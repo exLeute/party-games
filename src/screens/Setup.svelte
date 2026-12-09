@@ -164,7 +164,7 @@
 </main>
 
 {#if help}
-  <Modal title={t('howTo')}>
+  <Modal title={t('howTo')} back={() => (help = false)}>
     <ol class="how">
       {#each t(`how_${id}` as Key).split('\n') as step, i (i)}<li><span class="num">{i + 1}</span>{step}</li>{/each}
     </ol>

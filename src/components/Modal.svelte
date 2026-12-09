@@ -1,10 +1,16 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
   import { fade } from 'svelte/transition'
   import { t } from '../lib/i18n'
+  import { sheet } from '../lib/nav'
   import { popIn } from '../lib/ui'
   import Icon from './Icon.svelte'
-  let { title, hint = '', onClose, children }: { title: string; hint?: string; onClose?: () => void; children: Snippet } = $props()
+  // The phone's back button closes the popup through `back`, else `onClose` (the X); with neither, back acts on the screen behind.
+  let { title, hint = '', onClose, back, children }: { title: string; hint?: string; onClose?: () => void; back?: () => void; children: Snippet } = $props()
+  onMount(() => {
+    const close = back ?? onClose
+    return close ? sheet(close) : undefined
+  })
 </script>
 
 <div class="backdrop" transition:fade={{ duration: 120 }}>

@@ -31,7 +31,7 @@
     snail: { icon: 'snail', color: 'var(--green)' },
     mystery: { icon: 'help', color: 'var(--pink)' },
   }
-  // Only the hat can end level at the top; the others play on until someone leads.
+  // Only the hat and Don't Laugh can end level at the top; the others play on until someone leads.
   const top = Math.max(...game.scores)
   const tied = game.o.teams.filter((_, i) => game.scores[i] === top)
   onMount(() => sfx.win())
@@ -54,7 +54,7 @@
   <section class="box board">
     {#each ranking as r, k (r.i)}
       <div class="row line rise" style="--i: {k + 3}">
-        <span class="display place">{k + 1}</span>
+        <span class="display place">{ranking.findIndex((x) => x.score === r.score) + 1}</span>
         <span class="dot" style="background: {TEAM_COLORS[r.i]}"></span>
         <span class="grow ellipsis">{r.name}</span>
         <span class="display">{r.score}</span>

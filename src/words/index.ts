@@ -16,17 +16,22 @@ const five = import.meta.glob<string>('./five/*.txt', { query: '?raw', import: '
 const mini = import.meta.glob<string>('./mini/*.txt', { query: '?raw', import: 'default', eager: true })
 const cross = import.meta.glob<string>('./cross/*.txt', { query: '?raw', import: 'default', eager: true })
 export const FIVE: Record<Lang, string[]> = { en: parseList(five['./five/en.txt']), uk: parseList(five['./five/uk.txt']) }
-/** Real words a guess may be: the answers, src/words/five/<lang>-guesses.txt, and every five-letter Alias word. */
-const guesses = (lang: Lang) => {
-  const keys = new Set(KEYS[lang].join(''))
-  const alias = Object.values(WORDS[lang]).flatMap((levels) => Object.values(levels).flat())
-  return new Set([...FIVE[lang], ...parseList(five[`./five/${lang}-guesses.txt`]), ...alias].filter((w) => [...w].length === 5 && [...w].every((ch) => keys.has(ch))))
-}
-export const GUESSES: Record<Lang, Set<string>> = { en: guesses('en'), uk: guesses('uk') }
 export const CLUES: Record<Lang, Clue[]> = { en: parseClues(cross['./cross/en.txt']), uk: parseClues(cross['./cross/uk.txt']) }
 // Mini crossword: its own short words plus every short crossword word (src/words/mini/<lang>.txt).
 const short = (lang: Lang) => [...parseClues(mini[`./mini/${lang}.txt`]), ...CLUES[lang]]
 export const MINI: Record<Lang, Clue[]> = { en: short('en'), uk: short('uk') }
+/** Regular plurals count as real guesses too (birds, книги, вікна). A rare wrong form only lets a guess through. */
+const plural = (lang: Lang, w: string) => lang === 'en'
+  ? (/^[a-z]{4}$/.test(w) && !/[hsxyz]$/.test(w) ? `${w}s` : w)
+  : w.replace(/ія$/, 'ії').replace(/([жчшщ])а$/, '$1і').replace(/а$/, 'и').replace(/я$/, 'і').replace(/о$/, 'а').replace(/е$/, 'я')
+/** Real words a guess may be: the answers, src/words/five/<lang>-guesses.txt, every Alias word and crossword answer, and their plurals. */
+const guesses = (lang: Lang) => {
+  const keys = new Set(KEYS[lang].join(''))
+  const alias = Object.values(WORDS[lang]).flatMap((levels) => Object.values(levels).flat())
+  const words = [...FIVE[lang], ...parseList(five[`./five/${lang}-guesses.txt`]), ...alias, ...MINI[lang].map((c) => c.w)]
+  return new Set([...words, ...words.map((w) => plural(lang, w))].filter((w) => [...w].length === 5 && [...w].every((ch) => keys.has(ch))))
+}
+export const GUESSES: Record<Lang, Set<string>> = { en: guesses('en'), uk: guesses('uk') }
 // Topics for Word Bomb and Three in Five: src/words/topics/<lang>.txt
 const topics = import.meta.glob<string>('./topics/*.txt', { query: '?raw', import: 'default', eager: true })
 export const TOPICS: Record<Lang, Topics> = { en: parseTopics(topics['./topics/en.txt']), uk: parseTopics(topics['./topics/uk.txt']) }

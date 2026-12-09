@@ -5,6 +5,13 @@ export type Scores = Record<string, number>
 
 export const pick = <T>(a: readonly T[], rnd = Math.random): T => a[Math.floor(rnd() * a.length)]
 
+/** The players plus a name typed but not added yet, unless it repeats one (case ignored) or the table is full. */
+export function seat(players: string[], draft: string, max = Infinity): string[] {
+  const name = draft.trim()
+  const key = (x: string) => x.trim().toLocaleLowerCase()
+  return name && players.length < max && !players.some((p) => key(p) === key(name)) ? [...players, name] : players
+}
+
 /** A random item not used yet this session; once all are used, any item again. */
 export function fresh<T>(list: readonly T[], used: Iterable<T>, rnd = Math.random): T {
   const u = new Set(used)

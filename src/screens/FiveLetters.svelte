@@ -165,7 +165,7 @@
 </main>
 
 {#if help}
-  <Modal title={t('howTo')} hint={t('fiveHow')}>
+  <Modal title={t('howTo')} hint={t('fiveHow')} back={() => (help = false)}>
     <div class="legend">
       <span class="tile mini g">a</span>{t('ruleGreen')}
       <span class="tile mini y">b</span>{t('ruleYellow')}

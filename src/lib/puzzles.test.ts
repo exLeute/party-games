@@ -50,14 +50,16 @@ describe('puzzle words', () => {
     const keys = new Set(KEYS[lang].join(''))
     const typeable = (w: string) => [...w].every((ch) => keys.has(ch))
     it(`${lang}: five-letter answers are typeable and unique`, () => {
-      expect(FIVE[lang].length).toBeGreaterThan(100)
+      expect(FIVE[lang].length).toBeGreaterThan(350)
       expect(FIVE[lang].filter((w) => [...w].length !== 5 || !typeable(w))).toEqual([])
       expect(FIVE[lang].filter((w, i, a) => a.indexOf(w) !== i)).toEqual([])
     })
     it(`${lang}: accepts real guesses only`, () => {
-      expect(GUESSES[lang].size).toBeGreaterThan(800)
+      expect(GUESSES[lang].size).toBeGreaterThan(1500)
       expect(FIVE[lang].every((w) => GUESSES[lang].has(w))).toBe(true)
       expect(GUESSES[lang].has(lang === 'en' ? 'qzxwv' : 'йцукж')).toBe(false)
+      // regular plurals of known words
+      for (const w of lang === 'en' ? ['birds', 'cards', 'trees'] : ['книги', 'вікна', 'землі', 'груші']) expect(GUESSES[lang].has(w), w).toBe(true)
     })
     it(`${lang}: clue words are typeable, 3-9 letters and unique`, () => {
       const ws = CLUES[lang].map((c) => c.w)

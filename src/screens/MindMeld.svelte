@@ -8,7 +8,7 @@
   import { themesFor } from '../lib/game'
   import { t } from '../lib/i18n'
   import { nav } from '../lib/nav'
-  import { fresh, pairs } from '../lib/party'
+  import { fresh, pairs, seat } from '../lib/party'
   import { sfx } from '../lib/sound'
   import { load, save, settings } from '../lib/store.svelte'
   import { popIn } from '../lib/ui'
@@ -42,7 +42,7 @@
     starters = [a, b]
   }
   function start() {
-    if (draft.trim() && !players.includes(draft.trim())) players.push(draft.trim())
+    players = seat(players, draft, 10)
     draft = ''
     save('players', players)
     order = pairs(players.length)
@@ -112,7 +112,7 @@
       </section>
     </div>
     <footer class="p-foot">
-      <button type="button" class="btn huge wide go" disabled={players.length + (draft.trim() ? 1 : 0) < 2} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
+      <button type="button" class="btn huge wide go" disabled={seat(players, draft).length < 2} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
     </footer>
 
   {:else if phase === 'end'}

@@ -207,7 +207,7 @@
 </main>
 
 {#if help}
-  <Modal title={t('howTo')} hint={t('snakeHow')}>
+  <Modal title={t('howTo')} hint={t('snakeHow')} back={() => (help = false)}>
     <button type="button" class="btn big wide go" onclick={() => (help = false)}>{t('okay')}</button>
   </Modal>
 {/if}

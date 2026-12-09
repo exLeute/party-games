@@ -10,7 +10,7 @@
   import { ADULT_THEME, buildDeck, pool, themesFor, type DifficultyMode, type Word } from '../lib/game'
   import { t, type Key } from '../lib/i18n'
   import { nav } from '../lib/nav'
-  import { CREW_POINTS, IMPOSTOR_POINTS, impostorRound, maxImpostors, pickImpostors, ranking, type Scores } from '../lib/party'
+  import { CREW_POINTS, IMPOSTOR_POINTS, impostorRound, maxImpostors, pickImpostors, ranking, seat, type Scores } from '../lib/party'
   import { buzz, sfx } from '../lib/sound'
   import { load, markSeen, save, seenWords, settings } from '../lib/store.svelte'
   import { WORDS } from '../words'
@@ -37,6 +37,8 @@
   let round = $state(0)
   let deck: Word[] = []
   let word = $state<Word>({ w: '', d: 'easy', theme: '' })
+  // The adult chip's label reads like a setting, so the hint just says 18+.
+  const theme = $derived(word.theme === ADULT_THEME ? '18+' : t(`t_${word.theme}` as Key))
   let bad = $state<number[]>([])
   let who = $state(0) // whose card is being shown
   let holding = $state(false)
@@ -49,7 +51,7 @@
   let askQuit = $state(false)
 
   function start() {
-    if (draft.trim() && !players.includes(draft.trim())) players.push(draft.trim())
+    players = seat(players, draft, 12)
     draft = ''
     save('players', players)
     save('opts-impostor', o)
@@ -163,7 +165,7 @@
     </div>
     <footer class="p-foot">
       {#if count < 20}<p class="p-hint low">{t('poolLow')}</p>{/if}
-      <button type="button" class="btn huge wide go" disabled={players.length + (draft.trim() ? 1 : 0) < 3 || count < 20} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
+      <button type="button" class="btn huge wide go" disabled={seat(players, draft).length < 3 || count < 20} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
     </footer>
 
   {:else if phase === 'end'}
@@ -206,12 +208,12 @@
         {:else if bad.includes(who)}
           <span class="label">{t('youAre')}</span>
           <span class="display p-big">{t('impostorWord')}</span>
-          <span class="role">{o.hint ? t('themeIs', { theme: t(`t_${word.theme}` as Key) }) : t('noHint')}</span>
+          <span class="role">{o.hint ? t('themeIs', { theme }) : t('noHint')}</span>
           <span class="role muted">{t('blendIn')}</span>
         {:else}
           <span class="label">{t('secretWord')}</span>
           <span class="display p-big">{word.w}</span>
-          <span class="role">{t('themeIs', { theme: t(`t_${word.theme}` as Key) })}</span>
+          <span class="role">{t('themeIs', { theme })}</span>
           <span class="role muted">{t('findImpostor')}</span>
         {/if}
       </button>

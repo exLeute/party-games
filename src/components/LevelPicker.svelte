@@ -13,7 +13,7 @@
 <button type="button" class="tag lvl" onclick={() => (open = true)}>{t(level)}<Icon name="next" size={14} stroke={3} /></button>
 
 {#if open}
-  <Modal title={t('difficulty')} hint={t('levelHint')}>
+  <Modal title={t('difficulty')} hint={t('levelHint')} back={() => (open = false)}>
     <div class="opts">
       {#each LEVELS as l (l)}
         <button type="button" class="chip" aria-pressed={l === level} onclick={() => { open = false; onPick(l) }}>{t(l)}</button>

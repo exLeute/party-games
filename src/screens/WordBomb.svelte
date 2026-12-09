@@ -9,7 +9,7 @@
   import Toggle from '../components/Toggle.svelte'
   import { t } from '../lib/i18n'
   import { nav } from '../lib/nav'
-  import { chunks, fresh, fuseMs, nextAlive, pick, tickGap, type Fuse } from '../lib/party'
+  import { chunks, fresh, fuseMs, nextAlive, pick, seat, tickGap, type Fuse } from '../lib/party'
   import { buzz, sfx } from '../lib/sound'
   import { load, save, settings } from '../lib/store.svelte'
   import { TOPICS, WORDS } from '../words'
@@ -50,7 +50,7 @@
   }
 
   function start() {
-    if (draft.trim() && !players.includes(draft.trim())) players.push(draft.trim())
+    players = seat(players, draft, 12)
     draft = ''
     save('players', players)
     save('opts-bomb', o)
@@ -165,7 +165,7 @@
       </section>
     </div>
     <footer class="p-foot">
-      <button type="button" class="btn huge wide go" disabled={players.length + (draft.trim() ? 1 : 0) < 2} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
+      <button type="button" class="btn huge wide go" disabled={seat(players, draft).length < 2} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
     </footer>
 
   {:else if phase === 'end'}

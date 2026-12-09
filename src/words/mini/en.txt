@@ -171,7 +171,7 @@ men: More than one man
 met: Saw for the first time
 mix: Stir together
 mob: Angry crowd
-mom: Mother
+mum: Mother
 mop: Cleans the floor
 mud: Wet dirt
 mug: Big cup
@@ -396,7 +396,7 @@ cord: Thin rope
 core: Apple centre
 corn: Yellow on the cob
 cost: Price
-cozy: Warm and snug
+cosy: Warm and snug
 crab: Walks sideways
 crew: Ship's team
 crop: Harvest
@@ -515,7 +515,7 @@ gone: Not here any more
 good: Not bad
 gown: Long dress
 grab: Snatch
-gray: Colour of ash
+grey: Colour of ash
 grew: Got bigger
 grid: Squares like a crossword
 grin: Big smile
@@ -644,7 +644,7 @@ mars: Red planet
 mask: Covers the face
 mass: Weight
 mate: Friend
-math: Numbers subject
+maths: Numbers subject
 maze: Puzzle of paths
 meal: Dinner
 mean: Unkind
@@ -1063,7 +1063,6 @@ clown: Circus joker
 coach: Trainer
 coast: Seaside
 cocoa: Hot chocolate drink
-color: Red or blue
 coral: Reef builder
 couch: Sofa
 cough: Sound when you're ill
@@ -1185,7 +1184,6 @@ horse: Neighs
 hotel: Place to stay
 house: Home
 human: Person
-humor: Funniness
 hurry: Rush
 ideal: Perfect
 image: Picture
@@ -1304,7 +1302,6 @@ power: Strength
 press: Push
 price: Cost
 pride: Lion group
-prince: King's son
 print: Put on paper
 prize: Award
 proud: Pleased

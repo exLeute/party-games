@@ -9,7 +9,7 @@
   import Toggle from '../components/Toggle.svelte'
   import { t } from '../lib/i18n'
   import { nav } from '../lib/nav'
-  import { addPoints, fresh, ranking, roundWinner, withSomeone, type Scores } from '../lib/party'
+  import { addPoints, fresh, ranking, roundWinner, seat, withSomeone, type Scores } from '../lib/party'
   import { sfx } from '../lib/sound'
   import { load, save, settings } from '../lib/store.svelte'
   import { DARES, TRUTHS } from '../words'
@@ -26,6 +26,7 @@
   let scores = $state<Scores>({})
   let kind = $state<Kind>('truth')
   let card = $state('')
+  let swapped = $state(false) // one free new card per turn, for a dare that can't be done here
   const used: Record<Kind, string[]> = { truth: [], dare: [] }
   let askQuit = $state(false)
 
@@ -34,7 +35,7 @@
   const round = $derived(Math.floor(turns / Math.max(1, players.length)) + 1)
 
   function start() {
-    if (draft.trim() && !players.includes(draft.trim())) players.push(draft.trim())
+    players = seat(players, draft, 16)
     draft = ''
     save('players', players)
     save('opts-truth', o)
@@ -46,11 +47,20 @@
   }
   function choose(k: Kind | 'random') {
     kind = k === 'random' ? (Math.random() < 0.5 ? 'truth' : 'dare') : k
+    swapped = false
+    deal()
+    phase = 'card'
+  }
+  function deal() {
     const deck = (kind === 'truth' ? TRUTHS : DARES)[settings.lang]
     const raw = fresh([...deck.wide, ...(o.adult ? deck.adult : [])], used[kind])
     used[kind].push(raw)
     card = withSomeone(raw, players, who)
-    phase = 'card'
+  }
+  function swap() {
+    if (swapped) return
+    swapped = true
+    deal()
   }
   function finish(done: boolean) {
     if (done) { scores = addPoints(scores, [who], 1); sfx.correct() }
@@ -80,7 +90,7 @@
       </section>
     </div>
     <footer class="p-foot">
-      <button type="button" class="btn huge wide go" disabled={players.length + (draft.trim() ? 1 : 0) < 2} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
+      <button type="button" class="btn huge wide go" disabled={seat(players, draft).length < 2} onclick={start}>{t('start')}<Icon name="arrow" size={24} stroke={3} /></button>
     </footer>
 
   {:else if phase === 'end'}
@@ -119,12 +129,17 @@
       </div>
 
     {:else if phase === 'card'}
-      <div class="stage">
-        <section class="box card shown pop" style="background: {kind === 'truth' ? 'var(--blue)' : 'var(--orange)'}">
-          <span class="label ink">{who} · {t(kind === 'truth' ? 'truthBtn' : 'dareBtn')}</span>
-          <span class="display text">{card}</span>
-          <span class="ink hint">{t(kind === 'truth' ? 'truthHint' : 'dareHint')}</span>
-        </section>
+      <div class="scroll">
+        <div class="stage">
+          {#key card}
+            <section class="box card shown pop" style="background: {kind === 'truth' ? 'var(--blue)' : 'var(--orange)'}">
+              <span class="label ink">{who} · {t(kind === 'truth' ? 'truthBtn' : 'dareBtn')}</span>
+              <span class="display text">{card}</span>
+              <span class="ink hint">{t(kind === 'truth' ? 'truthHint' : 'dareHint')}</span>
+            </section>
+          {/key}
+          <button type="button" class="btn swap" disabled={swapped} onclick={swap}><Icon name="dice" size={18} />{t('todSwap')}</button>
+        </div>
       </div>
       <div class="p-foot">
         <button type="button" class="btn big wide" data-quiet onclick={() => finish(false)}><Icon name="skipicon" size={20} />{t('todPass')}</button>
@@ -154,7 +169,8 @@
   .pick { color: var(--ink); }
   .truth { background: var(--blue); }
   .dare { background: var(--orange); }
-  .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .stage { min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 4px 0; }
+  .swap { align-self: center; min-height: 40px; font-size: 13px; gap: 6px; }
   .shown { margin-top: 0; }
   .text { font-size: clamp(22px, 7vw, 30px); line-height: 1.2; overflow-wrap: break-word; }
   .hint { font-size: 14px; font-weight: 700; opacity: .8; }

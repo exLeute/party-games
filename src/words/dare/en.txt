@@ -93,6 +93,97 @@ Sing a lullaby with actions as if putting the group to sleep.
 Hug the player on your right for 10 seconds.
 Give {someone} a 30-second pep talk.
 Walk around the room backwards.
+Talk like a cartoon character the group picks until your next turn.
+Say "she sells seashells by the seashore" three times fast.
+Be a sat nav and guide {someone} around the room.
+Do an interpretive dance of your favourite food.
+Give a 30-second speech on why socks matter.
+You're on a cooking show: make an imaginary sandwich and explain every step.
+Sell {someone} to the group like a product on a shopping channel.
+Say five nice things about yourself without laughing.
+Commentate the next turn like a sports commentator.
+Try to touch your nose with your tongue.
+Talk in slow motion until your next turn.
+Act like a dog that badly wants a walk.
+Do 10 squats while {someone} counts in a funny voice.
+Freeze every time someone says your name until your next turn.
+Talk for a minute without a single "um", "like" or "so".
+Sing a song about your last snack.
+You're a fitness coach: lead everyone in a 20-second workout.
+Strike the pose of a famous painting or meme, and let the group guess it.
+Say "I love you" in five different voices.
+Eat a snack without using your hands.
+Talk like a pirate until your next turn.
+Act out an emotion the group picks, without words.
+Walk across the room as if the floor were ice.
+Invent a secret handshake with {someone}.
+Do a magic trick, or pretend convincingly.
+Explain how to make tea like a very strict professor.
+Act like someone who has just won the lottery.
+Be a mime stuck in an invisible box.
+For 30 seconds, alternate between whispering and shouting every word.
+Act like a hen laying an egg.
+Be {someone}'s mirror: copy their every move for 30 seconds.
+Act like a phone with a dying battery.
+Tell a story that ends with "...and that's why I'm banned from the zoo."
+Do your best Tarzan yell.
+Show your most-used emoji and make its face.
+Walk across the room like an astronaut on the Moon.
+Say the months of the year backwards.
+Do the chicken dance.
+Draw something with your eyes closed and let the group guess it.
+Sing "Happy Birthday" in a style the group picks: opera, rap or metal.
+Talk in a squeaky voice until your next turn.
+Give everyone in the room a nickname.
+Hop around the room on one foot.
+Act out a soap-opera scene with {someone}.
+You're a star giving an interview: the group asks, you answer.
+Do an impression of your mum or dad.
+Act like a cat that has just seen a cucumber.
+Silently act out your dream job and let the group guess.
+Play air guitar like a rock star for 20 seconds.
+Play a film villain and let the group guess which one.
+Count to twenty in a foreign language, or a made-up one.
+Bark every time someone says "yes" until your next turn.
+Use any object as a phone and have a dramatic conversation.
+Give a weather forecast for everyone's love life.
+Write your name in the air with your hips.
+Show everyone how you dance at a wedding.
+Explain a sport without naming it, and let the group guess.
+Celebrate as if you've just scored the winning goal.
+Be a vending machine: everyone orders something and you serve it.
+Tell a story with sound effects only, no words.
+Turn your hand into a puppet and have a chat with it.
+Praise yourself in your grandma's voice.
+Cry dramatically over a trifle the group picks.
+Act out the plot of your favourite film in 30 seconds.
+Act like an alien seeing humans for the first time.
+Play rock, paper, scissors with {someone}. Lose and do 10 squats.
+Arm-wrestle {someone}.
+Answer everything with "maybe" until your next turn.
+Laugh non-stop for 20 seconds.
+Moonwalk across the room.
+Walk across the room with a book on your head.
+Act out a scene from a horror film.
+Give a motivational speech to a houseplant or any object.
+Do 10 lunges while telling a joke.
+Act like a T. rex trying to make a bed.
+Waddle across the room like a penguin.
+Make a sound and let the group guess what it is.
+Start a video like a famous vlogger: "Hi everyone, welcome back..."
+Talk like a radio DJ until your next turn.
+Tell the story of your morning as a horror story.
+Copy the way {someone} laughs.
+Be a robot vacuum cleaning the room.
+Make up a new word and explain what it means.
+Share a fun fact. If nobody's impressed, do 5 squats.
+Do an impression of a grandma at a family party.
+Lead a 30-second meditation in a silly voice.
+Show how people take selfies at the gym.
+Spell {someone}'s name with your body, letter by letter.
+You're a food blogger: review the snacks on the table.
+Pull your funniest face and hold it for 10 seconds.
+Talk with your tongue out for a minute.
 
 [adult]
 Give {someone} a 10-second shoulder massage.
@@ -131,3 +222,37 @@ Show your signature dance-floor move with a pillow as your partner.
 Let {someone} pick a song, then take off one item of clothing to it.
 Wink at every player, one by one, as flirtily as you can.
 Draw a heart on {someone}'s arm with your finger.
+Describe your celebrity crush in your sexiest voice.
+{someone} picks one item of your clothing to wear back to front until your next turn.
+Do a striptease with imaginary gloves.
+Rate everyone's outfit from 1 to 10 in a flirty voice.
+Give {someone} your boldest compliment about their looks.
+Act out the perfect first kiss with a pillow.
+Moan your way through the alphabet.
+Belly-dance for 20 seconds.
+Close your eyes: someone touches your hand and you guess who.
+Seduce someone here using only your eyebrows.
+Show your face at the peak of passion for five seconds.
+Whisper your favourite position in {someone}'s ear.
+{someone} takes a sexy photo of you, then you delete it together.
+Strike your sexiest calendar pose and hold it for 10 seconds.
+Give {someone} a slow, flirty high five.
+Kiss the hand of the player on your right like a true gentleman.
+Lick your lips slowly while looking at {someone}.
+You're on a dating show: introduce yourself as seductively as you can.
+Describe your last kiss in detail.
+Act out a steamy scene from a book or film using two objects.
+Give the player on your left a sexy nickname.
+Sing a love song to {someone}, looking into their eyes.
+Sit as close as you can to {someone} until your next turn.
+Take off a sock without using your hands.
+Do a slow, sexy spin like in a music video and finish with a wink.
+Describe {someone} like a perfume advert.
+Act out a first date gone wrong with {someone}.
+Whisper the naughtiest word you know to {someone}.
+Name three things you find attractive about {someone}.
+For 30 seconds, add a seductive sound to every move you make.
+You're a lingerie model: present your outfit.
+Feed {someone} a snack as romantically as you can.
+Give {someone} your most seductive "come here" gesture.
+Recite a romantic poem in your most seductive voice.

@@ -32,3 +32,17 @@ towel, toxic, trace, track, trade, trail, treat, trend, trial, tribe, trick, tri
 twist, under, union, unity, until, upper, upset, urban, usage, usual, valid, value, vapor, visit, vital, vivid
 vocal, waste, weird, which, while, white, whole, whose, woman, women, worry, worse, worst, worth, would, wound
 write, wrong, wrote, yield, young, youth
+abuse, acute, admit, adopt, adore, agony, aisle, aloud, amaze, ample, annoy, apply, array, audit, badly, baked
+baron, begun, bingo, bland, bossy, brace, bravo, brisk, buddy, bully, cease, champ, chant, chunk, cigar, clash
+clasp, claws, cling, clone, could, crate, cubic, daddy, dealt, dense, doing, donor, drake, dried, ebony, elite
+ember, envoy, equip, exile, fetch, fibre, fixed, flair, flank, flare, foggy, fungi, fuzzy, gauge, gleam, glide
+gloom, glory, grasp, grief, grind, grove, growl, guilt, gummy, hairy, handy, haste, hasty, hatch, haven, hazel
+hence, horde, humid, icing, inbox, jolly, knack, knead, known, lance, lapse, latch, lease, lived, lofty, lying
+lyric, macho, mason, merit, messy, mimic, minty, misty, mocha, moist, motto, mound, mourn, naval, noisy, noted
+nutty, ought, oxide, pansy, paste, patio, peril, picky, plaid, plank, plead, pluck, plump, pouch, prawn, proxy
+psalm, queue, quirk, quota, rainy, razor, rebel, relic, rinse, ripen, risky, rodeo, roost, rowdy, rusty, salon
+salty, scary, scoop, scrap, scrub, shaky, shiny, shown, shrub, silky, slang, sleek, slump, smack, smash, snowy
+sober, soggy, solar, sonic, spicy, stain, stale, stalk, stern, sting, stink, stray, stunt, surge, swarm, syrup
+tabby, taboo, tacky, taken, talon, tangy, tasty, tense, thump, timid, tonic, trait, tramp, trash, truly, tummy
+udder, unzip, usher, vague, valve, venom, vigil, vinyl, viola, vomit, voter, waist, weary, weave, widow, width
+witty, woken, woody, woozy, wrath, wreck, yearn, yummy

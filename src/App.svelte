@@ -158,12 +158,15 @@
     if (screen !== 'home' && !history.state?.pg) history.pushState({ pg: 1 }, '')
   })
   function onBack() {
-    if (PARTY.includes(screen) && nav.back) nav.back()
+    if (nav.skip) nav.skip--
+    else if (nav.sheet) { const close = nav.sheet; nav.sheet = null; close() }
+    else if (PARTY.includes(screen) && nav.back) nav.back()
+    else if (screen === 'winner') quit() // a finished game must not come back as "Continue"
+    else if (askQuit) askQuit = false
     else if (screen === 'round') paused = true
     else if (screen === 'fill' || screen === 'turn' || screen === 'review') askQuit = true
-    else if (askQuit) askQuit = false
     else screen = 'home'
-    if (screen !== 'home') history.pushState({ pg: 1 }, '')
+    if (screen !== 'home' && !history.state?.pg) history.pushState({ pg: 1 }, '')
   }
 
   // App updates install only on the home screen, never mid-game.
